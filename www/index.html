@@ -2091,7 +2091,7 @@
     }
 
     function generateCapacitorWorkflowYaml(appName, packageId, apkBaseName) {
-      const safeAppName = appName.replace(/"/g, '\\"');
+      const safeAppName = appName.replace(/["\\]/g, '').trim() || 'My App';
       return `name: Build Android APK
 
 on:
@@ -2127,22 +2127,24 @@ jobs:
           echo "ANDROID_SDK_ROOT=\$ANDROID_HOME" >> "\$GITHUB_ENV"
           echo "\$ANDROID_HOME/cmdline-tools/latest/bin" >> "\$GITHUB_PATH"
           echo "\$ANDROID_HOME/platform-tools" >> "\$GITHUB_PATH"
-          if [ -x "\$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "\$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
-          fi
+          sudo mkdir -p "\$ANDROID_HOME/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\nd56f5187479451eabf01fb78af6dfcb131a6481e\n84831b9409646a918e30573bab4c9c91346d8abd\n" | sudo tee "\$ANDROID_HOME/licenses/android-sdk-license" > /dev/null
+          printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n" | sudo tee "\$ANDROID_HOME/licenses/android-sdk-preview-license" > /dev/null
+          sudo chmod -R a+rwX "\$ANDROID_HOME/licenses" || true
 
-      - name: Install Capacitor & Build Android Project
+      - name: Install Capacitor & Configure Android Project
         run: |
-          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0 @capacitor/assets@^3.0.0
+          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
           npx cap add android
-          npx capacitor-assets generate --android || true
-          for dir in android/app/src/main/res/mipmap-*; do
-            if [ -d "$dir" ] && [ -f "resources/icon.png" ]; then
-              cp resources/icon.png "$dir/ic_launcher.png" || true
-              cp resources/icon.png "$dir/ic_launcher_round.png" || true
-              if [ -f "$dir/ic_launcher_foreground.png" ]; then
-                cp resources/icon.png "$dir/ic_launcher_foreground.png" || true
-              fi
+          npx cap sync android
+          echo "sdk.dir=\$ANDROID_HOME" > android/local.properties
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for density in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            dir="android/app/src/main/res/\$density"
+            if [ -d "\$dir" ] && [ -f "resources/icon.png" ]; then
+              rm -f "\$dir"/ic_launcher*.webp "\$dir"/ic_launcher*.png
+              cp -f resources/icon.png "\$dir/ic_launcher.png"
+              cp -f resources/icon.png "\$dir/ic_launcher_round.png"
             fi
           done
 
@@ -2150,7 +2152,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Prepare Release APK Artifact
         run: |
@@ -2188,7 +2190,8 @@ jobs:
       els.mobileBadgeBuild?.classList.remove('hidden');
 
       const owner = state.user.login;
-      const appName = (els.appNameInput?.value || 'La Mia App').trim();
+      const rawAppName = (els.appNameInput?.value || 'La Mia App').trim();
+      const appName = rawAppName.replace(/[&<>'"]/g, ' ').replace(/\s+/g, ' ').trim() || 'La Mia App';
       const appSlug = slugify(appName, '-');
       const rawPackageSlug = slugify(appName, '');
       const rawOwnerSlug = slugify(owner, '');
@@ -2226,6 +2229,7 @@ jobs:
         renderPipelineSteps(0);
         appendBuildLog(`Verifica repository "${owner}/${repoName}" su GitHub...`);
 
+        let previousRunId = 0;
         const checkRepoRes = await githubApi(`/repos/${owner}/${repoName}`);
         if (checkRepoRes.status === 404) {
           appendBuildLog('Creazione nuovo repository su GitHub...');
@@ -2247,6 +2251,13 @@ jobs:
           appendBuildLog('Repository creato e inizializzato.');
         } else if (checkRepoRes.ok) {
           appendBuildLog('Repository esistente trovato. Aggiornamento sorgenti...');
+          try {
+            const prevRunsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs?per_page=1`);
+            if (prevRunsRes.ok) {
+              const prevData = await prevRunsRes.json();
+              previousRunId = prevData.workflow_runs?.[0]?.id || 0;
+            }
+          } catch (e) {}
         } else {
           throw new Error(`Errore accesso GitHub (${checkRepoRes.status})`);
         }
@@ -2278,17 +2289,31 @@ jobs:
         appendBuildLog(`Caricamento web app (${state.htmlFileName || 'index.html'})...`);
         await upsertGitHubFile(owner, repoName, 'www/index.html', utf8ToBase64(state.htmlContent), 'Upload HTML app');
 
+        // Registra l'ultimo Run ID esistente appena prima di inviare il workflow aggiornato
+        try {
+          const prePushRunsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs?per_page=1`);
+          if (prePushRunsRes.ok) {
+            const prePushData = await prePushRunsRes.json();
+            const latestExistingId = prePushData.workflow_runs?.[0]?.id || 0;
+            if (latestExistingId > previousRunId) {
+              previousRunId = latestExistingId;
+            }
+          }
+        } catch (e) {}
+
         renderPipelineSteps(2);
         appendBuildLog('Invio pipeline GitHub Actions...');
         const workflowYaml = generateCapacitorWorkflowYaml(appName, packageId, apkBaseName);
-        await upsertGitHubFile(owner, repoName, '.github/workflows/build-apk.yml', utf8ToBase64(workflowYaml), 'Trigger Android APK build');
+        await upsertGitHubFile(owner, repoName, '.github/workflows/build-apk.yml', utf8ToBase64(workflowYaml), `Trigger APK build ${Date.now()}`);
 
-        appendBuildLog('Workflow inviato! Attesa avvio runner cloud...');
-        const triggerTimestamp = Date.now() - 10000;
+        appendBuildLog('Workflow inviato! Attesa avvio nuovo runner cloud...');
+        const triggerTimestamp = Date.now() - 20000;
 
         let runHtmlUrl = `https://github.com/${owner}/${repoName}/actions`;
         if (els.githubRunAnchor) els.githubRunAnchor.href = runHtmlUrl;
         els.githubRunLinkBox?.classList.remove('hidden');
+
+        let lastLoggedStep = '';
 
         state.pollIntervalId = setInterval(async () => {
           try {
@@ -2296,9 +2321,13 @@ jobs:
             if (!runsRes.ok) return;
             const runsData = await runsRes.json();
             const runs = runsData.workflow_runs || [];
-            const latestRun = runs.find(r => new Date(r.created_at).getTime() >= triggerTimestamp) || runs[0];
+            // Ignora rigorosamente le run precedenti (r.id === previousRunId)
+            const latestRun = runs.find(r => r.id !== previousRunId && new Date(r.created_at).getTime() >= triggerTimestamp);
 
-            if (!latestRun) return;
+            if (!latestRun) {
+              appendBuildLog('In attesa che GitHub avvii la nuova build...');
+              return;
+            }
 
             if (latestRun.html_url && latestRun.html_url !== runHtmlUrl) {
               runHtmlUrl = latestRun.html_url;
@@ -2310,7 +2339,23 @@ jobs:
               appendBuildLog('Job in coda sui server GitHub Actions...');
             } else if (latestRun.status === 'in_progress') {
               renderPipelineSteps(3);
-              appendBuildLog('Compilazione Gradle in corso su Android SDK...');
+              let currentStepInfo = '';
+              try {
+                const jobsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs/${latestRun.id}/jobs`);
+                if (jobsRes.ok) {
+                  const jobsData = await jobsRes.json();
+                  const runningStep = jobsData.jobs?.[0]?.steps?.find(s => s.status === 'in_progress');
+                  if (runningStep?.name) {
+                    currentStepInfo = ` (${runningStep.name})`;
+                  }
+                }
+              } catch (e) {}
+              if (currentStepInfo !== lastLoggedStep) {
+                lastLoggedStep = currentStepInfo;
+                appendBuildLog(`Compilazione in corso${currentStepInfo}...`);
+              } else {
+                appendBuildLog(`Compilazione Gradle in corso su Android SDK${currentStepInfo}...`);
+              }
             } else if (latestRun.status === 'completed') {
               clearInterval(state.pollIntervalId);
               clearInterval(state.timerIntervalId);
@@ -2324,19 +2369,36 @@ jobs:
               } else {
                 renderPipelineSteps(3, true);
                 let failedStepDetail = '';
+                let gradleErrorDetail = '';
                 try {
                   const jobsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs/${latestRun.id}/jobs`);
                   if (jobsRes.ok) {
                     const jobsData = await jobsRes.json();
-                    const failedJob = (jobsData.jobs || []).find(j => j.conclusion === 'failure');
+                    const failedJob = (jobsData.jobs || []).find(j => j.conclusion === 'failure') || jobsData.jobs?.[0];
                     const failedStep = failedJob?.steps?.find(s => s.conclusion === 'failure');
                     if (failedStep?.name) {
                       failedStepDetail = ` — Step: "${failedStep.name}"`;
                     }
+                    if (failedJob?.id) {
+                      const logRes = await githubApi(`/repos/${owner}/${repoName}/actions/jobs/${failedJob.id}/logs`);
+                      if (logRes.ok) {
+                        const rawLog = await logRes.text();
+                        const errorLines = rawLog
+                          .split('\n')
+                          .map(l => l.replace(/^\d{4}-\d{2}-\d{2}T[\d:.]+Z\s*/, '').trim())
+                          .filter(l => l.startsWith('>') || l.includes('FAILURE:') || l.includes('Execution failed for task') || l.includes('Duplicate resources') || l.includes('Error:'));
+                        if (errorLines.length > 0) {
+                          gradleErrorDetail = errorLines.slice(-3).join(' | ');
+                        }
+                      }
+                    }
                   }
                 } catch (e) {}
-                appendBuildLog(`Compilazione fallita (${latestRun.conclusion})${failedStepDetail}. Controlla i log su GitHub.`, 'error');
-                showToast('Compilazione non riuscita. Apri GitHub Actions per i dettagli.', 'error');
+                appendBuildLog(`Compilazione fallita (${latestRun.conclusion})${failedStepDetail}.`, 'error');
+                if (gradleErrorDetail) {
+                  appendBuildLog(`Dettaglio: ${gradleErrorDetail}`, 'error');
+                }
+                showToast('Compilazione non riuscita. Controlla il dettaglio nella console.', 'error');
               }
             }
           } catch (pollErr) {}

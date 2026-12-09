@@ -33,22 +33,30 @@ jobs:
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
-          fi
+          sudo mkdir -p "$ANDROID_HOME/licenses"
+          printf "
+24333f8a63b6825ea9c5514f83c2829b004d1fee
+d56f5187479451eabf01fb78af6dfcb131a6481e
+84831b9409646a918e30573bab4c9c91346d8abd
+" | sudo tee "$ANDROID_HOME/licenses/android-sdk-license" > /dev/null
+          printf "
+84831b9409646a918e30573bab4c9c91346d8abd
+" | sudo tee "$ANDROID_HOME/licenses/android-sdk-preview-license" > /dev/null
+          sudo chmod -R a+rwX "$ANDROID_HOME/licenses" || true
 
-      - name: Install Capacitor & Build Android Project
+      - name: Install Capacitor & Configure Android Project
         run: |
-          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0 @capacitor/assets@^3.0.0
+          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
           npx cap add android
-          npx capacitor-assets generate --android || true
-          for dir in android/app/src/main/res/mipmap-*; do
+          npx cap sync android
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for density in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            dir="android/app/src/main/res/$density"
             if [ -d "$dir" ] && [ -f "resources/icon.png" ]; then
-              cp resources/icon.png "$dir/ic_launcher.png" || true
-              cp resources/icon.png "$dir/ic_launcher_round.png" || true
-              if [ -f "$dir/ic_launcher_foreground.png" ]; then
-                cp resources/icon.png "$dir/ic_launcher_foreground.png" || true
-              fi
+              rm -f "$dir"/ic_launcher*.webp "$dir"/ic_launcher*.png
+              cp -f resources/icon.png "$dir/ic_launcher.png"
+              cp -f resources/icon.png "$dir/ic_launcher_round.png"
             fi
           done
 
@@ -56,7 +64,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Prepare Release APK Artifact
         run: |

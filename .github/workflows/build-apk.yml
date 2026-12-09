@@ -22,11 +22,15 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Setup Java 17
+      - name: Setup Java 17 with Gradle Cache
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
+          cache: 'gradle'
+
+      - name: Verify Bundle Integrity & Checksums
+        run: node scripts/ci-bundle-verify.mjs
 
       - name: Setup Android SDK
         run: |
@@ -45,9 +49,10 @@ jobs:
 
       - name: Install Capacitor & Configure Android Project
         run: |
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
           npx cap sync android
+          node scripts/configure-android.mjs
           echo "sdk.dir=$ANDROID_HOME" > android/local.properties
           echo "org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8" >> android/gradle.properties
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
@@ -64,7 +69,14 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          for attempt in 1 2 3; do
+            echo "Tentativo compilazione Gradle $attempt/3..."
+            if ./gradlew assembleDebug --no-daemon --stacktrace; then
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1
 
       - name: Prepare Release APK Artifact
         run: |

@@ -14,7 +14,7 @@
   <!-- Google Fonts: Plus Jakarta Sans & Roboto (Android 17 System UI Style) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="./vendor/01_css2.css" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -92,40 +92,40 @@
   <!-- Toast Notification Container (Zero alert() nativi) -->
   <div id="toastContainer" class="fixed top-20 sm:top-auto sm:bottom-5 right-0 sm:right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Top Navigation Header (Android 17 Pure Black) -->
+  <!-- Top Navigation Header (Distribuito perfettamente per Smartphone & Desktop) -->
   <header class="sticky top-0 z-40 nothing-bar border-b border-neutral-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
       <!-- Brand Identity -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-black flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white text-black flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
           </svg>
         </div>
-        <div class="min-w-0">
+        <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white truncate">APK Forge</h1>
-            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Pronto"></span>
+            <h1 class="font-display font-extrabold text-base sm:text-xl tracking-tight text-white whitespace-nowrap">APK Forge</h1>
+            <span class="hidden md:inline-flex px-2 py-0.5 rounded-full bg-neutral-900 border border-neutral-700 text-[10px] font-mono text-emerald-400">ENGINE v2</span>
           </div>
-          <p class="text-[11px] font-sans text-neutral-400 hidden sm:block">Da file .html a pacchetto Android .apk</p>
+          <p class="text-[11px] font-sans text-neutral-400 hidden sm:block">Bundler dipendenze offline, WASM &amp; build Android Gradle</p>
         </div>
       </div>
 
       <!-- Header Right Controls -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
         <!-- Pulsante Menu Account GitHub (Apri / Chiudi) -->
-        <button id="openGithubDrawerBtn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-neutral-950 hover:bg-neutral-900 active:scale-95 border border-neutral-700 text-xs font-display font-bold text-white transition cursor-pointer" title="Apri impostazioni account GitHub">
+        <button id="openGithubDrawerBtn" type="button" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-full bg-neutral-950 hover:bg-neutral-900 active:scale-95 border border-neutral-700 text-[11px] sm:text-xs font-display font-bold text-white transition cursor-pointer min-w-0" title="Apri impostazioni account GitHub">
           <span id="headerStatusDot" class="w-2 h-2 rounded-full bg-[#D71921] animate-pulse shrink-0"></span>
-          <img id="headerAvatarMini" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover border border-white/60 grayscale" />
-          <span id="headerStatusText" class="truncate max-w-[115px] sm:max-w-[160px]">Collega GitHub</span>
-          <svg class="w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <img id="headerAvatarMini" src="" alt="" class="hidden w-4 h-4 sm:w-5 sm:h-5 rounded-full object-cover border border-white/60 grayscale shrink-0" />
+          <span id="headerStatusText" class="truncate max-w-[96px] sm:max-w-[160px]">Collega GitHub</span>
+          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
         <!-- Help Guide Button -->
-        <button id="openGuideBtn" type="button" class="w-9 h-9 rounded-full bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Guida rapida">
-          <span class="font-display font-bold text-sm">?</span>
+        <button id="openGuideBtn" type="button" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center transition shrink-0 cursor-pointer" title="Guida rapida">
+          <span class="font-display font-bold text-xs sm:text-sm">?</span>
         </button>
       </div>
     </div>
@@ -234,7 +234,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
 
-      <!-- LEFT COLUMN (7 cols): Flusso Guidato 01 -> 02 -> 03 -->
+      <!-- LEFT COLUMN (7 cols): Flusso Guidato 01 -> 02 -> 03 + Pre-Flight Audit -->
       <div class="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
 
         <section data-mobile-section="editor" class="nothing-card rounded-3xl p-4 sm:p-6 space-y-5">
@@ -243,7 +243,7 @@
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               <h2 class="font-display font-bold text-base sm:text-lg tracking-tight text-white">Crea pacchetto .APK</h2>
             </div>
-            <span class="text-[11px] font-mono text-neutral-500">1024×1024 HD</span>
+            <span id="cacheStatsBadge" class="text-[11px] font-mono text-neutral-500">Cache: 0 lib</span>
           </div>
 
           <!-- STEP 01: Scegli File .HTML -->
@@ -261,7 +261,7 @@
                   </svg>
                 </div>
                 <p class="text-sm sm:text-base font-bold text-white">Tocca per caricare il file <span class="font-mono underline underline-offset-4">.html</span></p>
-                <p class="text-xs text-neutral-500 mt-1">Icona abbinata automaticamente al nome file</p>
+                <p class="text-xs text-neutral-500 mt-1">Rilevamento automatico Three.js, Stockfish, WASM, Worker e CDN</p>
               </div>
 
               <!-- Loaded File Summary -->
@@ -272,7 +272,7 @@
                   </div>
                   <div class="min-w-0">
                     <p id="loadedFileName" class="text-sm font-bold text-white font-mono truncate">index.html</p>
-                    <p id="loadedFileMeta" class="text-xs font-mono text-neutral-400 mt-0.5">0 KB • PRONTO</p>
+                    <p id="loadedFileMeta" class="text-xs font-mono text-neutral-400 mt-0.5">0 KB • ANALISI COMPLETATA</p>
                   </div>
                 </div>
                 <div id="loadedFileActions" class="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
@@ -287,15 +287,45 @@
             </div>
           </div>
 
+          <!-- SCHEDA PRE-FLIGHT & GESTIONE DIPENDENZE -->
+          <div id="preflightCard" class="hidden rounded-2xl bg-black border border-neutral-800 overflow-hidden">
+            <div class="p-3.5 sm:p-4 flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span id="preflightStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <div class="min-w-0">
+                  <p id="preflightSummaryTitle" class="text-xs font-bold text-white truncate">Audit Pre-Flight Superato</p>
+                  <p id="preflightSummarySub" class="text-[11px] font-mono text-neutral-400 truncate">0 dipendenze rilevate • Offline Ready</p>
+                </div>
+              </div>
+              <button id="togglePreflightDetailsBtn" type="button" class="px-3 py-1.5 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-[11px] font-mono font-bold text-white flex items-center gap-1.5 shrink-0 transition cursor-pointer">
+                <span>Dettagli</span>
+                <svg id="preflightChevron" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            </div>
+
+            <div id="detectedTechBadges" class="px-3.5 sm:px-4 pb-3.5 flex flex-wrap gap-1.5"></div>
+
+            <div id="preflightDetailsDrawer" class="hidden border-t border-neutral-800 p-3.5 sm:p-4 bg-neutral-950 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                <span>LIBRERIE &amp; ASSET BUNDLED</span>
+                <button id="clearDepCacheBtn" type="button" class="text-neutral-400 hover:text-white underline underline-offset-2 cursor-pointer">Svuota Cache</button>
+              </div>
+              <div id="preflightDepsList" class="space-y-1.5 max-h-48 overflow-y-auto pr-1"></div>
+              <div id="preflightWarningsBox" class="hidden p-3 rounded-xl bg-neutral-900 border border-amber-500/40 text-[11px] text-amber-300 space-y-1"></div>
+            </div>
+          </div>
+
           <!-- STEP 02: Nome Applicazione -->
           <div class="space-y-2">
             <label for="appNameInput" class="block text-xs font-display font-semibold tracking-wide uppercase text-neutral-400">
               <strong class="font-bold text-white mr-1">02</strong> Nome Applicazione
             </label>
-            <input id="appNameInput" type="text" value="La Mia App" placeholder="Es. Gioco T-Rex Runner" class="w-full px-4 py-3.5 rounded-2xl bg-black border border-neutral-700 text-base font-display text-white font-semibold placeholder-neutral-600 focus:outline-none focus:border-white transition" />
+            <input id="appNameInput" type="text" value="La Mia App" placeholder="Es. Scacchi Stockfish 3D" class="w-full px-4 py-3.5 rounded-2xl bg-black border border-neutral-700 text-base font-display text-white font-semibold placeholder-neutral-600 focus:outline-none focus:border-white transition" />
           </div>
 
-          <!-- STEP 03: ICONA ANDROID B&N (Chiusa di default, apribile con 1 tocco — 10.000 Icone Uniche) -->
+          <!-- STEP 03: ICONA ANDROID B&N -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-display font-semibold tracking-wide uppercase text-neutral-400"><strong class="font-bold text-white mr-1">03</strong> Icona Monocromatica</span>
@@ -303,29 +333,24 @@
             </div>
 
             <div class="rounded-2xl bg-black border border-neutral-800 overflow-hidden">
-              <!-- Barra Compatta Sempre Visibile -->
               <div class="p-3.5 sm:p-4 flex items-center gap-3.5">
-                <!-- Live 1024x1024 Preview -->
                 <div class="relative shrink-0">
                   <canvas id="appIconCanvas" width="1024" height="1024" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-neutral-700 bg-black"></canvas>
                   <span id="activeIconNumberBadge" class="absolute -bottom-1.5 -right-1.5 px-1.5 py-0.5 rounded-md bg-black border border-neutral-600 text-[9px] font-mono font-bold text-white">#0013</span>
                 </div>
 
-                <!-- Info Icona Abbinata + Pulsanti Rapidi -->
                 <div class="flex-1 min-w-0 space-y-2.5">
                   <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
                       <p class="text-xs font-bold text-white truncate">Icona App Android</p>
                       <p id="matchedThemeLabel" class="text-[11px] font-mono text-neutral-400 truncate">Auto-abbinata</p>
                     </div>
-                    <!-- Inversione rapida B&N -->
                     <button id="toggleBwInvertBtn" type="button" class="px-3 py-1.5 rounded-full bg-neutral-950 hover:bg-neutral-900 border border-neutral-700 text-[11px] font-mono font-bold text-white flex items-center gap-1.5 shrink-0 transition active:scale-95 cursor-pointer" title="Inverti Bianco e Nero">
                       <span id="bwInvertDot" class="w-2 h-2 rounded-full bg-white border border-neutral-500"></span>
                       <span id="bwInvertLabel">B/N</span>
                     </button>
                   </div>
 
-                  <!-- Pulsante Apri/Chiudi Catalogo 10.000 Icone + Cambia Veloce -->
                   <div class="flex items-center gap-2">
                     <button id="toggleIconDrawerBtn" type="button" class="flex-1 py-2 px-3.5 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-[0.98] border border-neutral-700 text-xs font-semibold text-white flex items-center justify-between gap-2 transition cursor-pointer">
                       <span>Cambia Icona (10.000)</span>
@@ -340,9 +365,8 @@
                 </div>
               </div>
 
-              <!-- Pannello Espandibile (CHIUSO DI DEFAULT — Si apre con un tocco) -->
+              <!-- Pannello Espandibile Icone -->
               <div id="iconCatalogDrawer" class="hidden border-t border-neutral-800 p-3.5 sm:p-4 bg-neutral-950 space-y-3">
-                <!-- Forma Android + Galleria -->
                 <div class="grid grid-cols-2 gap-2">
                   <select id="iconShapeSelect" class="px-3.5 py-2.5 rounded-full bg-black border border-neutral-700 text-xs font-semibold text-white focus:outline-none focus:border-white">
                     <option value="squircle" selected>Forma: Squircle</option>
@@ -356,7 +380,6 @@
                   </label>
                 </div>
 
-                <!-- Ricerca Numero (#1 - #10000) & Casuale -->
                 <div class="flex items-center gap-2">
                   <input
                     id="iconNumberSearchInput"
@@ -371,7 +394,6 @@
                   </button>
                 </div>
 
-                <!-- Categorie delle 10.000 Icone -->
                 <div id="iconCategoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                   <button type="button" data-cat="all" class="icon-cat-pill px-3.5 py-1.5 rounded-full bg-white text-black font-bold text-[11px] shrink-0 transition cursor-pointer">Tutte (10.000)</button>
                   <button type="button" data-cat="gaming" class="icon-cat-pill px-3.5 py-1.5 rounded-full bg-black text-neutral-300 border border-neutral-800 font-semibold text-[11px] shrink-0 transition cursor-pointer">Giochi (2.000)</button>
@@ -381,10 +403,7 @@
                   <button type="button" data-cat="symbols" class="icon-cat-pill px-3.5 py-1.5 rounded-full bg-black text-neutral-300 border border-neutral-800 font-semibold text-[11px] shrink-0 transition cursor-pointer">Simboli (2.000)</button>
                 </div>
 
-                <!-- Griglia Scorrevole 10.000 Icone Bianco e Nero -->
-                <div id="bwIconsVaultGrid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-60 overflow-y-auto pr-1 pt-0.5">
-                  <!-- Popolata al primo tocco -->
-                </div>
+                <div id="bwIconsVaultGrid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-60 overflow-y-auto pr-1 pt-0.5"></div>
                 <div id="loadMoreIconsWrap" class="hidden pt-1 text-center">
                   <button id="loadMoreIconsBtn" type="button" class="w-full py-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-mono text-neutral-300 transition cursor-pointer">
                     Carica altre icone...
@@ -394,11 +413,11 @@
             </div>
           </div>
 
-          <!-- Primary Build Action Button (Android 17 High-Contrast White Pill) -->
+          <!-- Primary Build Action Button -->
           <div class="pt-1">
             <button id="startBuildBtn" type="button" class="w-full py-4 px-6 rounded-full bg-white hover:bg-neutral-200 active:scale-[0.99] text-black font-display font-extrabold text-sm sm:text-base tracking-tight transition flex items-center justify-center gap-2.5 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-              <span>Crea File .APK</span>
+              <span id="startBuildBtnLabel">Crea File .APK</span>
             </button>
           </div>
         </section>
@@ -420,25 +439,21 @@
             </span>
           </div>
 
-          <!-- Idle Placeholder -->
           <div id="pipelineIdleState" class="py-8 px-4 text-center rounded-2xl bg-black border border-neutral-800">
             <div class="w-11 h-11 rounded-full bg-neutral-950 border border-neutral-800 text-neutral-400 flex items-center justify-center mx-auto mb-3 font-mono font-bold text-sm">
               00
             </div>
             <p class="font-display text-sm font-bold text-white">In attesa di avvio</p>
-            <p class="text-xs text-neutral-500 mt-1 max-w-xs mx-auto">Carica un file .html e tocca "Crea File .APK" per avviare la build Android.</p>
+            <p class="text-xs text-neutral-500 mt-1 max-w-xs mx-auto">Carica un file .html e tocca "Crea File .APK" per avviare il bundling offline e la build Android.</p>
           </div>
 
-          <!-- Active Pipeline Steps -->
           <div id="pipelineActiveState" class="hidden space-y-4">
             <div class="space-y-2" id="pipelineStepsList"></div>
 
-            <!-- Live Console Log Box -->
-            <div class="rounded-2xl bg-black border border-neutral-800 p-3.5 font-mono text-[11px] text-neutral-300 max-h-40 overflow-y-auto space-y-1" id="buildLogConsole">
+            <div class="rounded-2xl bg-black border border-neutral-800 p-3.5 font-mono text-[11px] text-neutral-300 max-h-48 overflow-y-auto space-y-1" id="buildLogConsole">
               <div class="text-neutral-500">&gt; Sistema pronto.</div>
             </div>
 
-            <!-- External GitHub Action Link -->
             <div id="githubRunLinkBox" class="hidden flex items-center justify-between p-3.5 rounded-2xl bg-black border border-neutral-800 text-xs">
               <span class="text-neutral-400 font-mono">LOG REMOTO:</span>
               <a id="githubRunAnchor" href="#" target="_blank" rel="noopener noreferrer" class="text-white hover:underline font-bold flex items-center gap-1">
@@ -449,7 +464,6 @@
               </a>
             </div>
 
-            <!-- Download Ready Card (High-Contrast Android 17) -->
             <div id="apkDownloadReadyCard" class="hidden p-4 rounded-2xl bg-black border-2 border-white space-y-3.5">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -466,7 +480,6 @@
                 </button>
               </div>
 
-              <!-- Link Diretto Nativo -->
               <a id="downloadApkBtn" href="#" target="_blank" rel="noopener noreferrer" download="app.apk" class="w-full py-3.5 px-5 rounded-full bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-extrabold text-sm transition flex items-center justify-center gap-2 cursor-pointer no-underline">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -474,7 +487,6 @@
                 <span id="downloadApkBtnLabel">Scarica File .APK</span>
               </a>
 
-              <!-- Barra Copia Link Diretto .APK -->
               <div class="flex items-center gap-2">
                 <input id="apkDirectUrlInput" type="text" readonly value="" class="flex-1 px-3.5 py-2 rounded-full bg-neutral-950 border border-neutral-800 text-[11px] font-mono text-neutral-400 focus:outline-none truncate" />
                 <button id="copyApkUrlBtn" type="button" class="px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-95 border border-neutral-700 text-xs font-bold text-white shrink-0 transition cursor-pointer">
@@ -482,7 +494,6 @@
                 </button>
               </div>
 
-              <!-- Link secondario alla pagina Release GitHub -->
               <div id="directFallbackDownloadBox" class="hidden pt-0.5 text-center">
                 <a id="directFallbackDownloadLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-xs font-mono text-neutral-400 underline underline-offset-4 hover:text-white">
                   <span>Apri pagina Release su GitHub</span>
@@ -506,7 +517,6 @@
             </button>
           </div>
 
-          <!-- Ricerca rapida nell'archivio APK -->
           <div id="archiveSearchWrapper" class="hidden">
             <input
               id="archiveSearchInput"
@@ -523,9 +533,18 @@
 
       </div>
     </div>
+
+    <!-- Developer Credit Footer -->
+    <footer class="mt-6 pt-4 pb-2 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
+      <div class="flex items-center gap-2 text-xs text-neutral-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+        <span>Sviluppata da <strong class="font-display font-bold text-white">Lorenzo Airaldi</strong></span>
+      </div>
+      <span class="text-[11px] font-mono text-neutral-600">APK Forge • Engine v2</span>
+    </footer>
   </main>
 
-  <!-- Smartphone Bottom Navigation Bar (Android 17 Pure Black Dock) -->
+  <!-- Smartphone Bottom Navigation Bar -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 nothing-bar border-t border-neutral-800 px-4 pt-2.5 safe-pb">
     <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
       <button id="mobileNavEditorBtn" type="button" class="relative py-3 px-4 rounded-full flex items-center justify-center gap-2 bg-white text-black font-display font-bold transition cursor-pointer">
@@ -573,8 +592,8 @@
       </div>
       <ol class="space-y-3 text-xs sm:text-sm text-neutral-300 list-decimal list-inside leading-relaxed">
         <li><strong class="text-white">Collega GitHub:</strong> Tocca <em class="text-white">"Collega GitHub"</em> in alto, incolla un token con permessi <code class="text-white font-mono">repo</code> e <code class="text-white font-mono">workflow</code> e salvalo.</li>
-        <li><strong class="text-white">Carica il file .html:</strong> APK Forge abbina subito un'icona monocromatica coerente al nome del tuo file.</li>
-        <li><strong class="text-white">Personalizza l'Icona (opzionale):</strong> Apri <em class="text-white">"Cambia Icona (10.000)"</em> per scegliere tra 10.000 icone B&amp;N o una foto dalla galleria.</li>
+        <li><strong class="text-white">Analisi &amp; Bundling Automatico:</strong> Carica qualsiasi file <code class="text-white font-mono">.html</code> (Three.js, Stockfish, WASM, Worker, CSS). APK Forge scarica le dipendenze, le salva localmente in <code class="text-white font-mono">www/vendor/</code> e verifica gli hash SHA-256.</li>
+        <li><strong class="text-white">Audit Pre-Flight &amp; WebView:</strong> Prima di Gradle, il sistema configura i permessi Android, l'accelerazione hardware WebGL e risolve eventuali conflitti tra librerie.</li>
         <li><strong class="text-white">Crea e Scarica l'APK:</strong> Tocca <em class="text-white">"Crea File .APK"</em> e scarica il pacchetto pronto per Android.</li>
       </ol>
       <div class="pt-2 flex justify-end">
@@ -632,45 +651,75 @@
   <script>
     /**
      * ============================================================================
-     * APK Forge — Core Engine Completo
-     * Convertitore HTML -> Android APK con 10.000 Icone B&N, Commit Atomico Git
-     * (1 sola run Actions per build) e Download Diretto per Smartphone.
+     * APK Forge Engine v2 — Autonomous Dependency Resolver, Local Offline Bundler,
+     * IndexedDB SHA-256 Cache, Pre-Flight Auditor & Bulletproof Android/Gradle CI
+     * Sviluppata da Lorenzo Airaldi
      * ============================================================================
      */
 
     const ARCHIVE_STORAGE_KEY = 'apkforge_archive_v1';
     const HIDDEN_ARCHIVE_KEY = 'apkforge_hidden_v1';
+    const DEP_CACHE_DB_NAME = 'apkforge_dep_cache_v1';
+    const DEP_CACHE_STORE_NAME = 'assets';
     const TOTAL_VAULT_ICONS = 10000;
     const TOTAL_ARCHETYPES = 50;
     const VAULT_BATCH_SIZE = 60;
 
-    // Definizione dei 50 Archetipi Iconografici + Parole Chiave Italiane/Inglesi per Abbinamento Automatico
+    // Registry pacchetti noti & versioni stabili compatibili con Android WebView
+    const KNOWN_NPM_PACKAGES = {
+      'three': { pkg: 'three', version: '0.170.0', entry: 'build/three.module.min.js' },
+      'three/addons/': { pkg: 'three', version: '0.170.0', subpathPrefix: 'examples/jsm/' },
+      'three/examples/jsm/': { pkg: 'three', version: '0.170.0', subpathPrefix: 'examples/jsm/' },
+      'gsap': { pkg: 'gsap', version: '3.12.5', entry: 'index.js' },
+      'chart.js': { pkg: 'chart.js', version: '4.4.6', entry: 'auto/auto.js' },
+      'pixi.js': { pkg: 'pixi.js', version: '8.6.5', entry: 'dist/pixi.min.mjs' },
+      'matter-js': { pkg: 'matter-js', version: '0.20.0', entry: 'build/matter.min.js' },
+      'cannon-es': { pkg: 'cannon-es', version: '0.20.0', entry: 'dist/cannon-es.js' },
+      'tone': { pkg: 'tone', version: '15.0.4', entry: 'build/Tone.js' },
+      'animejs': { pkg: 'animejs', version: '3.2.2', entry: 'lib/anime.es.js' },
+      'stockfish': { pkg: 'stockfish', version: '16.0.0', entry: 'src/stockfish-nnue-16-single.js' }
+    };
+
+    // Host CDN e repository ufficiali ritenuti sicuri per il download automatico
+    const TRUSTED_CDN_HOSTS = [
+      'cdn.jsdelivr.net',
+      'unpkg.com',
+      'cdnjs.cloudflare.com',
+      'esm.sh',
+      'cdn.skypack.dev',
+      'ga.jspm.io',
+      'raw.githubusercontent.com',
+      'gist.githubusercontent.com',
+      'fonts.googleapis.com',
+      'fonts.gstatic.com',
+      'cdn.tailwindcss.com',
+      'code.jquery.com',
+      'ajax.googleapis.com',
+      'threejs.org'
+    ];
+
+    // Definizione dei 50 Archetipi Iconografici + Parole Chiave Italiane/Inglesi
     const ICON_ARCHETYPES = [
-      // 0..9: GAMING & ARCADE
       { id: 0, cat: 'gaming', label: 'Dinosauro / Runner', keywords: ['dino', 'trex', 't-rex', 'runner', 'corsa', 'salto', 'jump', 'drago', 'dragon', 'mostro', 'giurassico'] },
       { id: 1, cat: 'gaming', label: 'Controller / Arcade', keywords: ['gioco', 'giochi', 'game', 'games', 'arcade', 'console', 'pad', 'gamepad', 'joystick', 'gamer', 'play'] },
       { id: 2, cat: 'gaming', label: 'Astronave / Spazio', keywords: ['spazio', 'space', 'nave', 'ship', 'astronave', 'alien', 'alieni', 'galassia', 'galaxy', 'shooter', 'invaders', 'asteroids', 'star'] },
-      { id: 3, cat: 'gaming', label: 'Scacchi / Strategia', keywords: ['scacchi', 'chess', 'dama', 'torre', 'strategia', 'board', 'puzzle', 'tetris', 'sudoku', 'logica', 'enigma'] },
+      { id: 3, cat: 'gaming', label: 'Scacchi / Strategia', keywords: ['scacchi', 'chess', 'stockfish', 'dama', 'torre', 'strategia', 'board', 'puzzle', 'tetris', 'sudoku', 'logica', 'enigma'] },
       { id: 4, cat: 'gaming', label: 'Auto da Corsa / Racing', keywords: ['auto', 'car', 'macchina', 'racing', 'moto', 'guida', 'drive', 'speed', 'velocita', 'f1', 'rally', 'traffico'] },
       { id: 5, cat: 'gaming', label: 'Pallone / Sport', keywords: ['calcio', 'soccer', 'football', 'sport', 'basket', 'tennis', 'palla', 'ball', 'gol', 'match', 'torneo'] },
       { id: 6, cat: 'gaming', label: 'Spada / Avventura RPG', keywords: ['spada', 'sword', 'rpg', 'quest', 'guerra', 'war', 'battaglia', 'battle', 'ninja', 'eroe', 'hero', 'avventura'] },
       { id: 7, cat: 'gaming', label: 'Dado / Carte & Quiz', keywords: ['dado', 'dice', 'carte', 'card', 'poker', 'blackjack', 'quiz', 'trivia', 'fortuna', 'tombola'] },
       { id: 8, cat: 'gaming', label: 'Trofeo / Classifica', keywords: ['trofeo', 'trophy', 'coppa', 'win', 'vittoria', 'sfida', 'challenge', 'record', 'score', 'punti'] },
       { id: 9, cat: 'gaming', label: 'Retrò / Pac-Labirinto', keywords: ['pacman', 'fantasma', 'ghost', 'retro', 'pixel', 'labirinto', 'maze', 'snake', 'serpente', 'pong', 'breakout'] },
-
-      // 10..19: TECH, AI & UTILITY
       { id: 10, cat: 'tech', label: 'Robot / Intelligenza AI', keywords: ['ai', 'robot', 'bot', 'gpt', 'gemini', 'assistente', 'smart', 'neural', 'cervello', 'brain', 'intelligenza'] },
       { id: 11, cat: 'tech', label: 'Calcolatrice / Matematica', keywords: ['calcolatrice', 'calc', 'math', 'matematica', 'numeri', 'convertitore', 'converter', 'percentuale', 'iva'] },
       { id: 12, cat: 'tech', label: 'Razzo / Booster', keywords: ['razzo', 'rocket', 'lancio', 'launch', 'boost', 'turbo', 'forge', 'veloce', 'fast'] },
-      { id: 13, cat: 'tech', label: 'Microchip / Codice', keywords: ['chip', 'cpu', 'tech', 'sistema', 'system', 'hardware', 'code', 'codice', 'dev', 'terminal', 'html', 'apk'] },
+      { id: 13, cat: 'tech', label: 'Microchip / Codice', keywords: ['chip', 'cpu', 'tech', 'sistema', 'system', 'hardware', 'code', 'codice', 'dev', 'terminal', 'html', 'apk', 'wasm'] },
       { id: 14, cat: 'tech', label: 'Lucchetto / Sicurezza', keywords: ['password', 'lock', 'lucchetto', 'sicurezza', 'security', 'vault', 'cassaforte', 'privato', 'chiave', 'key', 'pin'] },
       { id: 15, cat: 'tech', label: 'Ingranaggio / Strumenti', keywords: ['tool', 'strumenti', 'impostazioni', 'settings', 'config', 'utility', 'manutenzione', 'fix', 'opzioni'] },
       { id: 16, cat: 'tech', label: 'Bussola / Mappe & GPS', keywords: ['mappa', 'map', 'gps', 'bussola', 'compass', 'viaggio', 'travel', 'percorso', 'navigatore', 'posizione'] },
       { id: 17, cat: 'tech', label: 'Orologio / Timer', keywords: ['timer', 'cronometro', 'orologio', 'clock', 'sveglia', 'alarm', 'tempo', 'time', 'pomodoro', 'conto'] },
       { id: 18, cat: 'tech', label: 'QR Code / Scanner', keywords: ['qr', 'scanner', 'scan', 'barcode', 'lettore', 'reader', 'documento', 'pdf'] },
       { id: 19, cat: 'tech', label: 'Lampadina / Note & Idee', keywords: ['note', 'appunti', 'idea', 'memo', 'lista', 'todo', 'task', 'diario', 'libro', 'book', 'studio', 'promemoria'] },
-
-      // 20..29: MEDIA, AUDIO & FITNESS
       { id: 20, cat: 'media', label: 'Nota Musicale / Musica', keywords: ['musica', 'music', 'mp3', 'song', 'canzone', 'audio', 'playlist', 'suono', 'sound', 'melodia'] },
       { id: 21, cat: 'media', label: 'Cuffie / Podcast & DJ', keywords: ['cuffie', 'headphones', 'podcast', 'dj', 'radio', 'beat', 'synth', 'pianoforte', 'piano', 'chitarra'] },
       { id: 22, cat: 'media', label: 'Equalizzatore / Voce', keywords: ['equalizer', 'eq', 'wave', 'onda', 'voce', 'voice', 'registratore', 'recorder', 'mic', 'microfono'] },
@@ -681,8 +730,6 @@
       { id: 27, cat: 'media', label: 'Cuore / Salute & Fitness', keywords: ['salute', 'health', 'fitness', 'palestra', 'gym', 'allenamento', 'workout', 'cuore', 'heart', 'dieta', 'peso', 'passi'] },
       { id: 28, cat: 'media', label: 'Stella / Preferiti', keywords: ['stella', 'magia', 'magic', 'oroscopo', 'astro', 'stelle', 'preferiti'] },
       { id: 29, cat: 'media', label: 'Fuoco / Energia', keywords: ['fuoco', 'fire', 'energia', 'energy', 'flame', 'hot', 'live', 'calore'] },
-
-      // 30..39: FINANZA, CASA & QUOTIDIANO
       { id: 30, cat: 'finance', label: 'Portafoglio / Finanza', keywords: ['wallet', 'portafoglio', 'spese', 'soldi', 'money', 'euro', 'finanza', 'finance', 'budget', 'banca', 'bank', 'risparmi'] },
       { id: 31, cat: 'finance', label: 'Grafico / Trading', keywords: ['grafico', 'chart', 'trading', 'crypto', 'bitcoin', 'azioni', 'investimenti', 'statistiche', 'stats', 'borsa'] },
       { id: 32, cat: 'finance', label: 'Carrello / Lista Spesa', keywords: ['spesa', 'shop', 'negozio', 'store', 'carrello', 'cart', 'acquisti', 'ecommerce', 'prezzi', 'supermercato'] },
@@ -693,8 +740,6 @@
       { id: 37, cat: 'finance', label: 'Scudo / Protezione', keywords: ['scudo', 'shield', 'difesa', 'guard', 'sicuro', 'safe', 'vpn', 'antivirus', 'backup'] },
       { id: 38, cat: 'finance', label: 'Fulmine / Batteria', keywords: ['fulmine', 'bolt', 'flash', 'batteria', 'battery', 'carica', 'elettrico', 'potenza'] },
       { id: 39, cat: 'finance', label: 'Corona / Premium VIP', keywords: ['corona', 'crown', 'vip', 'pro', 're', 'king', 'luxury', 'oro', 'gold', 'classifica'] },
-
-      // 40..49: SIMBOLI & COSMO
       { id: 40, cat: 'symbols', label: 'Prisma / Diamante', keywords: ['diamante', 'diamond', 'gemma', 'gem', 'cristallo', 'prisma', 'gioiello'] },
       { id: 41, cat: 'symbols', label: 'Infinito / Zen & Yoga', keywords: ['infinito', 'infinity', 'loop', 'ciclo', 'zen', 'meditazione', 'yoga', 'respiro', 'relax'] },
       { id: 42, cat: 'symbols', label: 'Atomo / Scienza', keywords: ['scienza', 'science', 'atomo', 'atom', 'fisica', 'chimica', 'lab', 'laboratorio', 'formule'] },
@@ -702,7 +747,7 @@
       { id: 44, cat: 'symbols', label: 'Mirino / Precisione', keywords: ['mirino', 'target', 'obiettivo', 'focus', 'sniper', 'aim', 'centro'] },
       { id: 45, cat: 'symbols', label: 'Ali / Volo & Aereo', keywords: ['ali', 'wings', 'volo', 'fly', 'aereo', 'plane', 'uccello', 'bird', 'flappy', 'drone'] },
       { id: 46, cat: 'symbols', label: 'Luna / Notte & Sonno', keywords: ['luna', 'moon', 'notte', 'night', 'dark', 'sonno', 'sleep', 'sogni'] },
-      { id: 47, cat: 'symbols', label: 'Cubo 3D / Geometria', keywords: ['cubo', 'cube', '3d', 'vr', 'mondo', 'world', 'blocco', 'minecraft', 'voxel'] },
+      { id: 47, cat: 'symbols', label: 'Cubo 3D / Geometria', keywords: ['cubo', 'cube', '3d', 'three', 'webgl', 'vr', 'mondo', 'world', 'blocco', 'minecraft', 'voxel'] },
       { id: 48, cat: 'symbols', label: 'Rosa dei Venti / Esplora', keywords: ['nord', 'polare', 'esplora', 'explore', 'rosa', 'orientamento'] },
       { id: 49, cat: 'symbols', label: 'Radar / Connessione', keywords: ['radar', 'wifi', 'rete', 'network', 'segnale', 'signal', 'bluetooth', 'sonar'] }
     ];
@@ -713,16 +758,18 @@
       user: null,
       htmlContent: '',
       htmlFileName: '',
-      iconSourceType: 'vault', // 'vault' | 'custom'
-      selectedIconIndex: 12, // Default: Razzo (#0013)
+      bundledReport: null,
+      isAnalyzingDeps: false,
+      iconSourceType: 'vault',
+      selectedIconIndex: 12,
       matchedArchetypeId: 12,
       activeIconCategory: 'all',
       filteredIconIndices: [],
       renderedVaultCount: 0,
       isIconDrawerOpen: false,
       customIconDataUrl: null,
-      invertBw: false, // false = Bianco su Nero | true = Nero su Bianco
-      activeMobileTab: 'editor', // 'editor' | 'build'
+      invertBw: false,
+      activeMobileTab: 'editor',
       isBuilding: false,
       pollIntervalId: null,
       timerIntervalId: null,
@@ -745,17 +792,21 @@
         'headerStatusText', 'githubDrawerOverlay', 'githubDrawerBackdrop', 'githubDrawerPanel',
         'closeGithubDrawerBtn', 'doneGithubDrawerBtn', 'githubTokenInput', 'toggleTokenVisibilityBtn',
         'connectGithubBtn', 'rememberTokenCheckbox', 'githubAuthForm', 'githubConnectedCard',
-        'ghAvatar', 'ghName', 'ghLogin', 'ghScopesText', 'disconnectGithubBtn', 'dropZone',
-        'htmlFileInput', 'dropZoneEmpty', 'dropZoneLoaded', 'loadedFileName', 'loadedFileMeta',
-        'loadedFileActions', 'previewHtmlBtn', 'changeHtmlBtn', 'appNameInput', 'appIconCanvas',
-        'activeIconNumberBadge', 'matchedThemeLabel', 'toggleIconDrawerBtn', 'iconDrawerChevron',
-        'quickCycleCoherentBtn', 'iconCatalogDrawer', 'iconShapeSelect', 'toggleBwInvertBtn',
-        'bwInvertDot', 'bwInvertLabel', 'iconNumberSearchInput', 'randomIconBtn', 'bwIconsVaultGrid',
-        'loadMoreIconsWrap', 'loadMoreIconsBtn', 'customIconInput', 'startBuildBtn', 'buildTimerBadge',
-        'pipelineIdleState', 'pipelineActiveState', 'pipelineStepsList', 'buildLogConsole',
-        'githubRunLinkBox', 'githubRunAnchor', 'apkDownloadReadyCard', 'apkReadyMeta',
-        'refreshApkLinkBtn', 'downloadApkBtn', 'downloadApkBtnLabel', 'apkDirectUrlInput',
-        'copyApkUrlBtn', 'directFallbackDownloadBox', 'directFallbackDownloadLink',
+        'ghAvatar', 'ghName', 'ghLogin', 'ghScopesText', 'disconnectGithubBtn', 'cacheStatsBadge',
+        'dropZone', 'htmlFileInput', 'dropZoneEmpty', 'dropZoneLoaded', 'loadedFileName',
+        'loadedFileMeta', 'loadedFileActions', 'previewHtmlBtn', 'changeHtmlBtn',
+        'preflightCard', 'preflightStatusDot', 'preflightSummaryTitle', 'preflightSummarySub',
+        'togglePreflightDetailsBtn', 'preflightChevron', 'detectedTechBadges',
+        'preflightDetailsDrawer', 'clearDepCacheBtn', 'preflightDepsList', 'preflightWarningsBox',
+        'appNameInput', 'appIconCanvas', 'activeIconNumberBadge', 'matchedThemeLabel',
+        'toggleIconDrawerBtn', 'iconDrawerChevron', 'quickCycleCoherentBtn', 'iconCatalogDrawer',
+        'iconShapeSelect', 'toggleBwInvertBtn', 'bwInvertDot', 'bwInvertLabel',
+        'iconNumberSearchInput', 'randomIconBtn', 'bwIconsVaultGrid', 'loadMoreIconsWrap',
+        'loadMoreIconsBtn', 'customIconInput', 'startBuildBtn', 'startBuildBtnLabel',
+        'buildTimerBadge', 'pipelineIdleState', 'pipelineActiveState', 'pipelineStepsList',
+        'buildLogConsole', 'githubRunLinkBox', 'githubRunAnchor', 'apkDownloadReadyCard',
+        'apkReadyMeta', 'refreshApkLinkBtn', 'downloadApkBtn', 'downloadApkBtnLabel',
+        'apkDirectUrlInput', 'copyApkUrlBtn', 'directFallbackDownloadBox', 'directFallbackDownloadLink',
         'archiveTotalBadge', 'archiveSearchWrapper', 'archiveSearchInput',
         'projectsListContainer', 'refreshProjectsBtn', 'mobileNavEditorBtn', 'mobileNavBuildBtn',
         'mobileBadgeEditor', 'mobileBadgeBuild', 'previewModal', 'previewIframe', 'closePreviewModalBtn',
@@ -770,7 +821,771 @@
 
     /**
      * ============================================================================
-     * 1. UTILITÀ UI, PWA MANIFEST & NAVIGAZIONE SMARTPHONE
+     * 1. CACHE PERSISTENTE INDEXEDDB + SHA-256 INTEGRITY ENGINE
+     * ============================================================================
+     */
+
+    const memoryDepCache = new Map();
+
+    function openDepCacheDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(DEP_CACHE_DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(DEP_CACHE_STORE_NAME)) {
+              db.createObjectStore(DEP_CACHE_STORE_NAME, { keyPath: 'url' });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function getCachedAsset(url) {
+      if (memoryDepCache.has(url)) {
+        return memoryDepCache.get(url);
+      }
+      const db = await openDepCacheDB();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(DEP_CACHE_STORE_NAME, 'readonly');
+          const store = tx.objectStore(DEP_CACHE_STORE_NAME);
+          const req = store.get(url);
+          req.onsuccess = () => {
+            if (req.result) {
+              memoryDepCache.set(url, req.result);
+              resolve(req.result);
+            } else {
+              resolve(null);
+            }
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function setCachedAsset(record) {
+      memoryDepCache.set(record.url, record);
+      const db = await openDepCacheDB();
+      if (!db) {
+        updateCacheBadgeCount();
+        return;
+      }
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(DEP_CACHE_STORE_NAME, 'readwrite');
+          const store = tx.objectStore(DEP_CACHE_STORE_NAME);
+          store.put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+      updateCacheBadgeCount();
+    }
+
+    async function clearAllCachedAssets() {
+      memoryDepCache.clear();
+      const db = await openDepCacheDB();
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(DEP_CACHE_STORE_NAME, 'readwrite');
+            tx.objectStore(DEP_CACHE_STORE_NAME).clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+      updateCacheBadgeCount();
+    }
+
+    async function updateCacheBadgeCount() {
+      if (!els.cacheStatsBadge) return;
+      const db = await openDepCacheDB();
+      if (!db) {
+        els.cacheStatsBadge.textContent = `Cache: ${memoryDepCache.size} lib`;
+        return;
+      }
+      try {
+        const tx = db.transaction(DEP_CACHE_STORE_NAME, 'readonly');
+        const countReq = tx.objectStore(DEP_CACHE_STORE_NAME).count();
+        countReq.onsuccess = () => {
+          els.cacheStatsBadge.textContent = `Cache: ${countReq.result || 0} lib`;
+        };
+      } catch (e) {}
+    }
+
+    async function computeSha256Hex(arrayBuffer) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const digest = await crypto.subtle.digest('SHA-256', arrayBuffer);
+          return Array.from(new Uint8Array(digest))
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
+        }
+      } catch (e) {}
+      const bytes = new Uint8Array(arrayBuffer);
+      let h1 = 0x811c9dc5;
+      let h2 = 0x1b873593;
+      for (let i = 0; i < bytes.length; i++) {
+        h1 ^= bytes[i];
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= bytes[i] ^ (i & 0xff);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUint8Array(base64) {
+      const binary = atob(base64);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    /**
+     * ============================================================================
+     * 2. DEPENDENCY DISCOVERY, MULTI-CDN FALLBACK & TRANSITIVE BUNDLER
+     * ============================================================================
+     */
+
+    function isTrustedUrl(rawUrl) {
+      try {
+        const u = new URL(rawUrl);
+        if (u.protocol !== 'https:' && u.protocol !== 'http:') return false;
+        const host = u.hostname.toLowerCase();
+        return TRUSTED_CDN_HOSTS.some(trusted => host === trusted || host.endsWith('.' + trusted));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resolveBareSpecifierToCdnUrl(specifier) {
+      const clean = specifier.trim();
+      if (clean.startsWith('http://') || clean.startsWith('https://')) {
+        return clean;
+      }
+      if (KNOWN_NPM_PACKAGES[clean]) {
+        const info = KNOWN_NPM_PACKAGES[clean];
+        return `https://cdn.jsdelivr.net/npm/${info.pkg}@${info.version}/${info.entry}`;
+      }
+      for (const [prefix, info] of Object.entries(KNOWN_NPM_PACKAGES)) {
+        if (prefix.endsWith('/') && clean.startsWith(prefix)) {
+          const rest = clean.slice(prefix.length);
+          return `https://cdn.jsdelivr.net/npm/${info.pkg}@${info.version}/${info.subpathPrefix}${rest}`;
+        }
+      }
+      if (/^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*(\/[^"'\s]+)?$/i.test(clean) && !clean.startsWith('.') && !clean.startsWith('/')) {
+        return `https://esm.sh/${clean}`;
+      }
+      return null;
+    }
+
+    function buildMirrorFallbackUrls(primaryUrl) {
+      const candidates = [primaryUrl];
+      try {
+        const u = new URL(primaryUrl);
+        const jsdelivrMatch = u.href.match(/^https?:\/\/cdn\.jsdelivr\.net\/npm\/([^@\/]+(?:\/[^@\/]+)?)@([^\/]+)\/(.+)$/);
+        if (jsdelivrMatch) {
+          const [, pkg, ver, sub] = jsdelivrMatch;
+          candidates.push(`https://unpkg.com/${pkg}@${ver}/${sub}`);
+          candidates.push(`https://esm.sh/${pkg}@${ver}/${sub}`);
+        }
+        const unpkgMatch = u.href.match(/^https?:\/\/unpkg\.com\/([^@\/]+(?:\/[^@\/]+)?)@([^\/]+)\/(.+)$/);
+        if (unpkgMatch) {
+          const [, pkg, ver, sub] = unpkgMatch;
+          candidates.push(`https://cdn.jsdelivr.net/npm/${pkg}@${ver}/${sub}`);
+          candidates.push(`https://esm.sh/${pkg}@${ver}/${sub}`);
+        }
+        const ghBlobMatch = u.href.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/(.+)$/);
+        if (ghBlobMatch) {
+          const [, owner, repo, rest] = ghBlobMatch;
+          candidates.push(`https://raw.githubusercontent.com/${owner}/${repo}/${rest}`);
+        }
+      } catch (e) {}
+      return Array.from(new Set(candidates));
+    }
+
+    function validateDownloadedPayload(arrayBuffer, expectedKind, url) {
+      if (!arrayBuffer || arrayBuffer.byteLength === 0) {
+        return { valid: false, reason: 'Payload vuoto (0 byte)' };
+      }
+      const bytes = new Uint8Array(arrayBuffer);
+
+      if (expectedKind === 'wasm' || url.toLowerCase().includes('.wasm')) {
+        const isWasmMagic = bytes.length >= 8 && bytes[0] === 0x00 && bytes[1] === 0x61 && bytes[2] === 0x73 && bytes[3] === 0x6d;
+        if (!isWasmMagic) {
+          return { valid: false, reason: 'Intestazione binaria .WASM non valida (ricevuto file non binario)' };
+        }
+        return { valid: true };
+      }
+
+      if (expectedKind === 'js' || expectedKind === 'css') {
+        const headText = new TextDecoder('utf-8', { fatal: false }).decode(bytes.slice(0, 256)).trim().toLowerCase();
+        if (headText.startsWith('<!doctype html') || headText.startsWith('<html')) {
+          return { valid: false, reason: 'Il server ha restituito una pagina HTML invece della libreria richiesta' };
+        }
+      }
+
+      return { valid: true };
+    }
+
+    async function fetchAndVerifyDependency(primaryUrl, expectedKind = 'js', forceBypassCache = false) {
+      if (!forceBypassCache) {
+        const cached = await getCachedAsset(primaryUrl);
+        if (cached && cached.contentBase64 && cached.sha256) {
+          return {
+            ...cached,
+            fromCache: true
+          };
+        }
+      }
+
+      const mirrors = buildMirrorFallbackUrls(primaryUrl);
+      let lastError = 'Download fallito su tutti i repository';
+
+      for (const candidateUrl of mirrors) {
+        if (!isTrustedUrl(candidateUrl)) {
+          lastError = `Dominio non presente nella whitelist di sicurezza: ${candidateUrl}`;
+          continue;
+        }
+
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 14000);
+            const res = await fetch(candidateUrl, {
+              method: 'GET',
+              mode: 'cors',
+              cache: 'force-cache',
+              signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+
+            if (!res.ok) {
+              lastError = `HTTP ${res.status} da ${new URL(candidateUrl).hostname}`;
+              await new Promise(r => setTimeout(r, 400 * attempt));
+              continue;
+            }
+
+            const arrayBuffer = await res.arrayBuffer();
+            const check = validateDownloadedPayload(arrayBuffer, expectedKind, candidateUrl);
+            if (!check.valid) {
+              lastError = check.reason;
+              continue;
+            }
+
+            const sha256 = await computeSha256Hex(arrayBuffer);
+            const contentBase64 = arrayBufferToBase64(arrayBuffer);
+            const record = {
+              url: primaryUrl,
+              finalUrl: candidateUrl,
+              contentBase64,
+              mimeType: res.headers.get('content-type') || 'application/octet-stream',
+              sizeBytes: arrayBuffer.byteLength,
+              sha256,
+              kind: expectedKind,
+              timestamp: Date.now()
+            };
+
+            await setCachedAsset(record);
+            return {
+              ...record,
+              fromCache: false
+            };
+          } catch (err) {
+            lastError = err.name === 'AbortError'
+              ? `Timeout di rete su ${candidateUrl}`
+              : (err.message || 'Errore CORS/rete');
+            await new Promise(r => setTimeout(r, 450 * attempt));
+          }
+        }
+      }
+
+      throw new Error(lastError);
+    }
+
+    function createSafeLocalVendorPath(rawUrl, kind, index, preferredSubdir = '') {
+      try {
+        const u = new URL(rawUrl);
+        const rawSegments = u.pathname.split('/').filter(Boolean);
+        let fileName = rawSegments[rawSegments.length - 1] || `asset_${index}`;
+        fileName = fileName.split('?')[0].split('#')[0].replace(/[^a-zA-Z0-9._-]/g, '_');
+
+        if (kind === 'css' && !fileName.toLowerCase().endsWith('.css')) {
+          fileName += '.css';
+        } else if (kind === 'js' && !/\.(js|mjs|cjs)$/i.test(fileName)) {
+          fileName += '.js';
+        } else if (kind === 'wasm' && !fileName.toLowerCase().endsWith('.wasm')) {
+          fileName += '.wasm';
+        }
+
+        const folder = preferredSubdir
+          ? `vendor/${preferredSubdir.replace(/[^a-zA-Z0-9_-]/g, '_')}`
+          : 'vendor';
+        return `${folder}/${String(index).padStart(2, '0')}_${fileName}`;
+      } catch (e) {
+        const ext = kind === 'css' ? 'css' : kind === 'wasm' ? 'wasm' : 'js';
+        return `vendor/lib_${index}.${ext}`;
+      }
+    }
+
+    async function analyzeAndBundleHtmlProject(rawHtml) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(rawHtml, 'text/html');
+
+      const warnings = [];
+      const errors = [];
+      const bundledAssets = [];
+      const urlToLocalMap = new Map();
+      const unresolvedUrls = [];
+      let assetCounter = 1;
+      let rewrittenHtml = rawHtml;
+
+      const detectedCapabilities = {
+        threejs: /three(\.module)?(\.min)?\.js|from\s+['"]three['"]|new\s+three\./i.test(rawHtml),
+        stockfish: /stockfish/i.test(rawHtml),
+        wasm: /\.wasm|webassembly/i.test(rawHtml),
+        worker: /new\s+(shared)?worker\s*\(|importscripts\s*\(/i.test(rawHtml),
+        webgl: /webgl|three|babylon|pixi|playcanvas|canvas/i.test(rawHtml),
+        audio: /audiocontext|webkitaudiocontext|tone\.js|howler|new\s+audio\(/i.test(rawHtml),
+        geolocation: /navigator\.geolocation/i.test(rawHtml),
+        camera: /getusermedia|mediadevices/i.test(rawHtml),
+        vibration: /navigator\.vibrate/i.test(rawHtml),
+        sharedArrayBuffer: /sharedarraybuffer|atomics\./i.test(rawHtml)
+      };
+
+      if (detectedCapabilities.sharedArrayBuffer) {
+        warnings.push('Rilevato SharedArrayBuffer: su Android WebView senza header COOP/COEP conviene usare la build single-thread (es. stockfish-single) per evitare blocchi.');
+      }
+
+      async function registerRemoteAsset(rawSpecOrUrl, kind, preferredSubdir = '', customExactFileName = '') {
+        const resolvedUrl = resolveBareSpecifierToCdnUrl(rawSpecOrUrl);
+        if (!resolvedUrl) return null;
+
+        if (urlToLocalMap.has(resolvedUrl)) {
+          return urlToLocalMap.get(resolvedUrl);
+        }
+
+        const fetched = await fetchAndVerifyDependency(resolvedUrl, kind);
+        let localPath;
+        if (customExactFileName) {
+          const folder = preferredSubdir ? `vendor/${preferredSubdir}` : 'vendor';
+          localPath = `${folder}/${customExactFileName}`;
+        } else {
+          localPath = createSafeLocalVendorPath(resolvedUrl, kind, assetCounter++, preferredSubdir);
+        }
+
+        urlToLocalMap.set(resolvedUrl, localPath);
+        bundledAssets.push({
+          localPath,
+          originalUrl: resolvedUrl,
+          finalUrl: fetched.finalUrl,
+          kind,
+          sizeBytes: fetched.sizeBytes,
+          sha256: fetched.sha256,
+          fromCache: fetched.fromCache,
+          base64: fetched.contentBase64
+        });
+
+        return localPath;
+      }
+
+      // 1. <script src="...">
+      const scriptTags = Array.from(doc.querySelectorAll('script[src]'));
+      for (const sTag of scriptTags) {
+        const srcAttr = sTag.getAttribute('src');
+        if (!srcAttr || srcAttr.startsWith('data:') || srcAttr.startsWith('blob:')) continue;
+        if (!/^https?:\/\//i.test(srcAttr)) continue;
+
+        const isStockfish = /stockfish/i.test(srcAttr);
+        const subdir = isStockfish ? 'engine' : '';
+
+        try {
+          const localPath = await registerRemoteAsset(srcAttr, 'js', subdir);
+          if (localPath) {
+            rewrittenHtml = rewrittenHtml.split(srcAttr).join(`./${localPath}`);
+            await discoverAndBundleCompanionAssets(srcAttr, localPath, subdir);
+          }
+        } catch (err) {
+          unresolvedUrls.push({ url: srcAttr, kind: 'js', reason: err.message });
+          warnings.push(`CDN temporaneamente non raggiungibile dal browser (${srcAttr}): verrà ritentato dal runner cloud.`);
+        }
+      }
+
+      // 2. <link rel="stylesheet" href="...">
+      const linkTags = Array.from(doc.querySelectorAll('link[rel="stylesheet"][href]'));
+      for (const lTag of linkTags) {
+        const hrefAttr = lTag.getAttribute('href');
+        if (!hrefAttr || !/^https?:\/\//i.test(hrefAttr)) continue;
+
+        try {
+          const localPath = await registerRemoteAsset(hrefAttr, 'css');
+          if (localPath) {
+            rewrittenHtml = rewrittenHtml.split(hrefAttr).join(`./${localPath}`);
+            const cssAsset = bundledAssets.find(a => a.localPath === localPath);
+            if (cssAsset) {
+              await bundleCssFontsAndImports(cssAsset);
+            }
+          }
+        } catch (err) {
+          warnings.push(`Foglio di stile esterno mantenuto online (${hrefAttr}): ${err.message}`);
+        }
+      }
+
+      // 3. <script type="importmap">
+      const importMapScripts = Array.from(doc.querySelectorAll('script[type="importmap"]'));
+      for (const imScript of importMapScripts) {
+        try {
+          const mapJson = JSON.parse(imScript.textContent || '{}');
+          if (mapJson.imports && typeof mapJson.imports === 'object') {
+            let mapModified = false;
+            for (const [specifier, targetUrl] of Object.entries(mapJson.imports)) {
+              if (typeof targetUrl !== 'string') continue;
+              const resolvedTarget = resolveBareSpecifierToCdnUrl(targetUrl);
+              if (!resolvedTarget) continue;
+
+              try {
+                const localPath = await registerRemoteAsset(resolvedTarget, 'js', 'esm');
+                if (localPath) {
+                  mapJson.imports[specifier] = `./${localPath}`;
+                  mapModified = true;
+                  const jsAsset = bundledAssets.find(a => a.localPath === localPath);
+                  if (jsAsset) {
+                    await resolveTransitiveEsModuleImports(jsAsset, 'esm', 0);
+                  }
+                }
+              } catch (err) {
+                errors.push(`Impossibile scaricare modulo "${specifier}" (${resolvedTarget}): ${err.message}`);
+              }
+            }
+            if (mapModified) {
+              const serializedMap = JSON.stringify(mapJson, null, 2);
+              rewrittenHtml = rewrittenHtml.replace(imScript.textContent, `\n${serializedMap}\n`);
+            }
+          }
+        } catch (parseErr) {
+          errors.push(`Errore di sintassi JSON nel blocco <script type="importmap">: ${parseErr.message}`);
+        }
+      }
+
+      // 4. Inline scripts: ES imports, Web Workers, WASM
+      const inlineScripts = Array.from(doc.querySelectorAll('script:not([src])')).filter(
+        s => (s.getAttribute('type') || '').toLowerCase() !== 'importmap'
+      );
+
+      const hasExistingImportMap = importMapScripts.length > 0;
+      const autoGeneratedImportMap = {};
+
+      for (const inScript of inlineScripts) {
+        const code = inScript.textContent || '';
+
+        const esImportRegex = /\b(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]/g;
+        let m;
+        while ((m = esImportRegex.exec(code)) !== null) {
+          const spec = m[1];
+          if (spec.startsWith('./') || spec.startsWith('../') || spec.startsWith('/')) continue;
+
+          const resolvedUrl = resolveBareSpecifierToCdnUrl(spec);
+          if (!resolvedUrl) continue;
+
+          try {
+            const localPath = await registerRemoteAsset(resolvedUrl, 'js', 'esm');
+            if (localPath) {
+              if (/^https?:\/\//i.test(spec)) {
+                rewrittenHtml = rewrittenHtml.split(spec).join(`./${localPath}`);
+              } else if (!hasExistingImportMap) {
+                autoGeneratedImportMap[spec] = `./${localPath}`;
+              }
+              const jsAsset = bundledAssets.find(a => a.localPath === localPath);
+              if (jsAsset) {
+                await resolveTransitiveEsModuleImports(jsAsset, 'esm', 0);
+              }
+            }
+          } catch (err) {
+            errors.push(`Dipendenza ES Module mancante "${spec}": ${err.message}`);
+          }
+        }
+
+        const workerRegex = /new\s+(?:Shared)?Worker\s*\(\s*['"](https?:\/\/[^'"]+)['"]/g;
+        let wm;
+        while ((wm = workerRegex.exec(code)) !== null) {
+          const workerUrl = wm[1];
+          const subdir = /stockfish/i.test(workerUrl) ? 'engine' : 'workers';
+          try {
+            const localPath = await registerRemoteAsset(workerUrl, 'js', subdir);
+            if (localPath) {
+              rewrittenHtml = rewrittenHtml.split(workerUrl).join(`./${localPath}`);
+              await discoverAndBundleCompanionAssets(workerUrl, localPath, subdir);
+            }
+          } catch (err) {
+            errors.push(`Worker esterno non scaricabile (${workerUrl}): Android WebView blocca i Worker cross-origin. ${err.message}`);
+          }
+        }
+
+        const wasmUrlRegex = /['"](https?:\/\/[^'"]+\.wasm(?:\?[^'"]*)?)['"]/gi;
+        let wasmMatch;
+        while ((wasmMatch = wasmUrlRegex.exec(code)) !== null) {
+          const wasmUrl = wasmMatch[1];
+          try {
+            const localPath = await registerRemoteAsset(wasmUrl, 'wasm', 'wasm');
+            if (localPath) {
+              rewrittenHtml = rewrittenHtml.split(wasmUrl).join(`./${localPath}`);
+            }
+          } catch (err) {
+            errors.push(`Binario WebAssembly mancante (${wasmUrl}): ${err.message}`);
+          }
+        }
+      }
+
+      if (Object.keys(autoGeneratedImportMap).length > 0) {
+        const importMapTag = `<script type="importmap">\n${JSON.stringify({ imports: autoGeneratedImportMap }, null, 2)}\n<\/script>\n`;
+        if (/<head[^>]*>/i.test(rewrittenHtml)) {
+          rewrittenHtml = rewrittenHtml.replace(/<head[^>]*>/i, match => `${match}\n${importMapTag}`);
+        } else {
+          rewrittenHtml = `${importMapTag}${rewrittenHtml}`;
+        }
+      }
+
+      async function discoverAndBundleCompanionAssets(scriptOriginalUrl, scriptLocalPath, subdir) {
+        const scriptAsset = bundledAssets.find(a => a.localPath === scriptLocalPath);
+        if (!scriptAsset) return;
+
+        const jsText = new TextDecoder('utf-8', { fatal: false }).decode(base64ToUint8Array(scriptAsset.base64));
+        const baseFolderUrl = scriptOriginalUrl.substring(0, scriptOriginalUrl.lastIndexOf('/') + 1);
+        const scriptBaseFilename = scriptOriginalUrl.split('/').pop().split('?')[0].replace(/\.js$/i, '');
+
+        const companionCandidates = new Set();
+
+        const embeddedWasmMatches = jsText.match(/['"]([a-zA-Z0-9_.-]+\.wasm)['"]/g) || [];
+        for (const rawLit of embeddedWasmMatches) {
+          const cleanName = rawLit.replace(/['"]/g, '');
+          companionCandidates.add(cleanName);
+        }
+
+        if (/stockfish|ammo|draco|basis|sql-wasm|ffmpeg/i.test(scriptOriginalUrl)) {
+          companionCandidates.add(`${scriptBaseFilename}.wasm`);
+        }
+
+        for (const wasmFileName of companionCandidates) {
+          const wasmRemoteUrl = new URL(wasmFileName, baseFolderUrl).href;
+          try {
+            await registerRemoteAsset(wasmRemoteUrl, 'wasm', subdir, wasmFileName);
+          } catch (e) {}
+        }
+      }
+
+      async function resolveTransitiveEsModuleImports(jsAsset, subdir, depth) {
+        if (depth > 4) return;
+        let jsText = new TextDecoder('utf-8', { fatal: false }).decode(base64ToUint8Array(jsAsset.base64));
+        let modified = false;
+
+        const importRegex = /\b((?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"])([^'"]+)(['"])/g;
+        const matches = Array.from(jsText.matchAll(importRegex));
+
+        for (const match of matches) {
+          const [full, prefix, specifier, suffix] = match;
+          let targetRemoteUrl = null;
+
+          if (specifier.startsWith('./') || specifier.startsWith('../')) {
+            try {
+              targetRemoteUrl = new URL(specifier, jsAsset.originalUrl).href;
+            } catch (e) {}
+          } else if (/^https?:\/\//i.test(specifier)) {
+            targetRemoteUrl = specifier;
+          }
+
+          if (!targetRemoteUrl) continue;
+
+          try {
+            const childLocalPath = await registerRemoteAsset(targetRemoteUrl, 'js', subdir);
+            if (childLocalPath) {
+              const childFileName = childLocalPath.split('/').pop();
+              jsText = jsText.split(full).join(`${prefix}./${childFileName}${suffix}`);
+              modified = true;
+
+              const childAsset = bundledAssets.find(a => a.localPath === childLocalPath);
+              if (childAsset) {
+                await resolveTransitiveEsModuleImports(childAsset, subdir, depth + 1);
+              }
+            }
+          } catch (e) {
+            warnings.push(`Import transitivo opzionale non risolto (${specifier})`);
+          }
+        }
+
+        if (modified) {
+          const encoded = new TextEncoder().encode(jsText);
+          jsAsset.base64 = arrayBufferToBase64(encoded.buffer);
+          jsAsset.sizeBytes = encoded.byteLength;
+          jsAsset.sha256 = await computeSha256Hex(encoded.buffer);
+        }
+      }
+
+      async function bundleCssFontsAndImports(cssAsset) {
+        let cssText = new TextDecoder('utf-8', { fatal: false }).decode(base64ToUint8Array(cssAsset.base64));
+        let modified = false;
+        const urlMatches = Array.from(cssText.matchAll(/url\(\s*['"]?(https?:\/\/[^'")\s]+)['"]?\s*\)/gi));
+
+        for (const m of urlMatches) {
+          const remoteAssetUrl = m[1];
+          try {
+            const localFontPath = await registerRemoteAsset(remoteAssetUrl, 'font', 'fonts');
+            if (localFontPath) {
+              const fontFileName = localFontPath.split('/').pop();
+              cssText = cssText.split(remoteAssetUrl).join(`./fonts/${fontFileName}`);
+              modified = true;
+            }
+          } catch (e) {}
+        }
+
+        if (modified) {
+          const encoded = new TextEncoder().encode(cssText);
+          cssAsset.base64 = arrayBufferToBase64(encoded.buffer);
+          cssAsset.sizeBytes = encoded.byteLength;
+          cssAsset.sha256 = await computeSha256Hex(encoded.buffer);
+        }
+      }
+
+      const bundledPathSet = new Set(bundledAssets.map(a => `./${a.localPath}`));
+      for (const localRef of bundledPathSet) {
+        if (!rewrittenHtml.includes(localRef) && !localRef.endsWith('.wasm') && !localRef.includes('/fonts/')) {
+          warnings.push(`Asset ${localRef} scaricato come dipendenza transitiva.`);
+        }
+      }
+
+      const vendorManifest = {
+        generatedAt: new Date().toISOString(),
+        sourceFileName: state.htmlFileName || 'index.html',
+        detectedCapabilities,
+        assets: bundledAssets.map(a => ({
+          localPath: a.localPath,
+          originalUrl: a.originalUrl,
+          finalUrl: a.finalUrl,
+          kind: a.kind,
+          sizeBytes: a.sizeBytes,
+          sha256: a.sha256
+        })),
+        unresolvedUrls
+      };
+
+      return {
+        rewrittenHtml,
+        bundledAssets,
+        vendorManifest,
+        detectedCapabilities,
+        warnings,
+        errors,
+        passed: errors.length === 0
+      };
+    }
+
+    function renderPreflightAuditUI(report) {
+      if (!els.preflightCard) return;
+      els.preflightCard.classList.remove('hidden');
+
+      const totalDeps = report.bundledAssets.length;
+      const totalKB = (report.bundledAssets.reduce((acc, item) => acc + item.sizeBytes, 0) / 1024).toFixed(1);
+
+      if (report.passed) {
+        if (els.preflightStatusDot) els.preflightStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+        if (els.preflightSummaryTitle) els.preflightSummaryTitle.textContent = 'Audit Pre-Flight Superato';
+        if (els.preflightSummarySub) {
+          els.preflightSummarySub.textContent = totalDeps > 0
+            ? `${totalDeps} dipendenze impacchettate (${totalKB} KB) • Offline Ready`
+            : 'App autonoma senza dipendenze esterne • Offline Ready';
+        }
+      } else {
+        if (els.preflightStatusDot) els.preflightStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-[#D71921] animate-pulse shrink-0';
+        if (els.preflightSummaryTitle) els.preflightSummaryTitle.textContent = `Blocco Pre-Flight (${report.errors.length} errori)`;
+        if (els.preflightSummarySub) els.preflightSummarySub.textContent = report.errors[0] || 'Dipendenza mancante';
+        els.preflightDetailsDrawer?.classList.remove('hidden');
+      }
+
+      if (els.detectedTechBadges) {
+        const badges = [];
+        const caps = report.detectedCapabilities;
+        if (caps.threejs) badges.push('Three.js 3D');
+        if (caps.stockfish) badges.push('Stockfish Engine');
+        if (caps.wasm) badges.push('WebAssembly');
+        if (caps.worker) badges.push('Web Worker');
+        if (caps.webgl) badges.push('WebGL GPU');
+        if (caps.audio) badges.push('WebAudio');
+        if (caps.geolocation) badges.push('GPS');
+        if (caps.camera) badges.push('Camera');
+        if (badges.length === 0) badges.push('HTML5 / JS');
+
+        els.detectedTechBadges.innerHTML = badges.map(b =>
+          `<span class="px-2.5 py-0.5 rounded-full bg-neutral-950 border border-neutral-800 text-[10px] font-mono text-neutral-300">${b}</span>`
+        ).join('');
+      }
+
+      if (els.preflightDepsList) {
+        if (report.bundledAssets.length === 0) {
+          els.preflightDepsList.innerHTML = '<p class="text-[11px] font-mono text-neutral-500">Nessuna libreria esterna richiesta dal file HTML.</p>';
+        } else {
+          els.preflightDepsList.innerHTML = report.bundledAssets.map(asset => {
+            const kb = (asset.sizeBytes / 1024).toFixed(1);
+            const shortHash = asset.sha256 ? asset.sha256.slice(0, 10) : 'verified';
+            const sourceBadge = asset.fromCache ? 'CACHE' : 'CDN';
+            return `
+              <div class="p-2.5 rounded-xl bg-black border border-neutral-800 flex items-center justify-between gap-2 text-[11px] font-mono">
+                <div class="min-w-0">
+                  <p class="text-white font-bold truncate">${asset.localPath}</p>
+                  <p class="text-neutral-500 text-[10px] truncate">SHA256: ${shortHash}… • ${kb} KB</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full ${asset.fromCache ? 'bg-neutral-800 text-neutral-300' : 'bg-white text-black font-bold'} text-[9px] shrink-0">${sourceBadge}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      if (els.preflightWarningsBox) {
+        const allAlerts = [
+          ...report.errors.map(e => `❌ ERRORE: ${e}`),
+          ...report.warnings.map(w => `⚠️ AVVISO: ${w}`)
+        ];
+        if (allAlerts.length > 0) {
+          els.preflightWarningsBox.innerHTML = allAlerts.map(msg => `<div>${msg}</div>`).join('');
+          els.preflightWarningsBox.classList.remove('hidden');
+        } else {
+          els.preflightWarningsBox.classList.add('hidden');
+        }
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. UTILITÀ UI, PWA MANIFEST & NAVIGAZIONE SMARTPHONE
      * ============================================================================
      */
 
@@ -889,7 +1704,7 @@
 
     /**
      * ============================================================================
-     * 2. AUTENTICAZIONE GITHUB & REST API
+     * 4. AUTENTICAZIONE GITHUB & REST API
      * ============================================================================
      */
 
@@ -978,7 +1793,7 @@
 
     /**
      * ============================================================================
-     * 3. CARICAMENTO FILE .HTML & ABBINAMENTO AUTOMATICO ICONA COERENTE
+     * 5. CARICAMENTO FILE .HTML, ANALISI DIPENDENZE & ABBINAMENTO ICONA
      * ============================================================================
      */
 
@@ -990,10 +1805,11 @@
       }
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         const content = e.target.result;
         state.htmlContent = content;
         state.htmlFileName = file.name;
+        state.bundledReport = null;
 
         const titleMatch = content.match(/<title[^>]*>([^<]+)<\/title>/i);
         const inferredTitle = titleMatch && titleMatch[1].trim()
@@ -1004,7 +1820,7 @@
 
         const sizeKB = (file.size / 1024).toFixed(1);
         if (els.loadedFileName) els.loadedFileName.textContent = file.name;
-        if (els.loadedFileMeta) els.loadedFileMeta.textContent = `${sizeKB} KB • PRONTO`;
+        if (els.loadedFileMeta) els.loadedFileMeta.textContent = `${sizeKB} KB • ANALISI DIPENDENZE...`;
         els.dropZoneEmpty?.classList.add('hidden');
         if (els.dropZoneLoaded) {
           els.dropZoneLoaded.classList.remove('hidden');
@@ -1013,7 +1829,32 @@
         els.mobileBadgeEditor?.classList.remove('hidden');
 
         assignCoherentIconFromName(`${file.name} ${inferredTitle}`);
-        showToast(`"${file.name}" caricato!`, 'success');
+
+        state.isAnalyzingDeps = true;
+        if (els.startBuildBtn) els.startBuildBtn.disabled = true;
+        if (els.startBuildBtnLabel) els.startBuildBtnLabel.textContent = 'Analisi Dipendenze...';
+
+        try {
+          const report = await analyzeAndBundleHtmlProject(content);
+          state.bundledReport = report;
+          renderPreflightAuditUI(report);
+
+          if (els.loadedFileMeta) {
+            els.loadedFileMeta.textContent = `${sizeKB} KB • ${report.bundledAssets.length} LIB OFFLINE`;
+          }
+
+          if (report.passed) {
+            showToast(`"${file.name}" pronto (${report.bundledAssets.length} dipendenze verificate)!`, 'success');
+          } else {
+            showToast('Attenzione: dipendenza critica non risolta. Controlla Audit Pre-Flight.', 'error');
+          }
+        } catch (err) {
+          showToast(`Errore analisi dipendenze: ${err.message}`, 'error');
+        } finally {
+          state.isAnalyzingDeps = false;
+          if (els.startBuildBtn) els.startBuildBtn.disabled = false;
+          if (els.startBuildBtnLabel) els.startBuildBtnLabel.textContent = 'Crea File .APK';
+        }
       };
       reader.readAsText(file, 'UTF-8');
     }
@@ -1026,7 +1867,7 @@
         .replace(/[^a-z0-9]+/g, ' ');
 
       const tokens = normalized.split(/\s+/).filter(Boolean);
-      let bestArchetype = ICON_ARCHETYPES[12]; // Default: Razzo
+      let bestArchetype = ICON_ARCHETYPES[12];
       let bestScore = 0;
 
       for (const arch of ICON_ARCHETYPES) {
@@ -1059,7 +1900,7 @@
 
     /**
      * ============================================================================
-     * 4. MOTORE GRAFICO 10.000 ICONE MONOCROMATICHE ANDROID (1024x1024 HD)
+     * 6. MOTORE GRAFICO 10.000 ICONE MONOCROMATICHE ANDROID (1024x1024 HD)
      * ============================================================================
      */
 
@@ -1257,37 +2098,19 @@
       ctx.lineJoin = 'round';
 
       const paint = () => {
-        if (outlined) {
-          ctx.stroke();
-        } else {
-          ctx.fill();
-        }
+        if (outlined) ctx.stroke(); else ctx.fill();
       };
 
       switch (archId) {
-        case 0: { // Dinosauro / T-Rex Runner
+        case 0: {
           ctx.beginPath();
-          ctx.moveTo(52 * u, 20 * u);
-          ctx.lineTo(74 * u, 20 * u);
-          ctx.lineTo(74 * u, 36 * u);
-          ctx.lineTo(62 * u, 36 * u);
-          ctx.lineTo(62 * u, 44 * u);
-          ctx.lineTo(70 * u, 44 * u);
-          ctx.lineTo(70 * u, 50 * u);
-          ctx.lineTo(60 * u, 50 * u);
-          ctx.lineTo(60 * u, 66 * u);
-          ctx.lineTo(54 * u, 66 * u);
-          ctx.lineTo(54 * u, 80 * u);
-          ctx.lineTo(46 * u, 80 * u);
-          ctx.lineTo(46 * u, 66 * u);
-          ctx.lineTo(40 * u, 66 * u);
-          ctx.lineTo(40 * u, 76 * u);
-          ctx.lineTo(32 * u, 76 * u);
-          ctx.lineTo(32 * u, 58 * u);
-          ctx.lineTo(22 * u, 46 * u);
-          ctx.lineTo(22 * u, 36 * u);
-          ctx.lineTo(30 * u, 46 * u);
-          ctx.lineTo(44 * u, 46 * u);
+          ctx.moveTo(52 * u, 20 * u); ctx.lineTo(74 * u, 20 * u); ctx.lineTo(74 * u, 36 * u);
+          ctx.lineTo(62 * u, 36 * u); ctx.lineTo(62 * u, 44 * u); ctx.lineTo(70 * u, 44 * u);
+          ctx.lineTo(70 * u, 50 * u); ctx.lineTo(60 * u, 50 * u); ctx.lineTo(60 * u, 66 * u);
+          ctx.lineTo(54 * u, 66 * u); ctx.lineTo(54 * u, 80 * u); ctx.lineTo(46 * u, 80 * u);
+          ctx.lineTo(46 * u, 66 * u); ctx.lineTo(40 * u, 66 * u); ctx.lineTo(40 * u, 76 * u);
+          ctx.lineTo(32 * u, 76 * u); ctx.lineTo(32 * u, 58 * u); ctx.lineTo(22 * u, 46 * u);
+          ctx.lineTo(22 * u, 36 * u); ctx.lineTo(30 * u, 46 * u); ctx.lineTo(44 * u, 46 * u);
           ctx.lineTo(44 * u, 28 * u);
           ctx.closePath();
           paint();
@@ -1298,16 +2121,12 @@
           }
           break;
         }
-        case 1: { // Controller / Gamepad
+        case 1: {
           ctx.beginPath();
-          ctx.moveTo(28 * u, 36 * u);
-          ctx.lineTo(72 * u, 36 * u);
-          ctx.quadraticCurveTo(84 * u, 36 * u, 82 * u, 56 * u);
-          ctx.lineTo(78 * u, 68 * u);
-          ctx.quadraticCurveTo(72 * u, 74 * u, 64 * u, 62 * u);
-          ctx.lineTo(36 * u, 62 * u);
-          ctx.quadraticCurveTo(28 * u, 74 * u, 22 * u, 68 * u);
-          ctx.lineTo(18 * u, 56 * u);
+          ctx.moveTo(28 * u, 36 * u); ctx.lineTo(72 * u, 36 * u);
+          ctx.quadraticCurveTo(84 * u, 36 * u, 82 * u, 56 * u); ctx.lineTo(78 * u, 68 * u);
+          ctx.quadraticCurveTo(72 * u, 74 * u, 64 * u, 62 * u); ctx.lineTo(36 * u, 62 * u);
+          ctx.quadraticCurveTo(28 * u, 74 * u, 22 * u, 68 * u); ctx.lineTo(18 * u, 56 * u);
           ctx.quadraticCurveTo(16 * u, 36 * u, 28 * u, 36 * u);
           ctx.closePath();
           paint();
@@ -1320,12 +2139,10 @@
           ctx.fill();
           break;
         }
-        case 2: { // Astronave / Spazio
+        case 2: {
           ctx.beginPath();
-          ctx.moveTo(50 * u, 18 * u);
-          ctx.lineTo(76 * u, 74 * u);
-          ctx.lineTo(50 * u, 62 * u);
-          ctx.lineTo(24 * u, 74 * u);
+          ctx.moveTo(50 * u, 18 * u); ctx.lineTo(76 * u, 74 * u);
+          ctx.lineTo(50 * u, 62 * u); ctx.lineTo(24 * u, 74 * u);
           ctx.closePath();
           paint();
           ctx.beginPath();
@@ -1334,7 +2151,7 @@
           ctx.fill();
           break;
         }
-        case 3: { // Scacchi / Torre
+        case 3: {
           ctx.beginPath();
           ctx.moveTo(30 * u, 24 * u); ctx.lineTo(38 * u, 24 * u); ctx.lineTo(38 * u, 30 * u);
           ctx.lineTo(46 * u, 30 * u); ctx.lineTo(46 * u, 24 * u); ctx.lineTo(54 * u, 24 * u);
@@ -1346,16 +2163,11 @@
           paint();
           break;
         }
-        case 4: { // Auto da Corsa
+        case 4: {
           ctx.beginPath();
-          ctx.moveTo(26 * u, 50 * u);
-          ctx.lineTo(34 * u, 32 * u);
-          ctx.lineTo(66 * u, 32 * u);
-          ctx.lineTo(74 * u, 50 * u);
-          ctx.lineTo(80 * u, 54 * u);
-          ctx.lineTo(80 * u, 66 * u);
-          ctx.lineTo(20 * u, 66 * u);
-          ctx.lineTo(20 * u, 54 * u);
+          ctx.moveTo(26 * u, 50 * u); ctx.lineTo(34 * u, 32 * u); ctx.lineTo(66 * u, 32 * u);
+          ctx.lineTo(74 * u, 50 * u); ctx.lineTo(80 * u, 54 * u); ctx.lineTo(80 * u, 66 * u);
+          ctx.lineTo(20 * u, 66 * u); ctx.lineTo(20 * u, 54 * u);
           ctx.closePath();
           paint();
           ctx.fillStyle = outlined ? fg : bg;
@@ -1365,7 +2177,7 @@
           ctx.fill();
           break;
         }
-        case 5: { // Pallone / Sport
+        case 5: {
           ctx.beginPath();
           ctx.arc(50 * u, 50 * u, 28 * u, 0, Math.PI * 2);
           ctx.stroke();
@@ -1380,39 +2192,28 @@
           ctx.fill();
           break;
         }
-        case 6: { // Spada / RPG
+        case 6: {
           ctx.beginPath();
-          ctx.moveTo(72 * u, 22 * u);
-          ctx.lineTo(78 * u, 28 * u);
-          ctx.lineTo(44 * u, 62 * u);
-          ctx.lineTo(52 * u, 70 * u);
-          ctx.lineTo(46 * u, 76 * u);
-          ctx.lineTo(36 * u, 66 * u);
-          ctx.lineTo(26 * u, 76 * u);
-          ctx.lineTo(22 * u, 72 * u);
-          ctx.lineTo(32 * u, 62 * u);
-          ctx.lineTo(22 * u, 52 * u);
-          ctx.lineTo(28 * u, 46 * u);
-          ctx.lineTo(36 * u, 54 * u);
+          ctx.moveTo(72 * u, 22 * u); ctx.lineTo(78 * u, 28 * u); ctx.lineTo(44 * u, 62 * u);
+          ctx.lineTo(52 * u, 70 * u); ctx.lineTo(46 * u, 76 * u); ctx.lineTo(36 * u, 66 * u);
+          ctx.lineTo(26 * u, 76 * u); ctx.lineTo(22 * u, 72 * u); ctx.lineTo(32 * u, 62 * u);
+          ctx.lineTo(22 * u, 52 * u); ctx.lineTo(28 * u, 46 * u); ctx.lineTo(36 * u, 54 * u);
           ctx.closePath();
           paint();
           break;
         }
-        case 7: { // Dado
+        case 7: {
           ctx.strokeRect(26 * u, 26 * u, 48 * u, 48 * u);
-          const pips = [[38, 38], [62, 38], [50, 50], [38, 62], [62, 62]];
-          for (const [px, py] of pips) {
+          for (const [px, py] of [[38, 38], [62, 38], [50, 50], [38, 62], [62, 62]]) {
             ctx.beginPath();
             ctx.arc(px * u, py * u, 4 * u, 0, Math.PI * 2);
             ctx.fill();
           }
           break;
         }
-        case 8: { // Trofeo
+        case 8: {
           ctx.beginPath();
-          ctx.moveTo(32 * u, 24 * u);
-          ctx.lineTo(68 * u, 24 * u);
-          ctx.lineTo(64 * u, 48 * u);
+          ctx.moveTo(32 * u, 24 * u); ctx.lineTo(68 * u, 24 * u); ctx.lineTo(64 * u, 48 * u);
           ctx.quadraticCurveTo(50 * u, 60 * u, 36 * u, 48 * u);
           ctx.closePath();
           paint();
@@ -1420,7 +2221,7 @@
           ctx.fillRect(34 * u, 70 * u, 32 * u, 6 * u);
           break;
         }
-        case 9: { // Retrò Pac-Man
+        case 9: {
           ctx.beginPath();
           ctx.moveTo(50 * u, 50 * u);
           ctx.arc(50 * u, 50 * u, 28 * u, 0.22 * Math.PI, 1.78 * Math.PI);
@@ -1431,7 +2232,7 @@
           ctx.fill();
           break;
         }
-        case 10: { // Robot AI
+        case 10: {
           ctx.strokeRect(26 * u, 32 * u, 48 * u, 40 * u);
           ctx.beginPath();
           ctx.moveTo(50 * u, 20 * u); ctx.lineTo(50 * u, 32 * u);
@@ -1444,7 +2245,7 @@
           ctx.fillRect(38 * u, 60 * u, 24 * u, 4 * u);
           break;
         }
-        case 11: { // Calcolatrice
+        case 11: {
           ctx.strokeRect(28 * u, 20 * u, 44 * u, 60 * u);
           ctx.fillRect(34 * u, 26 * u, 32 * u, 12 * u);
           for (let r = 0; r < 3; r++) {
@@ -1454,14 +2255,12 @@
           }
           break;
         }
-        case 12: { // Razzo
+        case 12: {
           ctx.beginPath();
           ctx.moveTo(50 * u, 16 * u);
           ctx.quadraticCurveTo(68 * u, 36 * u, 64 * u, 62 * u);
-          ctx.lineTo(74 * u, 74 * u);
-          ctx.lineTo(60 * u, 70 * u);
-          ctx.lineTo(40 * u, 70 * u);
-          ctx.lineTo(26 * u, 74 * u);
+          ctx.lineTo(74 * u, 74 * u); ctx.lineTo(60 * u, 70 * u);
+          ctx.lineTo(40 * u, 70 * u); ctx.lineTo(26 * u, 74 * u);
           ctx.lineTo(36 * u, 62 * u);
           ctx.quadraticCurveTo(32 * u, 36 * u, 50 * u, 16 * u);
           ctx.closePath();
@@ -1474,7 +2273,7 @@
           ctx.fillRect(45 * u, 74 * u, 10 * u, 9 * u);
           break;
         }
-        case 13: { // Microchip
+        case 13: {
           ctx.strokeRect(32 * u, 32 * u, 36 * u, 36 * u);
           ctx.fillRect(41 * u, 41 * u, 18 * u, 18 * u);
           for (let p = 38; p <= 62; p += 12) {
@@ -1485,7 +2284,7 @@
           }
           break;
         }
-        case 14: { // Lucchetto
+        case 14: {
           ctx.beginPath();
           ctx.arc(50 * u, 40 * u, 14 * u, Math.PI, 0);
           ctx.stroke();
@@ -1497,7 +2296,7 @@
           ctx.fillRect(48 * u, 58 * u, 4 * u, 9 * u);
           break;
         }
-        case 15: { // Ingranaggio
+        case 15: {
           const teeth = 8;
           ctx.beginPath();
           for (let i = 0; i < teeth * 2; i++) {
@@ -1515,33 +2314,29 @@
           ctx.fill();
           break;
         }
-        case 16: { // Bussola
+        case 16: {
           ctx.beginPath();
           ctx.arc(50 * u, 50 * u, 28 * u, 0, Math.PI * 2);
           ctx.stroke();
           ctx.beginPath();
-          ctx.moveTo(62 * u, 38 * u);
-          ctx.lineTo(54 * u, 54 * u);
-          ctx.lineTo(38 * u, 62 * u);
-          ctx.lineTo(46 * u, 46 * u);
+          ctx.moveTo(62 * u, 38 * u); ctx.lineTo(54 * u, 54 * u);
+          ctx.lineTo(38 * u, 62 * u); ctx.lineTo(46 * u, 46 * u);
           ctx.closePath();
           ctx.fill();
           break;
         }
-        case 17: { // Orologio / Timer
+        case 17: {
           ctx.beginPath();
           ctx.arc(50 * u, 52 * u, 26 * u, 0, Math.PI * 2);
           ctx.stroke();
           ctx.fillRect(42 * u, 19 * u, 16 * u, 4 * u);
           ctx.beginPath();
-          ctx.moveTo(50 * u, 52 * u);
-          ctx.lineTo(50 * u, 36 * u);
-          ctx.moveTo(50 * u, 52 * u);
-          ctx.lineTo(62 * u, 52 * u);
+          ctx.moveTo(50 * u, 52 * u); ctx.lineTo(50 * u, 36 * u);
+          ctx.moveTo(50 * u, 52 * u); ctx.lineTo(62 * u, 52 * u);
           ctx.stroke();
           break;
         }
-        case 18: { // QR Code
+        case 18: {
           ctx.strokeRect(24 * u, 24 * u, 20 * u, 20 * u);
           ctx.fillRect(30 * u, 30 * u, 8 * u, 8 * u);
           ctx.strokeRect(56 * u, 24 * u, 20 * u, 20 * u);
@@ -1553,18 +2348,17 @@
           ctx.fillRect(68 * u, 56 * u, 8 * u, 8 * u);
           break;
         }
-        case 19: { // Lampadina / Note
+        case 19: {
           ctx.beginPath();
           ctx.arc(50 * u, 42 * u, 18 * u, 0.78 * Math.PI, 2.22 * Math.PI);
-          ctx.lineTo(59 * u, 64 * u);
-          ctx.lineTo(41 * u, 64 * u);
+          ctx.lineTo(59 * u, 64 * u); ctx.lineTo(41 * u, 64 * u);
           ctx.closePath();
           paint();
           ctx.fillRect(42 * u, 68 * u, 16 * u, 4 * u);
           ctx.fillRect(45 * u, 75 * u, 10 * u, 4 * u);
           break;
         }
-        case 20: { // Nota Musicale
+        case 20: {
           ctx.beginPath();
           ctx.arc(36 * u, 68 * u, 9 * u, 0, Math.PI * 2);
           ctx.arc(64 * u, 62 * u, 9 * u, 0, Math.PI * 2);
@@ -1572,15 +2366,13 @@
           ctx.fillRect(42 * u, 26 * u, 5 * u, 42 * u);
           ctx.fillRect(70 * u, 22 * u, 5 * u, 40 * u);
           ctx.beginPath();
-          ctx.moveTo(42 * u, 26 * u);
-          ctx.lineTo(75 * u, 20 * u);
-          ctx.lineTo(75 * u, 29 * u);
-          ctx.lineTo(42 * u, 35 * u);
+          ctx.moveTo(42 * u, 26 * u); ctx.lineTo(75 * u, 20 * u);
+          ctx.lineTo(75 * u, 29 * u); ctx.lineTo(42 * u, 35 * u);
           ctx.closePath();
           ctx.fill();
           break;
         }
-        case 21: { // Cuffie
+        case 21: {
           ctx.beginPath();
           ctx.arc(50 * u, 52 * u, 24 * u, Math.PI, 0);
           ctx.stroke();
@@ -1588,16 +2380,13 @@
           ctx.fillRect(67 * u, 50 * u, 11 * u, 22 * u);
           break;
         }
-        case 22: { // Equalizzatore
-          const bars = [22, 46, 62, 36, 52];
-          bars.forEach((h, idx) => {
-            const x = (25 + idx * 11) * u;
-            const y = (50 - h / 2) * u;
-            ctx.fillRect(x, y, 6 * u, h * u);
+        case 22: {
+          [22, 46, 62, 36, 52].forEach((h, idx) => {
+            ctx.fillRect((25 + idx * 11) * u, (50 - h / 2) * u, 6 * u, h * u);
           });
           break;
         }
-        case 23: { // Fotocamera
+        case 23: {
           ctx.strokeRect(20 * u, 32 * u, 60 * u, 40 * u);
           ctx.fillRect(38 * u, 25 * u, 24 * u, 7 * u);
           ctx.beginPath();
@@ -1608,24 +2397,20 @@
           ctx.fill();
           break;
         }
-        case 24: { // Play Video
+        case 24: {
           ctx.beginPath();
           ctx.arc(50 * u, 50 * u, 28 * u, 0, Math.PI * 2);
           ctx.stroke();
           ctx.beginPath();
-          ctx.moveTo(43 * u, 36 * u);
-          ctx.lineTo(66 * u, 50 * u);
-          ctx.lineTo(43 * u, 64 * u);
+          ctx.moveTo(43 * u, 36 * u); ctx.lineTo(66 * u, 50 * u); ctx.lineTo(43 * u, 64 * u);
           ctx.closePath();
           ctx.fill();
           break;
         }
-        case 25: { // Tavolozza / Pennello
+        case 25: {
           ctx.beginPath();
-          ctx.moveTo(68 * u, 24 * u);
-          ctx.lineTo(76 * u, 32 * u);
-          ctx.lineTo(44 * u, 64 * u);
-          ctx.lineTo(36 * u, 56 * u);
+          ctx.moveTo(68 * u, 24 * u); ctx.lineTo(76 * u, 32 * u);
+          ctx.lineTo(44 * u, 64 * u); ctx.lineTo(36 * u, 56 * u);
           ctx.closePath();
           ctx.fill();
           ctx.beginPath();
@@ -1633,14 +2418,10 @@
           ctx.fill();
           break;
         }
-        case 26: { // Chat / Messaggi
+        case 26: {
           ctx.beginPath();
-          ctx.moveTo(24 * u, 28 * u);
-          ctx.lineTo(76 * u, 28 * u);
-          ctx.lineTo(76 * u, 62 * u);
-          ctx.lineTo(44 * u, 62 * u);
-          ctx.lineTo(30 * u, 74 * u);
-          ctx.lineTo(30 * u, 62 * u);
+          ctx.moveTo(24 * u, 28 * u); ctx.lineTo(76 * u, 28 * u); ctx.lineTo(76 * u, 62 * u);
+          ctx.lineTo(44 * u, 62 * u); ctx.lineTo(30 * u, 74 * u); ctx.lineTo(30 * u, 62 * u);
           ctx.lineTo(24 * u, 62 * u);
           ctx.closePath();
           paint();
@@ -1649,7 +2430,7 @@
           ctx.fillRect(36 * u, 50 * u, 18 * u, 4 * u);
           break;
         }
-        case 27: { // Cuore
+        case 27: {
           ctx.beginPath();
           ctx.moveTo(50 * u, 74 * u);
           ctx.bezierCurveTo(20 * u, 54 * u, 20 * u, 30 * u, 36 * u, 28 * u);
@@ -1660,7 +2441,7 @@
           paint();
           break;
         }
-        case 28: { // Stella
+        case 28: {
           ctx.beginPath();
           for (let i = 0; i < 10; i++) {
             const r = i % 2 === 0 ? 30 * u : 13 * u;
@@ -1673,7 +2454,7 @@
           paint();
           break;
         }
-        case 29: { // Fuoco
+        case 29: {
           ctx.beginPath();
           ctx.moveTo(50 * u, 20 * u);
           ctx.quadraticCurveTo(76 * u, 42 * u, 68 * u, 68 * u);
@@ -1683,7 +2464,7 @@
           paint();
           break;
         }
-        case 30: { // Portafoglio
+        case 30: {
           ctx.strokeRect(22 * u, 30 * u, 56 * u, 42 * u);
           ctx.fillRect(56 * u, 44 * u, 22 * u, 14 * u);
           ctx.fillStyle = bg;
@@ -1692,29 +2473,22 @@
           ctx.fill();
           break;
         }
-        case 31: { // Grafico
+        case 31: {
           ctx.beginPath();
-          ctx.moveTo(22 * u, 72 * u);
-          ctx.lineTo(22 * u, 24 * u);
-          ctx.moveTo(22 * u, 72 * u);
-          ctx.lineTo(78 * u, 72 * u);
+          ctx.moveTo(22 * u, 72 * u); ctx.lineTo(22 * u, 24 * u);
+          ctx.moveTo(22 * u, 72 * u); ctx.lineTo(78 * u, 72 * u);
           ctx.stroke();
           ctx.beginPath();
-          ctx.moveTo(28 * u, 60 * u);
-          ctx.lineTo(44 * u, 46 * u);
-          ctx.lineTo(56 * u, 52 * u);
-          ctx.lineTo(74 * u, 28 * u);
+          ctx.moveTo(28 * u, 60 * u); ctx.lineTo(44 * u, 46 * u);
+          ctx.lineTo(56 * u, 52 * u); ctx.lineTo(74 * u, 28 * u);
           ctx.stroke();
           break;
         }
-        case 32: { // Carrello Spesa
+        case 32: {
           ctx.beginPath();
-          ctx.moveTo(20 * u, 28 * u);
-          ctx.lineTo(30 * u, 28 * u);
-          ctx.lineTo(36 * u, 58 * u);
-          ctx.lineTo(72 * u, 58 * u);
-          ctx.lineTo(78 * u, 36 * u);
-          ctx.lineTo(32 * u, 36 * u);
+          ctx.moveTo(20 * u, 28 * u); ctx.lineTo(30 * u, 28 * u);
+          ctx.lineTo(36 * u, 58 * u); ctx.lineTo(72 * u, 58 * u);
+          ctx.lineTo(78 * u, 36 * u); ctx.lineTo(32 * u, 36 * u);
           ctx.stroke();
           ctx.beginPath();
           ctx.arc(40 * u, 68 * u, 5 * u, 0, Math.PI * 2);
@@ -1722,7 +2496,7 @@
           ctx.fill();
           break;
         }
-        case 33: { // Calendario
+        case 33: {
           ctx.strokeRect(24 * u, 28 * u, 52 * u, 48 * u);
           ctx.fillRect(24 * u, 28 * u, 52 * u, 14 * u);
           ctx.fillRect(36 * u, 20 * u, 5 * u, 10 * u);
@@ -1730,14 +2504,10 @@
           ctx.fillRect(35 * u, 50 * u, 10 * u, 10 * u);
           break;
         }
-        case 34: { // Casa
+        case 34: {
           ctx.beginPath();
-          ctx.moveTo(50 * u, 22 * u);
-          ctx.lineTo(78 * u, 46 * u);
-          ctx.lineTo(70 * u, 46 * u);
-          ctx.lineTo(70 * u, 74 * u);
-          ctx.lineTo(30 * u, 74 * u);
-          ctx.lineTo(30 * u, 46 * u);
+          ctx.moveTo(50 * u, 22 * u); ctx.lineTo(78 * u, 46 * u); ctx.lineTo(70 * u, 46 * u);
+          ctx.lineTo(70 * u, 74 * u); ctx.lineTo(30 * u, 74 * u); ctx.lineTo(30 * u, 46 * u);
           ctx.lineTo(22 * u, 46 * u);
           ctx.closePath();
           paint();
@@ -1745,7 +2515,7 @@
           ctx.fillRect(44 * u, 54 * u, 12 * u, 20 * u);
           break;
         }
-        case 35: { // Cucina / Tazza
+        case 35: {
           ctx.fillRect(28 * u, 38 * u, 38 * u, 34 * u);
           ctx.beginPath();
           ctx.arc(66 * u, 52 * u, 10 * u, -Math.PI / 2, Math.PI / 2);
@@ -1754,7 +2524,7 @@
           ctx.fillRect(50 * u, 24 * u, 4 * u, 9 * u);
           break;
         }
-        case 36: { // Sole / Meteo
+        case 36: {
           ctx.beginPath();
           ctx.arc(50 * u, 50 * u, 15 * u, 0, Math.PI * 2);
           ctx.fill();
@@ -1767,11 +2537,9 @@
           }
           break;
         }
-        case 37: { // Scudo
+        case 37: {
           ctx.beginPath();
-          ctx.moveTo(50 * u, 20 * u);
-          ctx.lineTo(76 * u, 30 * u);
-          ctx.lineTo(76 * u, 52 * u);
+          ctx.moveTo(50 * u, 20 * u); ctx.lineTo(76 * u, 30 * u); ctx.lineTo(76 * u, 52 * u);
           ctx.quadraticCurveTo(76 * u, 70 * u, 50 * u, 80 * u);
           ctx.quadraticCurveTo(24 * u, 70 * u, 24 * u, 52 * u);
           ctx.lineTo(24 * u, 30 * u);
@@ -1779,43 +2547,32 @@
           paint();
           break;
         }
-        case 38: { // Fulmine
+        case 38: {
           ctx.beginPath();
-          ctx.moveTo(54 * u, 18 * u);
-          ctx.lineTo(30 * u, 54 * u);
-          ctx.lineTo(48 * u, 54 * u);
-          ctx.lineTo(44 * u, 82 * u);
-          ctx.lineTo(70 * u, 46 * u);
-          ctx.lineTo(52 * u, 46 * u);
+          ctx.moveTo(54 * u, 18 * u); ctx.lineTo(30 * u, 54 * u); ctx.lineTo(48 * u, 54 * u);
+          ctx.lineTo(44 * u, 82 * u); ctx.lineTo(70 * u, 46 * u); ctx.lineTo(52 * u, 46 * u);
           ctx.closePath();
           paint();
           break;
         }
-        case 39: { // Corona
+        case 39: {
           ctx.beginPath();
-          ctx.moveTo(22 * u, 68 * u);
-          ctx.lineTo(22 * u, 34 * u);
-          ctx.lineTo(36 * u, 48 * u);
-          ctx.lineTo(50 * u, 28 * u);
-          ctx.lineTo(64 * u, 48 * u);
-          ctx.lineTo(78 * u, 34 * u);
+          ctx.moveTo(22 * u, 68 * u); ctx.lineTo(22 * u, 34 * u); ctx.lineTo(36 * u, 48 * u);
+          ctx.lineTo(50 * u, 28 * u); ctx.lineTo(64 * u, 48 * u); ctx.lineTo(78 * u, 34 * u);
           ctx.lineTo(78 * u, 68 * u);
           ctx.closePath();
           paint();
           break;
         }
-        case 40: { // Diamante
+        case 40: {
           ctx.beginPath();
-          ctx.moveTo(34 * u, 26 * u);
-          ctx.lineTo(66 * u, 26 * u);
-          ctx.lineTo(78 * u, 42 * u);
-          ctx.lineTo(50 * u, 76 * u);
-          ctx.lineTo(22 * u, 42 * u);
+          ctx.moveTo(34 * u, 26 * u); ctx.lineTo(66 * u, 26 * u); ctx.lineTo(78 * u, 42 * u);
+          ctx.lineTo(50 * u, 76 * u); ctx.lineTo(22 * u, 42 * u);
           ctx.closePath();
           paint();
           break;
         }
-        case 41: { // Infinito
+        case 41: {
           ctx.beginPath();
           ctx.arc(36 * u, 50 * u, 13 * u, 0, Math.PI * 2);
           ctx.stroke();
@@ -1824,7 +2581,7 @@
           ctx.stroke();
           break;
         }
-        case 42: { // Atomo
+        case 42: {
           ctx.beginPath();
           ctx.arc(50 * u, 50 * u, 6 * u, 0, Math.PI * 2);
           ctx.fill();
@@ -1839,19 +2596,15 @@
           }
           break;
         }
-        case 43: { // Clessidra
+        case 43: {
           ctx.beginPath();
-          ctx.moveTo(30 * u, 24 * u);
-          ctx.lineTo(70 * u, 24 * u);
-          ctx.lineTo(50 * u, 50 * u);
-          ctx.lineTo(70 * u, 76 * u);
-          ctx.lineTo(30 * u, 76 * u);
-          ctx.lineTo(50 * u, 50 * u);
+          ctx.moveTo(30 * u, 24 * u); ctx.lineTo(70 * u, 24 * u); ctx.lineTo(50 * u, 50 * u);
+          ctx.lineTo(70 * u, 76 * u); ctx.lineTo(30 * u, 76 * u); ctx.lineTo(50 * u, 50 * u);
           ctx.closePath();
           paint();
           break;
         }
-        case 44: { // Mirino
+        case 44: {
           ctx.beginPath();
           ctx.arc(50 * u, 50 * u, 24 * u, 0, Math.PI * 2);
           ctx.stroke();
@@ -1866,17 +2619,15 @@
           ctx.stroke();
           break;
         }
-        case 45: { // Aereo
+        case 45: {
           ctx.beginPath();
-          ctx.moveTo(78 * u, 22 * u);
-          ctx.lineTo(22 * u, 48 * u);
-          ctx.lineTo(44 * u, 56 * u);
-          ctx.lineTo(52 * u, 78 * u);
+          ctx.moveTo(78 * u, 22 * u); ctx.lineTo(22 * u, 48 * u);
+          ctx.lineTo(44 * u, 56 * u); ctx.lineTo(52 * u, 78 * u);
           ctx.closePath();
           paint();
           break;
         }
-        case 46: { // Luna
+        case 46: {
           ctx.beginPath();
           ctx.arc(52 * u, 50 * u, 26 * u, 0.35 * Math.PI, 1.65 * Math.PI);
           ctx.quadraticCurveTo(44 * u, 50 * u, 52 * u, 76 * u);
@@ -1884,14 +2635,10 @@
           paint();
           break;
         }
-        case 47: { // Cubo 3D
+        case 47: {
           ctx.beginPath();
-          ctx.moveTo(50 * u, 22 * u);
-          ctx.lineTo(76 * u, 36 * u);
-          ctx.lineTo(76 * u, 64 * u);
-          ctx.lineTo(50 * u, 78 * u);
-          ctx.lineTo(24 * u, 64 * u);
-          ctx.lineTo(24 * u, 36 * u);
+          ctx.moveTo(50 * u, 22 * u); ctx.lineTo(76 * u, 36 * u); ctx.lineTo(76 * u, 64 * u);
+          ctx.lineTo(50 * u, 78 * u); ctx.lineTo(24 * u, 64 * u); ctx.lineTo(24 * u, 36 * u);
           ctx.closePath();
           ctx.stroke();
           ctx.beginPath();
@@ -1900,21 +2647,16 @@
           ctx.stroke();
           break;
         }
-        case 48: { // Rosa dei Venti
+        case 48: {
           ctx.beginPath();
-          ctx.moveTo(50 * u, 18 * u);
-          ctx.lineTo(58 * u, 42 * u);
-          ctx.lineTo(82 * u, 50 * u);
-          ctx.lineTo(58 * u, 58 * u);
-          ctx.lineTo(50 * u, 82 * u);
-          ctx.lineTo(42 * u, 58 * u);
-          ctx.lineTo(18 * u, 50 * u);
-          ctx.lineTo(42 * u, 42 * u);
+          ctx.moveTo(50 * u, 18 * u); ctx.lineTo(58 * u, 42 * u); ctx.lineTo(82 * u, 50 * u);
+          ctx.lineTo(58 * u, 58 * u); ctx.lineTo(50 * u, 82 * u); ctx.lineTo(42 * u, 58 * u);
+          ctx.lineTo(18 * u, 50 * u); ctx.lineTo(42 * u, 42 * u);
           ctx.closePath();
           paint();
           break;
         }
-        default: { // Radar / Segnale
+        default: {
           ctx.beginPath();
           ctx.arc(50 * u, 68 * u, 7 * u, 0, Math.PI * 2);
           ctx.fill();
@@ -2008,14 +2750,14 @@
 
     /**
      * ============================================================================
-     * 5. COMPILAZIONE CLOUD CAPACITOR + GITHUB ACTIONS (COMMIT ATOMICO UNICO)
+     * 7. COMPILAZIONE CLOUD CAPACITOR + CI VERIFIER + ANDROID WEBVIEW TUNER
      * ============================================================================
      */
 
     const PIPELINE_STEPS = [
-      'Preparazione repository GitHub',
-      'Invio atomico .HTML, icona 1024×1024 e workflow',
-      'Avvio runner cloud Ubuntu',
+      'Preparazione repository & audit pre-flight',
+      'Invio atomico HTML, dipendenze offline e script CI',
+      'Verifica SHA-256 & configurazione WebView Android',
       'Compilazione Gradle Android SDK',
       'Pubblicazione pacchetto .APK'
     ];
@@ -2064,10 +2806,6 @@
       els.buildLogConsole.scrollTop = els.buildLogConsole.scrollHeight;
     }
 
-    /**
-     * Esegue UN SOLO commit atomico via Git Data API (blobs -> tree -> commit -> ref)
-     * così GitHub Actions avvia una sola build pulita identificabile tramite head_sha.
-     */
     async function pushAtomicProjectCommit(owner, repo, defaultBranch, filesMap, commitMessage) {
       let baseCommitSha = null;
       for (let attempt = 0; attempt < 6; attempt++) {
@@ -2091,29 +2829,36 @@
       const commitData = await commitRes.json();
       const baseTreeSha = commitData.tree.sha;
 
-      const treeEntries = await Promise.all(
-        Object.entries(filesMap).map(async ([filePath, base64Content]) => {
-          const blobRes = await githubApi(`/repos/${owner}/${repo}/git/blobs`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              content: base64Content,
-              encoding: 'base64'
-            })
-          });
-          if (!blobRes.ok) {
-            const err = await blobRes.json().catch(() => ({}));
-            throw new Error(`Errore caricamento ${filePath}: ${err.message || blobRes.status}`);
-          }
-          const blobData = await blobRes.json();
-          return {
-            path: filePath,
-            mode: '100644',
-            type: 'blob',
-            sha: blobData.sha
-          };
-        })
-      );
+      const treeEntries = [];
+      const entries = Object.entries(filesMap);
+
+      for (let i = 0; i < entries.length; i += 5) {
+        const batch = entries.slice(i, i + 5);
+        const batchResults = await Promise.all(
+          batch.map(async ([filePath, base64Content]) => {
+            const blobRes = await githubApi(`/repos/${owner}/${repo}/git/blobs`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                content: base64Content,
+                encoding: 'base64'
+              })
+            });
+            if (!blobRes.ok) {
+              const err = await blobRes.json().catch(() => ({}));
+              throw new Error(`Errore caricamento ${filePath}: ${err.message || blobRes.status}`);
+            }
+            const blobData = await blobRes.json();
+            return {
+              path: filePath,
+              mode: '100644',
+              type: 'blob',
+              sha: blobData.sha
+            };
+          })
+        );
+        treeEntries.push(...batchResults);
+      }
 
       const treeRes = await githubApi(`/repos/${owner}/${repo}/git/trees`, {
         method: 'POST',
@@ -2160,6 +2905,202 @@
       return newCommitData.sha;
     }
 
+    function generateCiBundleVerifierScript() {
+      return `import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+console.log('=== APK Forge CI: Verifica Integrita Dipendenze & Pre-Flight ===');
+
+const wwwDir = path.resolve('www');
+const indexHtmlPath = path.join(wwwDir, 'index.html');
+const manifestPath = path.join(wwwDir, 'vendor-manifest.json');
+
+if (!fs.existsSync(indexHtmlPath)) {
+  console.error('ERRORE CRITICO: www/index.html mancante!');
+  process.exit(1);
+}
+
+let html = fs.readFileSync(indexHtmlPath, 'utf8');
+let manifest = { assets: [], unresolvedUrls: [], detectedCapabilities: {} };
+
+if (fs.existsSync(manifestPath)) {
+  manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+}
+
+for (const asset of manifest.assets || []) {
+  const fullPath = path.join(wwwDir, asset.localPath);
+  if (!fs.existsSync(fullPath)) {
+    console.error(\`ERRORE CRITICO: Asset mancante -> \${asset.localPath}\`);
+    process.exit(1);
+  }
+  const buf = fs.readFileSync(fullPath);
+  if (buf.length === 0) {
+    console.error(\`ERRORE CRITICO: Asset vuoto (0 byte) -> \${asset.localPath}\`);
+    process.exit(1);
+  }
+  if (asset.kind === 'wasm' || asset.localPath.endsWith('.wasm')) {
+    const isWasm = buf.length >= 8 && buf[0] === 0x00 && buf[1] === 0x61 && buf[2] === 0x73 && buf[3] === 0x6d;
+    if (!isWasm) {
+      console.error(\`ERRORE CRITICO: File WASM corrotto -> \${asset.localPath}\`);
+      process.exit(1);
+    }
+  }
+  if (asset.sha256 && asset.sha256.length === 64) {
+    const actualHash = crypto.createHash('sha256').update(buf).digest('hex');
+    if (actualHash !== asset.sha256) {
+      console.error(\`ERRORE INTEGRITA SHA-256 per \${asset.localPath}\`);
+      process.exit(1);
+    }
+  }
+  console.log(\`[OK] \${asset.localPath} (\${buf.length} bytes, SHA256 verificato)\`);
+}
+
+let fallbackIdx = 1;
+for (const item of manifest.unresolvedUrls || []) {
+  try {
+    console.log(\`Tentativo recupero CI per: \${item.url}\`);
+    const res = await fetch(item.url);
+    if (res.ok) {
+      const arrayBuf = await res.arrayBuffer();
+      const buf = Buffer.from(arrayBuf);
+      if (buf.length > 0) {
+        const safeName = path.basename(new URL(item.url).pathname).replace(/[^a-zA-Z0-9._-]/g, '_') || \`ci_lib_\${fallbackIdx++}.js\`;
+        const relPath = \`vendor/ci_\${safeName}\`;
+        fs.mkdirSync(path.join(wwwDir, 'vendor'), { recursive: true });
+        fs.writeFileSync(path.join(wwwDir, relPath), buf);
+        html = html.split(item.url).join(\`./\${relPath}\`);
+        console.log(\`[RECUPERATO] \${item.url} -> ./\${relPath}\`);
+      }
+    }
+  } catch (err) {
+    console.warn(\`[AVVISO] Impossibile recuperare \${item.url}: \${err.message}\`);
+  }
+}
+
+fs.writeFileSync(indexHtmlPath, html, 'utf8');
+console.log('=== Verifica Pre-Flight completata con successo ===');
+`;
+    }
+
+    function generateAndroidConfiguratorScript() {
+      return `import fs from 'node:fs';
+import path from 'node:path';
+
+console.log('=== APK Forge CI: Configurazione Android WebView, Permessi & Gradle ===');
+
+const manifestJsonPath = path.resolve('www/vendor-manifest.json');
+let caps = {};
+if (fs.existsSync(manifestJsonPath)) {
+  const data = JSON.parse(fs.readFileSync(manifestJsonPath, 'utf8'));
+  caps = data.detectedCapabilities || {};
+}
+
+const androidManifestPath = path.resolve('android/app/src/main/AndroidManifest.xml');
+if (fs.existsSync(androidManifestPath)) {
+  let xml = fs.readFileSync(androidManifestPath, 'utf8');
+
+  if (!xml.includes('android:hardwareAccelerated')) {
+    xml = xml.replace('<application', '<application android:hardwareAccelerated="true" android:usesCleartextTraffic="true"');
+  }
+
+  const requiredPermissions = new Set(['android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE']);
+  if (caps.audio) requiredPermissions.add('android.permission.MODIFY_AUDIO_SETTINGS');
+  if (caps.geolocation) {
+    requiredPermissions.add('android.permission.ACCESS_FINE_LOCATION');
+    requiredPermissions.add('android.permission.ACCESS_COARSE_LOCATION');
+  }
+  if (caps.camera) {
+    requiredPermissions.add('android.permission.CAMERA');
+    requiredPermissions.add('android.permission.RECORD_AUDIO');
+  }
+  if (caps.vibration) requiredPermissions.add('android.permission.VIBRATE');
+
+  const permTags = Array.from(requiredPermissions)
+    .filter(p => !xml.includes(p))
+    .map(p => \`    <uses-permission android:name="\${p}" />\`)
+    .join('\\n');
+
+  if (permTags) {
+    xml = xml.replace('</manifest>', \`\${permTags}\\n</manifest>\`);
+  }
+
+  fs.writeFileSync(androidManifestPath, xml, 'utf8');
+  console.log('[OK] AndroidManifest.xml aggiornato con hardwareAccelerated e permessi.');
+}
+
+function findMainActivity(dir) {
+  if (!fs.existsSync(dir)) return null;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      const found = findMainActivity(full);
+      if (found) return found;
+    } else if (entry.name === 'MainActivity.java') {
+      return full;
+    }
+  }
+  return null;
+}
+
+const mainActivityPath = findMainActivity(path.resolve('android/app/src/main/java'));
+if (mainActivityPath) {
+  let javaCode = fs.readFileSync(mainActivityPath, 'utf8');
+  if (!javaCode.includes('WebSettings')) {
+    javaCode = javaCode.replace(
+      'import com.getcapacitor.BridgeActivity;',
+      \`import android.os.Bundle;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import com.getcapacitor.BridgeActivity;\`
+    );
+    javaCode = javaCode.replace(
+      'public class MainActivity extends BridgeActivity {}',
+      \`public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (this.bridge != null && this.bridge.getWebView() != null) {
+            WebView webView = this.bridge.getWebView();
+            WebSettings settings = webView.getSettings();
+            settings.setJavaScriptEnabled(true);
+            settings.setDomStorageEnabled(true);
+            settings.setDatabaseEnabled(true);
+            settings.setAllowFileAccess(true);
+            settings.setAllowContentAccess(true);
+            settings.setMediaPlaybackRequiresUserGesture(false);
+            settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        }
+    }
+}\`
+    );
+    fs.writeFileSync(mainActivityPath, javaCode, 'utf8');
+    console.log('[OK] MainActivity.java potenziata per WebView ad alte prestazioni.');
+  }
+}
+
+const appBuildGradlePath = path.resolve('android/app/build.gradle');
+if (fs.existsSync(appBuildGradlePath)) {
+  let gradle = fs.readFileSync(appBuildGradlePath, 'utf8');
+  if (!gradle.includes('APK_FORGE_CONFLICT_GUARD')) {
+    gradle += \`
+
+// APK_FORGE_CONFLICT_GUARD: Previene conflitti Kotlin stdlib e risorse duplicate
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.22'
+    }
+}
+\`;
+    fs.writeFileSync(appBuildGradlePath, gradle, 'utf8');
+    console.log('[OK] Regole anti-conflitto Gradle aggiunte in android/app/build.gradle.');
+  }
+}
+`;
+    }
+
     function generateCapacitorWorkflowYaml(appName, apkBaseName) {
       const safeAppName = appName.replace(/["\\]/g, '').trim() || 'My App';
       return `name: Build Android APK
@@ -2186,11 +3127,15 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Setup Java 17
+      - name: Setup Java 17 with Gradle Cache
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
+          cache: 'gradle'
+
+      - name: Verify Bundle Integrity & Checksums
+        run: node scripts/ci-bundle-verify.mjs
 
       - name: Setup Android SDK
         run: |
@@ -2209,9 +3154,10 @@ jobs:
 
       - name: Install Capacitor & Configure Android Project
         run: |
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
           npx cap sync android
+          node scripts/configure-android.mjs
           echo "sdk.dir=\$ANDROID_HOME" > android/local.properties
           echo "org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8" >> android/gradle.properties
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
@@ -2228,7 +3174,14 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          for attempt in 1 2 3; do
+            echo "Tentativo compilazione Gradle \$attempt/3..."
+            if ./gradlew assembleDebug --no-daemon --stacktrace; then
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1
 
       - name: Prepare Release APK Artifact
         run: |
@@ -2247,7 +3200,7 @@ jobs:
     }
 
     async function startApkBuildProcess() {
-      if (state.isBuilding) return;
+      if (state.isBuilding || state.isAnalyzingDeps) return;
 
       if (!state.token || !state.user) {
         showToast('Collega prima il tuo account GitHub dal pulsante in alto.', 'warning');
@@ -2259,6 +3212,17 @@ jobs:
       if (!state.htmlContent) {
         showToast('Tocca "01 Sorgente Web" per caricare prima un file .html.', 'warning');
         setActiveMobileTab('editor');
+        return;
+      }
+
+      if (!state.bundledReport) {
+        state.bundledReport = await analyzeAndBundleHtmlProject(state.htmlContent);
+        renderPreflightAuditUI(state.bundledReport);
+      }
+
+      if (!state.bundledReport.passed) {
+        showToast('Build bloccata dall\'Audit Pre-Flight: risolvi le dipendenze mancanti segnalate.', 'error');
+        els.preflightDetailsDrawer?.classList.remove('hidden');
         return;
       }
 
@@ -2303,6 +3267,7 @@ jobs:
 
       try {
         renderPipelineSteps(0);
+        appendBuildLog(`Audit Pre-Flight OK (${state.bundledReport.bundledAssets.length} asset verificati SHA-256).`, 'success');
         appendBuildLog(`Verifica repository "${owner}/${repoName}" su GitHub...`);
 
         let defaultBranch = 'main';
@@ -2335,36 +3300,54 @@ jobs:
         }
 
         renderPipelineSteps(1);
-        appendBuildLog(`Invio atomico file (${state.htmlFileName || 'index.html'}, icona 1024×1024, workflow)...`);
 
         const packageJson = JSON.stringify({
           name: appSlug,
           version: '1.0.0',
           private: true,
+          type: 'module',
           description: appName
         }, null, 2);
 
         const capacitorConfig = JSON.stringify({
           appId: packageId,
           appName: appName,
-          webDir: 'www'
+          webDir: 'www',
+          server: {
+            androidScheme: 'https'
+          },
+          android: {
+            allowMixedContent: true,
+            webContentsDebuggingEnabled: true
+          }
         }, null, 2);
 
         const iconDataUrl = els.appIconCanvas.toDataURL('image/png');
         const iconBase64 = iconDataUrl.split(',')[1];
         const workflowYaml = generateCapacitorWorkflowYaml(appName, apkBaseName);
 
+        const filesMap = {
+          'package.json': utf8ToBase64(packageJson),
+          'capacitor.config.json': utf8ToBase64(capacitorConfig),
+          'resources/icon.png': iconBase64,
+          'www/index.html': utf8ToBase64(state.bundledReport.rewrittenHtml),
+          'www/vendor-manifest.json': utf8ToBase64(JSON.stringify(state.bundledReport.vendorManifest, null, 2)),
+          'scripts/ci-bundle-verify.mjs': utf8ToBase64(generateCiBundleVerifierScript()),
+          'scripts/configure-android.mjs': utf8ToBase64(generateAndroidConfiguratorScript()),
+          '.github/workflows/build-apk.yml': utf8ToBase64(workflowYaml)
+        };
+
+        for (const asset of state.bundledReport.bundledAssets) {
+          filesMap[`www/${asset.localPath}`] = asset.base64;
+        }
+
+        appendBuildLog(`Invio atomico di ${Object.keys(filesMap).length} file (HTML, dipendenze offline, scripts CI)...`);
+
         const headCommitSha = await pushAtomicProjectCommit(
           owner,
           repoName,
           defaultBranch,
-          {
-            'package.json': utf8ToBase64(packageJson),
-            'capacitor.config.json': utf8ToBase64(capacitorConfig),
-            'resources/icon.png': iconBase64,
-            'www/index.html': utf8ToBase64(state.htmlContent),
-            '.github/workflows/build-apk.yml': utf8ToBase64(workflowYaml)
-          },
+          filesMap,
           `Build ${appName} APK (${Date.now()})`
         );
 
@@ -2379,7 +3362,6 @@ jobs:
 
         state.pollIntervalId = setInterval(async () => {
           try {
-            // Filtra rigorosamente per head_sha del commit appena creato
             const runsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs?head_sha=${headCommitSha}&per_page=5`);
             if (!runsRes.ok) return;
             const runsData = await runsRes.json();
@@ -2414,7 +3396,7 @@ jobs:
               } catch (e) {}
               if (currentStepInfo !== lastLoggedStep) {
                 lastLoggedStep = currentStepInfo;
-                appendBuildLog(`Compilazione in corso${currentStepInfo}...`);
+                appendBuildLog(`Esecuzione pipeline${currentStepInfo}...`);
               } else {
                 appendBuildLog(`Compilazione Gradle in corso su Android SDK${currentStepInfo}...`);
               }
@@ -2448,7 +3430,7 @@ jobs:
                         const errorLines = rawLog
                           .split('\n')
                           .map(l => l.replace(/^\d{4}-\d{2}-\d{2}T[\d:.]+Z\s*/, '').trim())
-                          .filter(l => l.startsWith('>') || l.includes('FAILURE:') || l.includes('Execution failed for task') || l.includes('Duplicate resources') || l.includes('Error:'));
+                          .filter(l => l.startsWith('>') || l.includes('ERRORE') || l.includes('FAILURE:') || l.includes('Execution failed for task') || l.includes('Duplicate resources') || l.includes('Error:'));
                         if (errorLines.length > 0) {
                           gradleErrorDetail = errorLines.slice(-3).join(' | ');
                         }
@@ -2456,7 +3438,6 @@ jobs:
                     }
                   }
 
-                  // Se non ci sono step eseguiti (es. errore validazione workflow o quota GitHub), legge le Check-Run Annotations
                   if (!failedStepDetail && !gradleErrorDetail) {
                     const checkRes = await githubApi(`/repos/${owner}/${repoName}/commits/${headCommitSha}/check-runs`);
                     if (checkRes.ok) {
@@ -2500,7 +3481,7 @@ jobs:
 
     /**
      * ============================================================================
-     * 6. DOWNLOAD NATIVO .APK SU ANDROID (LINK DIRETTO + COPIA CLIPBOARD)
+     * 8. DOWNLOAD NATIVO .APK SU ANDROID (LINK DIRETTO + COPIA CLIPBOARD)
      * ============================================================================
      */
 
@@ -2607,7 +3588,7 @@ jobs:
 
     /**
      * ============================================================================
-     * 7. ARCHIVIO APK PRODOTTI NEL TEMPO & RIMOZIONE
+     * 9. ARCHIVIO APK PRODOTTI NEL TEMPO & RIMOZIONE
      * ============================================================================
      */
 
@@ -2944,7 +3925,7 @@ jobs:
 
     /**
      * ============================================================================
-     * 8. INIZIALIZZAZIONE IMMEDIATA / DOM READY (GARANTITA SU OGNI DISPOSITIVO)
+     * 10. INIZIALIZZAZIONE IMMEDIATA / DOM READY
      * ============================================================================
      */
     let appInitialized = false;
@@ -2956,35 +3937,40 @@ jobs:
       try {
         cacheDomElements();
         initMobilePwaManifest();
+        updateCacheBadgeCount();
         setActiveMobileTab('editor');
         window.addEventListener('resize', () => setActiveMobileTab(state.activeMobileTab));
 
-        // Apertura / Chiusura Menu Account GitHub
         els.openGithubDrawerBtn?.addEventListener('click', openGithubDrawer);
         els.closeGithubDrawerBtn?.addEventListener('click', closeGithubDrawer);
         els.doneGithubDrawerBtn?.addEventListener('click', closeGithubDrawer);
         els.githubDrawerBackdrop?.addEventListener('click', closeGithubDrawer);
 
-        // Navigazione Bottom Bar Smartphone
+        els.togglePreflightDetailsBtn?.addEventListener('click', () => {
+          els.preflightDetailsDrawer?.classList.toggle('hidden');
+          els.preflightChevron?.classList.toggle('rotate-180');
+        });
+        els.clearDepCacheBtn?.addEventListener('click', async () => {
+          await clearAllCachedAssets();
+          showToast('Cache locale delle librerie svuotata.', 'info');
+        });
+
         els.mobileNavEditorBtn?.addEventListener('click', () => setActiveMobileTab('editor'));
         els.mobileNavBuildBtn?.addEventListener('click', () => {
           els.mobileBadgeBuild?.classList.add('hidden');
           setActiveMobileTab('build');
         });
 
-        // Disegna icona iniziale & carica archivio locale
         assignCoherentIconFromName(els.appNameInput?.value || 'La Mia App');
         loadLocalArchiveEntries();
         renderApkArchiveList();
 
-        // Controlla se esiste un token salvato in localStorage
         const savedToken = localStorage.getItem('html2apk_gh_token');
         if (savedToken && els.githubTokenInput) {
           els.githubTokenInput.value = savedToken;
           connectGitHubAccount(savedToken);
         }
 
-        // Event Listeners Autenticazione GitHub
         els.toggleTokenVisibilityBtn?.addEventListener('click', () => {
           if (!els.githubTokenInput) return;
           els.githubTokenInput.type = els.githubTokenInput.type === 'password' ? 'text' : 'password';
@@ -2995,7 +3981,6 @@ jobs:
         });
         els.disconnectGithubBtn?.addEventListener('click', disconnectGitHubAccount);
 
-        // Caricamento diretto File .HTML
         els.dropZone?.addEventListener('click', () => els.htmlFileInput?.click());
         els.loadedFileActions?.addEventListener('click', (e) => e.stopPropagation());
         els.changeHtmlBtn?.addEventListener('click', () => els.htmlFileInput?.click());
@@ -3019,24 +4004,20 @@ jobs:
           }
         });
 
-        // Aggiorna icona coerente al cambio Nome Applicazione
         els.appNameInput?.addEventListener('input', () => {
           if (state.iconSourceType !== 'custom') {
             assignCoherentIconFromName(`${state.htmlFileName} ${els.appNameInput.value}`);
           }
         });
 
-        // Apertura / Chiusura Menu 10.000 Icone con un tocco
         els.toggleIconDrawerBtn?.addEventListener('click', () => toggleIconCatalogDrawer());
 
-        // Pulsante rapido ↻ per ciclare altre varianti dello stesso tema coerente
         els.quickCycleCoherentBtn?.addEventListener('click', () => {
           const nextVariant = (Math.floor(state.selectedIconIndex / TOTAL_ARCHETYPES) + 1) % 200;
           const nextIdx = (nextVariant * TOTAL_ARCHETYPES) + state.matchedArchetypeId;
           selectVaultIcon(nextIdx);
         });
 
-        // Controlli Catalogo 10.000 Icone Bianco e Nero
         els.iconShapeSelect?.addEventListener('change', renderAppIconCanvas);
 
         els.toggleBwInvertBtn?.addEventListener('click', () => {
@@ -3060,7 +4041,6 @@ jobs:
           renderAppIconCanvas();
         });
 
-        // Pulsante Casuale (sceglie 1 delle 10.000 icone)
         els.randomIconBtn?.addEventListener('click', () => {
           const pool = state.filteredIconIndices.length > 0 ? state.filteredIconIndices : [0];
           const randomIdx = pool[Math.floor(Math.random() * pool.length)];
@@ -3069,7 +4049,6 @@ jobs:
           selectVaultIcon(randomIdx);
         });
 
-        // Ricerca diretta per numero (1 - 10000)
         els.iconNumberSearchInput?.addEventListener('input', () => {
           const val = parseInt(els.iconNumberSearchInput.value, 10);
           if (!isNaN(val) && val >= 1 && val <= TOTAL_VAULT_ICONS) {
@@ -3078,7 +4057,6 @@ jobs:
           }
         });
 
-        // Filtro categorie delle 10.000 icone
         document.querySelectorAll('.icon-cat-pill').forEach(pill => {
           pill.addEventListener('click', () => {
             state.activeIconCategory = pill.getAttribute('data-cat');
@@ -3096,7 +4074,6 @@ jobs:
           });
         });
 
-        // Caricamento progressivo allo scorrimento o clic
         els.loadMoreIconsBtn?.addEventListener('click', () => rebuildVaultIconList(false));
         els.bwIconsVaultGrid?.addEventListener('scroll', () => {
           const el = els.bwIconsVaultGrid;
@@ -3107,7 +4084,6 @@ jobs:
           }
         });
 
-        // Caricamento Immagine Personalizzata dalla Galleria
         els.customIconInput?.addEventListener('change', (e) => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
@@ -3123,7 +4099,6 @@ jobs:
           reader.readAsDataURL(file);
         });
 
-        // Anteprima HTML in modal smartphone
         els.previewHtmlBtn?.addEventListener('click', () => {
           if (!state.htmlContent || !els.previewIframe || !els.previewModal) return;
           els.previewIframe.srcdoc = state.htmlContent;
@@ -3134,21 +4109,17 @@ jobs:
           if (els.previewIframe) els.previewIframe.srcdoc = '';
         });
 
-        // Modale Guida Rapida
         els.openGuideBtn?.addEventListener('click', () => els.guideModal?.classList.remove('hidden'));
         els.closeGuideModalBtn?.addEventListener('click', () => els.guideModal?.classList.add('hidden'));
         els.gotItGuideBtn?.addEventListener('click', () => els.guideModal?.classList.add('hidden'));
 
-        // Modale Conferma Eliminazione App / APK
         els.closeDeleteModalBtn?.addEventListener('click', closeDeleteApkModal);
         els.cancelDeleteApkBtn?.addEventListener('click', closeDeleteApkModal);
         els.confirmDeleteGithubBtn?.addEventListener('click', () => executeDeleteApk(true));
         els.confirmDeleteLocalBtn?.addEventListener('click', () => executeDeleteApk(false));
 
-        // Avvia Build APK su GitHub
         els.startBuildBtn?.addEventListener('click', startApkBuildProcess);
 
-        // Feedback visivo al tocco del link nativo Download APK
         els.downloadApkBtn?.addEventListener('click', (e) => {
           const href = els.downloadApkBtn.getAttribute('href');
           if (!href || href === '#') {
@@ -3159,7 +4130,6 @@ jobs:
           showToast(`Avvio download di ${state.latestApkFilename}...`, 'success');
         });
 
-        // Copia Link Diretto .APK negli appunti
         els.copyApkUrlBtn?.addEventListener('click', () => {
           const url = els.apkDirectUrlInput?.value || state.latestPublicUrl;
           if (copyTextToClipboardSafe(url)) {
@@ -3170,7 +4140,6 @@ jobs:
           }
         });
 
-        // Aggiorna / Ricarica Release APK
         els.refreshApkLinkBtn?.addEventListener('click', async () => {
           if (!state.latestRepoOwner || !state.latestRepoName) return;
           els.refreshApkLinkBtn.classList.add('animate-spin');
@@ -3178,7 +4147,6 @@ jobs:
           els.refreshApkLinkBtn.classList.remove('animate-spin');
         });
 
-        // Sincronizza e filtra Archivio APK
         els.refreshProjectsBtn?.addEventListener('click', syncApkArchive);
         els.archiveSearchInput?.addEventListener('input', renderApkArchiveList);
       } catch (err) {

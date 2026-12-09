@@ -1,5 +1,12 @@
 {
   "appId": "com.lorenzoairaldicmd.apkforge",
   "appName": "APK Forge",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": true
+  }
 }

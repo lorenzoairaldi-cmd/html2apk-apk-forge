@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-console.log('=== APK Forge CI: Configurazione Android WebView, Permessi & Gradle ===');
+console.log('=== APK Forge CI: Configurazione Android WebView, AndroidX, Material & Gradle ===');
 
 const manifestJsonPath = path.resolve('www/vendor-manifest.json');
 let caps = {};
@@ -96,10 +96,17 @@ import com.getcapacitor.BridgeActivity;`
 const appBuildGradlePath = path.resolve('android/app/build.gradle');
 if (fs.existsSync(appBuildGradlePath)) {
   let gradle = fs.readFileSync(appBuildGradlePath, 'utf8');
-  if (!gradle.includes('APK_FORGE_CONFLICT_GUARD')) {
+  if (!gradle.includes('APK_FORGE_ANDROID_LIBS_STACK')) {
     gradle += `
 
-// APK_FORGE_CONFLICT_GUARD: Previene conflitti Kotlin stdlib e risorse duplicate
+// APK_FORGE_ANDROID_LIBS_STACK: Librerie AndroidX, WebKit & Material pre-integrate + protezione conflitti
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.core:core-ktx:1.13.1'
+}
+
 configurations.all {
     resolutionStrategy {
         force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
@@ -109,6 +116,6 @@ configurations.all {
 }
 `;
     fs.writeFileSync(appBuildGradlePath, gradle, 'utf8');
-    console.log('[OK] Regole anti-conflitto Gradle aggiunte in android/app/build.gradle.');
+    console.log('[OK] Librerie AndroidX/Material e regole anti-conflitto Gradle aggiunte in android/app/build.gradle.');
   }
 }

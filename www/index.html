@@ -11,7 +11,7 @@
   <title>APK Forge — Converti HTML in APK Android</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Roboto (Android 17 System UI Style) + JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans & Roboto + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="./vendor/01_css2.css" rel="stylesheet" />
@@ -39,7 +39,6 @@
     };
   </script>
   <style>
-    /* Total Black OLED & Android 17 Expressive Dark Aesthetics */
     * {
       -webkit-tap-highlight-color: transparent;
     }
@@ -92,7 +91,7 @@
   <!-- Toast Notification Container (Zero alert() nativi) -->
   <div id="toastContainer" class="fixed top-20 sm:top-auto sm:bottom-5 right-0 sm:right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- Top Navigation Header (Distribuito perfettamente per Smartphone & Desktop) -->
+  <!-- Top Navigation Header -->
   <header class="sticky top-0 z-40 nothing-bar border-b border-neutral-800">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
       <!-- Brand Identity -->
@@ -105,15 +104,14 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-display font-extrabold text-base sm:text-xl tracking-tight text-white whitespace-nowrap">APK Forge</h1>
-            <span class="hidden md:inline-flex px-2 py-0.5 rounded-full bg-neutral-900 border border-neutral-700 text-[10px] font-mono text-emerald-400">ENGINE v2</span>
+            <span class="hidden md:inline-flex px-2 py-0.5 rounded-full bg-neutral-900 border border-neutral-700 text-[10px] font-mono text-emerald-400">ENGINE v2.4</span>
           </div>
-          <p class="text-[11px] font-sans text-neutral-400 hidden sm:block">Bundler dipendenze offline, WASM &amp; build Android Gradle</p>
+          <p class="text-[11px] font-sans text-neutral-400 hidden sm:block">Download diretto sincrono WebView-Safe, bundler offline &amp; Gradle</p>
         </div>
       </div>
 
       <!-- Header Right Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <!-- Pulsante Menu Account GitHub (Apri / Chiudi) -->
         <button id="openGithubDrawerBtn" type="button" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-full bg-neutral-950 hover:bg-neutral-900 active:scale-95 border border-neutral-700 text-[11px] sm:text-xs font-display font-bold text-white transition cursor-pointer min-w-0" title="Apri impostazioni account GitHub">
           <span id="headerStatusDot" class="w-2 h-2 rounded-full bg-[#D71921] animate-pulse shrink-0"></span>
           <img id="headerAvatarMini" src="" alt="" class="hidden w-4 h-4 sm:w-5 sm:h-5 rounded-full object-cover border border-white/60 grayscale shrink-0" />
@@ -123,7 +121,6 @@
           </svg>
         </button>
 
-        <!-- Help Guide Button -->
         <button id="openGuideBtn" type="button" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center transition shrink-0 cursor-pointer" title="Guida rapida">
           <span class="font-display font-bold text-xs sm:text-sm">?</span>
         </button>
@@ -158,7 +155,6 @@
       </div>
 
       <div class="pt-5 space-y-5">
-        <!-- Token Input Form -->
         <div id="githubAuthForm" class="space-y-4">
           <div class="p-4 rounded-2xl bg-black border border-neutral-800 flex items-center justify-between gap-3">
             <p class="text-xs text-neutral-300 leading-relaxed">
@@ -201,7 +197,6 @@
           </button>
         </div>
 
-        <!-- Connected Profile Card -->
         <div id="githubConnectedCard" class="hidden space-y-4">
           <div class="p-4 rounded-2xl bg-black border border-neutral-700 space-y-3">
             <div class="flex items-center gap-3.5">
@@ -239,11 +234,37 @@
 
         <section data-mobile-section="editor" class="nothing-card rounded-3xl p-4 sm:p-6 space-y-5">
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-neutral-900">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <h2 class="font-display font-bold text-base sm:text-lg tracking-tight text-white">Crea pacchetto .APK</h2>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <h2 class="font-display font-bold text-base sm:text-lg tracking-tight text-white truncate">Crea pacchetto .APK</h2>
             </div>
-            <span id="cacheStatsBadge" class="text-[11px] font-mono text-neutral-500">Cache: 0 lib</span>
+
+            <!-- Pulsante Diretto 1-Click: Scarica tutte le librerie subito (WebView Safe) -->
+            <button id="downloadAllLibsDirectBtn" type="button" class="px-3.5 py-2 rounded-full bg-white hover:bg-neutral-200 active:scale-95 text-black text-[11px] font-display font-extrabold flex items-center gap-1.5 shrink-0 transition cursor-pointer disabled:opacity-50" title="Scarica tutte le 14 librerie Android e GitHub insieme senza sceglierle">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span id="downloadAllLibsDirectLabel">Scarica Librerie (14)</span>
+            </button>
+          </div>
+
+          <!-- Barra di avanzamento inline immediata per le 14 librerie -->
+          <div id="directLibsProgressWrap" class="hidden p-3.5 rounded-2xl bg-black border border-neutral-800 space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-mono text-white">
+              <span id="directLibsProgressLabel">Scaricamento automatico di tutte le librerie...</span>
+              <span id="directLibsProgressPct">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-neutral-900 overflow-hidden">
+              <div id="directLibsProgressBar" class="h-full bg-white transition-all duration-150" style="width: 0%"></div>
+            </div>
+            <!-- Azione diretta post-download se la WebView interna blocca i blob automatici -->
+            <div id="directLibsManualFallbackBar" class="hidden pt-1 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-neutral-400">Archivio .ZIP pronto:</span>
+              <div class="flex items-center gap-1.5">
+                <a id="directLibsSaveZipAnchor" href="#" download="apk-forge-tutte-le-librerie-android.zip" class="px-3 py-1.5 rounded-full bg-white text-black font-display font-bold text-[11px] no-underline">Salva .ZIP</a>
+                <button id="directLibsShareZipBtn" type="button" class="px-3 py-1.5 rounded-full bg-neutral-900 border border-neutral-700 text-white font-display font-bold text-[11px] cursor-pointer">Invia / Salva</button>
+              </div>
+            </div>
           </div>
 
           <!-- STEP 01: Scegli File .HTML -->
@@ -453,17 +474,7 @@
             <div class="rounded-2xl bg-black border border-neutral-800 p-3.5 font-mono text-[11px] text-neutral-300 max-h-48 overflow-y-auto space-y-1" id="buildLogConsole">
               <div class="text-neutral-500">&gt; Sistema pronto.</div>
             </div>
-
-            <div id="githubRunLinkBox" class="hidden flex items-center justify-between p-3.5 rounded-2xl bg-black border border-neutral-800 text-xs">
-              <span class="text-neutral-400 font-mono">LOG REMOTO:</span>
-              <a id="githubRunAnchor" href="#" target="_blank" rel="noopener noreferrer" class="text-white hover:underline font-bold flex items-center gap-1">
-                <span>GitHub Actions</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            </div>
-
+            <!-- APK READY DOWNLOAD CARD (Download Diretto Interno + Condivisione/Salvataggio) -->
             <div id="apkDownloadReadyCard" class="hidden p-4 rounded-2xl bg-black border-2 border-white space-y-3.5">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -475,23 +486,41 @@
                     <p id="apkReadyMeta" class="text-xs font-mono text-neutral-400 truncate">Pronto per l'installazione</p>
                   </div>
                 </div>
-                <button id="refreshApkLinkBtn" type="button" class="w-9 h-9 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center shrink-0 transition cursor-pointer" title="Aggiorna link diretto">
+                <button id="refreshApkLinkBtn" type="button" class="w-9 h-9 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center shrink-0 transition cursor-pointer" title="Aggiorna pacchetto">
                   ↻
                 </button>
               </div>
 
-              <a id="downloadApkBtn" href="#" target="_blank" rel="noopener noreferrer" download="app.apk" class="w-full py-3.5 px-5 rounded-full bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-extrabold text-sm transition flex items-center justify-center gap-2 cursor-pointer no-underline">
+              <!-- Pulsante di download diretto interno all'app -->
+              <button id="downloadApkDirectAnchor" type="button" class="w-full py-3.5 px-5 rounded-full bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-extrabold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
                 <span id="downloadApkBtnLabel">Scarica File .APK</span>
-              </a>
+              </button>
+
+              <!-- Barra avanzamento scaricamento binario interno -->
+              <div id="apkDirectProgressWrap" class="hidden space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-mono text-neutral-300">
+                  <span id="apkDirectProgressStatus">Scaricamento in corso...</span>
+                  <span id="apkDirectProgressPct">0%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-neutral-900 overflow-hidden">
+                  <div id="apkDirectProgressBar" class="h-full bg-white transition-all duration-150" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button id="shareApkFileBtn" type="button" class="py-2.5 px-3 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-95 border border-neutral-700 text-xs font-bold text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span>Invia / Installa</span>
+                </button>
+                <button id="copyApkUrlBtn" type="button" class="py-2.5 px-3 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-95 border border-neutral-700 text-xs font-bold text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span>Copia Link</span>
+                </button>
+              </div>
 
               <div class="flex items-center gap-2">
                 <input id="apkDirectUrlInput" type="text" readonly value="" class="flex-1 px-3.5 py-2 rounded-full bg-neutral-950 border border-neutral-800 text-[11px] font-mono text-neutral-400 focus:outline-none truncate" />
-                <button id="copyApkUrlBtn" type="button" class="px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-95 border border-neutral-700 text-xs font-bold text-white shrink-0 transition cursor-pointer">
-                  Copia Link
-                </button>
               </div>
 
               <div id="directFallbackDownloadBox" class="hidden pt-0.5 text-center">
@@ -540,7 +569,7 @@
         <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
         <span>Sviluppata da <strong class="font-display font-bold text-white">Lorenzo Airaldi</strong></span>
       </div>
-      <span class="text-[11px] font-mono text-neutral-600">APK Forge • Engine v2</span>
+      <span class="text-[11px] font-mono text-neutral-600">APK Forge • Engine v2.4</span>
     </footer>
   </main>
 
@@ -558,6 +587,54 @@
       </button>
     </div>
   </nav>
+
+  <!-- Modal: Gestione Download & Condivisione .APK su Smartphone (100% Sincrono) -->
+  <!-- Modal: Gestione Download & Condivisione .APK su Smartphone -->
+  <div id="apkDeliveryModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-neutral-950 border border-neutral-800 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4">
+      <div class="w-12 h-1 rounded-full bg-neutral-700 mx-auto sm:hidden"></div>
+
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center shrink-0 font-bold text-base">
+            ✓
+          </div>
+          <div class="min-w-0">
+            <h3 id="deliveryModalTitle" class="font-display font-bold text-base tracking-tight text-white truncate">Pacchetto .APK Pronto</h3>
+            <p id="deliveryModalMeta" class="text-xs font-mono text-neutral-400 truncate mt-0.5">app.apk • 0.0 MB</p>
+          </div>
+        </div>
+        <button id="closeDeliveryModalBtn" type="button" class="w-8 h-8 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 flex items-center justify-center shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="deliveryActionsBox" class="space-y-2.5">
+        <button id="deliveryDirectHttpsAnchor" type="button" class="w-full py-3.5 px-5 rounded-full bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-extrabold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Salva .APK sul Dispositivo</span>
+        </button>
+
+        <button id="deliveryNativeShareBtn" type="button" class="w-full py-3.5 px-5 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-[0.98] text-white border border-neutral-700 font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Invia / Apri con Android</span>
+        </button>
+
+        <div class="pt-1 border-t border-neutral-900 space-y-2">
+          <p class="text-[11px] text-neutral-400 text-center">Link diretto per Chrome / Download Manager:</p>
+          <div class="flex items-center gap-2">
+            <input id="deliveryDirectUrlInput" type="text" readonly value="" class="flex-1 px-3.5 py-2.5 rounded-full bg-black border border-neutral-800 text-[11px] font-mono text-neutral-400 focus:outline-none truncate" />
+            <button id="deliveryCopyUrlBtn" type="button" class="px-4 py-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-bold text-white shrink-0 transition cursor-pointer">
+              Copia Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: Anteprima App HTML in Cornice Smartphone -->
   <div id="previewModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -592,9 +669,9 @@
       </div>
       <ol class="space-y-3 text-xs sm:text-sm text-neutral-300 list-decimal list-inside leading-relaxed">
         <li><strong class="text-white">Collega GitHub:</strong> Tocca <em class="text-white">"Collega GitHub"</em> in alto, incolla un token con permessi <code class="text-white font-mono">repo</code> e <code class="text-white font-mono">workflow</code> e salvalo.</li>
-        <li><strong class="text-white">Analisi &amp; Bundling Automatico:</strong> Carica qualsiasi file <code class="text-white font-mono">.html</code> (Three.js, Stockfish, WASM, Worker, CSS). APK Forge scarica le dipendenze, le salva localmente in <code class="text-white font-mono">www/vendor/</code> e verifica gli hash SHA-256.</li>
-        <li><strong class="text-white">Audit Pre-Flight &amp; WebView:</strong> Prima di Gradle, il sistema configura i permessi Android, l'accelerazione hardware WebGL e risolve eventuali conflitti tra librerie.</li>
-        <li><strong class="text-white">Crea e Scarica l'APK:</strong> Tocca <em class="text-white">"Crea File .APK"</em> e scarica il pacchetto pronto per Android.</li>
+        <li><strong class="text-white">Scarica Tutte le Librerie in 1 Tocco:</strong> Tocca <em class="text-white">"Scarica Librerie (14)"</em> per scaricare automaticamente tutte le librerie Android &amp; GitHub senza sceglierle.</li>
+        <li><strong class="text-white">Audit Pre-Flight &amp; WebView:</strong> Carica qualsiasi file <code class="text-white font-mono">.html</code>: APK Forge collega le librerie scaricate, abilita WebGL/WASM/Worker su Android e compila l'APK su Gradle.</li>
+        <li><strong class="text-white">Scarica l'APK al primo tocco:</strong> Ogni pulsante <em class="text-white">"Scarica"</em> usa il link diretto nativo così il download parte immediatamente anche su smartphone.</li>
       </ol>
       <div class="pt-2 flex justify-end">
         <button id="gotItGuideBtn" type="button" class="px-6 py-3 rounded-full bg-white hover:bg-neutral-200 text-black font-display font-bold text-xs sm:text-sm transition cursor-pointer">
@@ -651,21 +728,110 @@
   <script>
     /**
      * ============================================================================
-     * APK Forge Engine v2 — Autonomous Dependency Resolver, Local Offline Bundler,
-     * IndexedDB SHA-256 Cache, Pre-Flight Auditor & Bulletproof Android/Gradle CI
+     * APK Forge Engine v2.4 — WebView-Safe Synchronous Direct Download Engine
+     * Zero Blocked Blobs, Native HTTPS Direct Links + Offline Library Packager
      * Sviluppata da Lorenzo Airaldi
      * ============================================================================
      */
 
     const ARCHIVE_STORAGE_KEY = 'apkforge_archive_v1';
     const HIDDEN_ARCHIVE_KEY = 'apkforge_hidden_v1';
-    const DEP_CACHE_DB_NAME = 'apkforge_dep_cache_v1';
+    const DEP_CACHE_DB_NAME = 'apkforge_dep_cache_v2';
     const DEP_CACHE_STORE_NAME = 'assets';
     const TOTAL_VAULT_ICONS = 10000;
     const TOTAL_ARCHETYPES = 50;
     const VAULT_BATCH_SIZE = 60;
 
-    // Registry pacchetti noti & versioni stabili compatibili con Android WebView
+    const latestPackageVersionCache = new Map();
+
+    // Suite completa delle 14 librerie GitHub per sviluppo Android & Web-to-APK
+    const ANDROID_GITHUB_LIBRARY_SUITE = [
+      {
+        id: 'three-core',
+        name: 'Three.js 3D Core',
+        filePath: 'three/three.module.min.js',
+        url: 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js'
+      },
+      {
+        id: 'three-core-dep',
+        name: 'Three.js Engine Runtime',
+        filePath: 'three/three.core.min.js',
+        url: 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.core.min.js'
+      },
+      {
+        id: 'three-orbit',
+        name: 'Three.js OrbitControls Touch',
+        filePath: 'three/OrbitControls.js',
+        url: 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js'
+      },
+      {
+        id: 'three-gltf',
+        name: 'Three.js GLTFLoader 3D',
+        filePath: 'three/GLTFLoader.js',
+        url: 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js'
+      },
+      {
+        id: 'matter-js',
+        name: 'Matter.js Fisica 2D',
+        filePath: 'physics/matter.min.js',
+        url: 'https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js'
+      },
+      {
+        id: 'cannon-es',
+        name: 'Cannon-es Fisica 3D',
+        filePath: 'physics/cannon-es.js',
+        url: 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js'
+      },
+      {
+        id: 'pixi-js',
+        name: 'PixiJS 2D WebGL Renderer',
+        filePath: '2d/pixi.min.mjs',
+        url: 'https://cdn.jsdelivr.net/npm/pixi.js@8.6.5/dist/pixi.min.mjs'
+      },
+      {
+        id: 'gsap',
+        name: 'GSAP Animazioni 120Hz',
+        filePath: 'anim/gsap.min.js',
+        url: 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js'
+      },
+      {
+        id: 'anime-js',
+        name: 'Anime.js Motion Engine',
+        filePath: 'anim/anime.es.js',
+        url: 'https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.es.js'
+      },
+      {
+        id: 'hammer-js',
+        name: 'Hammer.js Android Multi-Touch',
+        filePath: 'android/hammer.min.js',
+        url: 'https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js'
+      },
+      {
+        id: 'tone-js',
+        name: 'Tone.js Sintetizzatore Audio',
+        filePath: 'audio/Tone.js',
+        url: 'https://cdn.jsdelivr.net/npm/tone@15.0.4/build/Tone.js'
+      },
+      {
+        id: 'chart-js',
+        name: 'Chart.js Grafici & Dati',
+        filePath: 'ui/chart.umd.min.js',
+        url: 'https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js'
+      },
+      {
+        id: 'stockfish-js',
+        name: 'Stockfish Chess AI Engine',
+        filePath: 'engine/stockfish.js',
+        url: 'https://cdn.jsdelivr.net/npm/stockfish.js@0.10.0/stockfish.js'
+      },
+      {
+        id: 'eruda-console',
+        name: 'Eruda Android WebView Debug',
+        filePath: 'android/eruda.js',
+        url: 'https://cdn.jsdelivr.net/npm/eruda@3.4.1/eruda.js'
+      }
+    ];
+
     const KNOWN_NPM_PACKAGES = {
       'three': { pkg: 'three', version: '0.170.0', entry: 'build/three.module.min.js' },
       'three/addons/': { pkg: 'three', version: '0.170.0', subpathPrefix: 'examples/jsm/' },
@@ -677,10 +843,11 @@
       'cannon-es': { pkg: 'cannon-es', version: '0.20.0', entry: 'dist/cannon-es.js' },
       'tone': { pkg: 'tone', version: '15.0.4', entry: 'build/Tone.js' },
       'animejs': { pkg: 'animejs', version: '3.2.2', entry: 'lib/anime.es.js' },
-      'stockfish': { pkg: 'stockfish', version: '16.0.0', entry: 'src/stockfish-nnue-16-single.js' }
+      'hammerjs': { pkg: 'hammerjs', version: '2.0.8', entry: 'hammer.min.js' },
+      'eruda': { pkg: 'eruda', version: '3.4.1', entry: 'eruda.js' },
+      'stockfish': { pkg: 'stockfish.js', version: '0.10.0', entry: 'stockfish.js' }
     };
 
-    // Host CDN e repository ufficiali ritenuti sicuri per il download automatico
     const TRUSTED_CDN_HOSTS = [
       'cdn.jsdelivr.net',
       'unpkg.com',
@@ -690,6 +857,7 @@
       'ga.jspm.io',
       'raw.githubusercontent.com',
       'gist.githubusercontent.com',
+      'github.com',
       'fonts.googleapis.com',
       'fonts.gstatic.com',
       'cdn.tailwindcss.com',
@@ -698,7 +866,6 @@
       'threejs.org'
     ];
 
-    // Definizione dei 50 Archetipi Iconografici + Parole Chiave Italiane/Inglesi
     const ICON_ARCHETYPES = [
       { id: 0, cat: 'gaming', label: 'Dinosauro / Runner', keywords: ['dino', 'trex', 't-rex', 'runner', 'corsa', 'salto', 'jump', 'drago', 'dragon', 'mostro', 'giurassico'] },
       { id: 1, cat: 'gaming', label: 'Controller / Arcade', keywords: ['gioco', 'giochi', 'game', 'games', 'arcade', 'console', 'pad', 'gamepad', 'joystick', 'gamer', 'play'] },
@@ -752,7 +919,6 @@
       { id: 49, cat: 'symbols', label: 'Radar / Connessione', keywords: ['radar', 'wifi', 'rete', 'network', 'segnale', 'signal', 'bluetooth', 'sonar'] }
     ];
 
-    // Stato globale dell'applicazione
     const state = {
       token: '',
       user: null,
@@ -760,6 +926,9 @@
       htmlFileName: '',
       bundledReport: null,
       isAnalyzingDeps: false,
+      isDownloadingAllLibs: false,
+      libsZipBlob: null,
+      libsZipUrl: '',
       iconSourceType: 'vault',
       selectedIconIndex: 12,
       matchedArchetypeId: 12,
@@ -775,11 +944,14 @@
       timerIntervalId: null,
       buildStartTime: null,
       latestAssetId: null,
+      latestReleaseId: null,
+      latestTag: 'v1',
       latestRepoOwner: null,
       latestRepoName: null,
       latestApkFilename: 'app.apk',
       latestReleaseUrl: '',
       latestPublicUrl: '',
+      activeDeliveryEntry: null,
       archiveEntries: [],
       pendingDeleteEntry: null
     };
@@ -792,7 +964,10 @@
         'headerStatusText', 'githubDrawerOverlay', 'githubDrawerBackdrop', 'githubDrawerPanel',
         'closeGithubDrawerBtn', 'doneGithubDrawerBtn', 'githubTokenInput', 'toggleTokenVisibilityBtn',
         'connectGithubBtn', 'rememberTokenCheckbox', 'githubAuthForm', 'githubConnectedCard',
-        'ghAvatar', 'ghName', 'ghLogin', 'ghScopesText', 'disconnectGithubBtn', 'cacheStatsBadge',
+        'ghAvatar', 'ghName', 'ghLogin', 'ghScopesText', 'disconnectGithubBtn',
+        'downloadAllLibsDirectBtn', 'downloadAllLibsDirectLabel',
+        'directLibsProgressWrap', 'directLibsProgressLabel', 'directLibsProgressPct', 'directLibsProgressBar',
+        'directLibsManualFallbackBar', 'directLibsSaveZipAnchor', 'directLibsShareZipBtn',
         'dropZone', 'htmlFileInput', 'dropZoneEmpty', 'dropZoneLoaded', 'loadedFileName',
         'loadedFileMeta', 'loadedFileActions', 'previewHtmlBtn', 'changeHtmlBtn',
         'preflightCard', 'preflightStatusDot', 'preflightSummaryTitle', 'preflightSummarySub',
@@ -805,11 +980,15 @@
         'loadMoreIconsBtn', 'customIconInput', 'startBuildBtn', 'startBuildBtnLabel',
         'buildTimerBadge', 'pipelineIdleState', 'pipelineActiveState', 'pipelineStepsList',
         'buildLogConsole', 'githubRunLinkBox', 'githubRunAnchor', 'apkDownloadReadyCard',
-        'apkReadyMeta', 'refreshApkLinkBtn', 'downloadApkBtn', 'downloadApkBtnLabel',
-        'apkDirectUrlInput', 'copyApkUrlBtn', 'directFallbackDownloadBox', 'directFallbackDownloadLink',
-        'archiveTotalBadge', 'archiveSearchWrapper', 'archiveSearchInput',
+        'apkReadyMeta', 'refreshApkLinkBtn', 'downloadApkDirectAnchor', 'downloadApkBtnLabel',
+        'apkDirectProgressWrap', 'apkDirectProgressStatus', 'apkDirectProgressPct', 'apkDirectProgressBar',
+        'shareApkFileBtn', 'apkDirectUrlInput', 'copyApkUrlBtn', 'directFallbackDownloadBox',
+        'directFallbackDownloadLink', 'archiveTotalBadge', 'archiveSearchWrapper', 'archiveSearchInput',
         'projectsListContainer', 'refreshProjectsBtn', 'mobileNavEditorBtn', 'mobileNavBuildBtn',
-        'mobileBadgeEditor', 'mobileBadgeBuild', 'previewModal', 'previewIframe', 'closePreviewModalBtn',
+        'mobileBadgeEditor', 'mobileBadgeBuild', 'apkDeliveryModal', 'deliveryModalTitle',
+        'deliveryModalMeta', 'closeDeliveryModalBtn', 'deliveryActionsBox', 'deliveryDirectHttpsAnchor',
+        'deliveryNativeShareBtn', 'deliveryDirectUrlInput', 'deliveryCopyUrlBtn',
+        'previewModal', 'previewIframe', 'closePreviewModalBtn',
         'guideModal', 'openGuideBtn', 'closeGuideModalBtn', 'gotItGuideBtn', 'deleteApkModal',
         'deleteApkTargetName', 'closeDeleteModalBtn', 'confirmDeleteGithubBtn', 'confirmDeleteGithubLabel',
         'confirmDeleteLocalBtn', 'cancelDeleteApkBtn'
@@ -821,7 +1000,7 @@
 
     /**
      * ============================================================================
-     * 1. CACHE PERSISTENTE INDEXEDDB + SHA-256 INTEGRITY ENGINE
+     * 1. CACHE PERSISTENTE INDEXEDDB + DOWNLOAD DIRETTO TUTTE LE LIBRERIE (WEBVIEW SAFE)
      * ============================================================================
      */
 
@@ -879,7 +1058,7 @@
       memoryDepCache.set(record.url, record);
       const db = await openDepCacheDB();
       if (!db) {
-        updateCacheBadgeCount();
+        updateDirectLibsButtonStatus();
         return;
       }
       await new Promise((resolve) => {
@@ -893,7 +1072,7 @@
           resolve();
         }
       });
-      updateCacheBadgeCount();
+      updateDirectLibsButtonStatus();
     }
 
     async function clearAllCachedAssets() {
@@ -911,23 +1090,198 @@
           }
         });
       }
-      updateCacheBadgeCount();
+      updateDirectLibsButtonStatus();
     }
 
-    async function updateCacheBadgeCount() {
-      if (!els.cacheStatsBadge) return;
-      const db = await openDepCacheDB();
-      if (!db) {
-        els.cacheStatsBadge.textContent = `Cache: ${memoryDepCache.size} lib`;
-        return;
+    async function updateDirectLibsButtonStatus() {
+      if (!els.downloadAllLibsDirectLabel) return;
+      let readyCount = 0;
+      for (const lib of ANDROID_GITHUB_LIBRARY_SUITE) {
+        const hit = await getCachedAsset(lib.url);
+        if (hit && hit.contentBase64) readyCount++;
       }
+      const total = ANDROID_GITHUB_LIBRARY_SUITE.length;
+      if (readyCount === total) {
+        els.downloadAllLibsDirectLabel.textContent = `Librerie Pronte (${total}/${total}) ✓`;
+      } else {
+        els.downloadAllLibsDirectLabel.textContent = `Scarica Librerie (${total})`;
+      }
+    }
+
+    function buildUncompressedZipBlob(filesArray) {
+      const encoder = new TextEncoder();
+      const localFileChunks = [];
+      const centralDirChunks = [];
+      let offset = 0;
+
+      function crc32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) {
+          crc ^= bytes[i];
+          for (let j = 0; j < 8; j++) {
+            crc = (crc >>> 1) ^ (crc & 1 ? 0xEDB88320 : 0);
+          }
+        }
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      for (const file of filesArray) {
+        const nameBytes = encoder.encode(file.path);
+        const dataBytes = file.bytes;
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const localHeader = new ArrayBuffer(30 + nameBytes.length);
+        const lv = new DataView(localHeader);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        new Uint8Array(localHeader, 30).set(nameBytes);
+
+        localFileChunks.push(new Uint8Array(localHeader), dataBytes);
+
+        const centralHeader = new ArrayBuffer(46 + nameBytes.length);
+        const cv = new DataView(centralHeader);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        new Uint8Array(centralHeader, 46).set(nameBytes);
+
+        centralDirChunks.push(new Uint8Array(centralHeader));
+        offset += localHeader.byteLength + size;
+      }
+
+      const centralDirSize = centralDirChunks.reduce((acc, c) => acc + c.byteLength, 0);
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, filesArray.length, true);
+      ev.setUint16(10, filesArray.length, true);
+      ev.setUint32(12, centralDirSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localFileChunks, ...centralDirChunks, new Uint8Array(eocd)], {
+        type: 'application/zip'
+      });
+    }
+
+    /**
+     * Scarica tutte le 14 librerie Android/GitHub senza selezione e prepara
+     * sia l'archivio offline in IndexedDB che il file .ZIP con pulsante sincrono diretto
+     */
+    async function downloadAllLibrariesWithoutChoice() {
+      if (state.isDownloadingAllLibs) return;
+      state.isDownloadingAllLibs = true;
+
+      if (els.downloadAllLibsDirectBtn) els.downloadAllLibsDirectBtn.disabled = true;
+      if (els.downloadAllLibsDirectLabel) els.downloadAllLibsDirectLabel.textContent = 'Scaricamento...';
+      els.directLibsProgressWrap?.classList.remove('hidden');
+      els.directLibsManualFallbackBar?.classList.add('hidden');
+
+      const total = ANDROID_GITHUB_LIBRARY_SUITE.length;
+      let completed = 0;
+      const batchSize = 4;
+
       try {
-        const tx = db.transaction(DEP_CACHE_STORE_NAME, 'readonly');
-        const countReq = tx.objectStore(DEP_CACHE_STORE_NAME).count();
-        countReq.onsuccess = () => {
-          els.cacheStatsBadge.textContent = `Cache: ${countReq.result || 0} lib`;
-        };
-      } catch (e) {}
+        for (let i = 0; i < total; i += batchSize) {
+          const batch = ANDROID_GITHUB_LIBRARY_SUITE.slice(i, i + batchSize);
+          await Promise.all(
+            batch.map(async (lib) => {
+              try {
+                await fetchAndVerifyDependency(lib.url, 'js');
+              } catch (e) {}
+              completed++;
+              const pct = Math.round((completed / total) * 100);
+              if (els.directLibsProgressLabel) {
+                els.directLibsProgressLabel.textContent = `Download librerie (${completed}/${total})...`;
+              }
+              if (els.directLibsProgressPct) els.directLibsProgressPct.textContent = `${pct}%`;
+              if (els.directLibsProgressBar) els.directLibsProgressBar.style.width = `${pct}%`;
+            })
+          );
+        }
+
+        if (els.directLibsProgressLabel) {
+          els.directLibsProgressLabel.textContent = 'Impacchettamento .ZIP completo...';
+        }
+
+        const encoder = new TextEncoder();
+        const zipFiles = [];
+
+        for (const lib of ANDROID_GITHUB_LIBRARY_SUITE) {
+          const cached = await getCachedAsset(lib.url);
+          if (cached && cached.contentBase64) {
+            zipFiles.push({
+              path: `vendor/${lib.filePath}`,
+              bytes: base64ToUint8Array(cached.contentBase64)
+            });
+          }
+        }
+
+        zipFiles.push({
+          path: 'android-config/configure-android.mjs',
+          bytes: encoder.encode(generateAndroidConfiguratorScript())
+        });
+        zipFiles.push({
+          path: 'android-config/ci-bundle-verify.mjs',
+          bytes: encoder.encode(generateCiBundleVerifierScript())
+        });
+
+        const zipBlob = buildUncompressedZipBlob(zipFiles);
+        const zipUrl = URL.createObjectURL(zipBlob);
+        state.libsZipBlob = zipBlob;
+        state.libsZipUrl = zipUrl;
+
+        if (els.directLibsSaveZipAnchor) {
+          els.directLibsSaveZipAnchor.href = zipUrl;
+        }
+        els.directLibsManualFallbackBar?.classList.remove('hidden');
+        if (els.directLibsProgressLabel) {
+          els.directLibsProgressLabel.textContent = `Tutte le ${zipFiles.length - 2} librerie pronte!`;
+        }
+
+        // Prova anche l'avvio immediato
+        const a = document.createElement('a');
+        a.href = zipUrl;
+        a.download = 'apk-forge-tutte-le-librerie-android.zip';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        await updateDirectLibsButtonStatus();
+        showToast(`Tutte le ${zipFiles.length - 2} librerie pronte! Tocca "Salva .ZIP" o "Invia / Salva" se non parte in automatico.`, 'success');
+      } catch (err) {
+        showToast(`Errore scaricamento librerie: ${err.message}`, 'error');
+      } finally {
+        state.isDownloadingAllLibs = false;
+        if (els.downloadAllLibsDirectBtn) els.downloadAllLibsDirectBtn.disabled = false;
+      }
     }
 
     async function computeSha256Hex(arrayBuffer) {
@@ -973,7 +1327,7 @@
 
     /**
      * ============================================================================
-     * 2. DEPENDENCY DISCOVERY, MULTI-CDN FALLBACK & TRANSITIVE BUNDLER
+     * 2. DEPENDENCY DISCOVERY & TRANSITIVE BUNDLER
      * ============================================================================
      */
 
@@ -988,23 +1342,95 @@
       }
     }
 
-    function resolveBareSpecifierToCdnUrl(specifier) {
-      const clean = specifier.trim();
-      if (clean.startsWith('http://') || clean.startsWith('https://')) {
-        return clean;
+    function parseNpmPackageUrl(rawUrl) {
+      try {
+        const u = new URL(rawUrl);
+        const jsd = u.href.match(/^https?:\/\/cdn\.jsdelivr\.net\/npm\/([^@\/]+(?:\/[^@\/]+)?)@([^\/]+)\/(.*)$/);
+        if (jsd) return { cdn: 'jsdelivr', pkg: jsd[1], version: jsd[2], subpath: jsd[3] };
+
+        const unp = u.href.match(/^https?:\/\/unpkg\.com\/([^@\/]+(?:\/[^@\/]+)?)@([^\/]+)\/(.*)$/);
+        if (unp) return { cdn: 'unpkg', pkg: unp[1], version: unp[2], subpath: unp[3] };
+
+        const esm = u.href.match(/^https?:\/\/esm\.sh\/([^@\/]+(?:\/[^@\/]+)?)@([^\/]+)\/(.*)$/);
+        if (esm) return { cdn: 'esm.sh', pkg: esm[1], version: esm[2], subpath: esm[3] };
+      } catch (e) {}
+      return null;
+    }
+
+    async function resolveLatestPublishedPackageVersion(pkgName) {
+      if (latestPackageVersionCache.has(pkgName)) {
+        return latestPackageVersionCache.get(pkgName);
       }
+      try {
+        const res = await fetch(`https://data.jsdelivr.com/v1/package/npm/${encodeURIComponent(pkgName)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const latest = data?.tags?.latest || (Array.isArray(data?.versions) ? data.versions[0] : null);
+          if (latest) {
+            latestPackageVersionCache.set(pkgName, latest);
+            return latest;
+          }
+        }
+      } catch (e) {}
+
+      if (KNOWN_NPM_PACKAGES[pkgName]) {
+        const fallbackVer = KNOWN_NPM_PACKAGES[pkgName].version;
+        latestPackageVersionCache.set(pkgName, fallbackVer);
+        return fallbackVer;
+      }
+      return null;
+    }
+
+    function resolveBareSpecifierToCdnUrl(specifier, activePrefixes = [], healedVersions = new Map()) {
+      const clean = specifier.trim();
+
+      for (const entry of activePrefixes) {
+        if (clean.startsWith(entry.prefix)) {
+          const remainder = clean.slice(entry.prefix.length);
+          let resolved = entry.remoteBase + remainder;
+          const parsed = parseNpmPackageUrl(resolved);
+          if (parsed && healedVersions.has(parsed.pkg)) {
+            const healedVer = healedVersions.get(parsed.pkg);
+            resolved = resolved.replace(`@${parsed.version}/`, `@${healedVer}/`);
+          }
+          return { url: resolved, prefixEntry: entry, relativeSubpath: remainder };
+        }
+      }
+
+      if (clean.startsWith('http://') || clean.startsWith('https://')) {
+        let resolved = clean;
+        const parsed = parseNpmPackageUrl(resolved);
+        if (parsed && healedVersions.has(parsed.pkg)) {
+          const healedVer = healedVersions.get(parsed.pkg);
+          resolved = resolved.replace(`@${parsed.version}/`, `@${healedVer}/`);
+        }
+        return { url: resolved, prefixEntry: null, relativeSubpath: '' };
+      }
+
       if (KNOWN_NPM_PACKAGES[clean]) {
         const info = KNOWN_NPM_PACKAGES[clean];
-        return `https://cdn.jsdelivr.net/npm/${info.pkg}@${info.version}/${info.entry}`;
+        const ver = healedVersions.get(info.pkg) || info.version;
+        return {
+          url: `https://cdn.jsdelivr.net/npm/${info.pkg}@${ver}/${info.entry}`,
+          prefixEntry: null,
+          relativeSubpath: ''
+        };
       }
+
       for (const [prefix, info] of Object.entries(KNOWN_NPM_PACKAGES)) {
         if (prefix.endsWith('/') && clean.startsWith(prefix)) {
           const rest = clean.slice(prefix.length);
-          return `https://cdn.jsdelivr.net/npm/${info.pkg}@${info.version}/${info.subpathPrefix}${rest}`;
+          const ver = healedVersions.get(info.pkg) || info.version;
+          return {
+            url: `https://cdn.jsdelivr.net/npm/${info.pkg}@${ver}/${info.subpathPrefix}${rest}`,
+            prefixEntry: null,
+            relativeSubpath: rest
+          };
         }
       }
+
       if (/^(@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*(\/[^"'\s]+)?$/i.test(clean) && !clean.startsWith('.') && !clean.startsWith('/')) {
-        return `https://esm.sh/${clean}`;
+        return { url: `https://esm.sh/${clean}`, prefixEntry: null, relativeSubpath: '' };
       }
       return null;
     }
@@ -1025,10 +1451,16 @@
           candidates.push(`https://cdn.jsdelivr.net/npm/${pkg}@${ver}/${sub}`);
           candidates.push(`https://esm.sh/${pkg}@${ver}/${sub}`);
         }
-        const ghBlobMatch = u.href.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/(.+)$/);
+        const ghBlobMatch = u.href.match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/([^\/]+)\/(.+)$/);
         if (ghBlobMatch) {
-          const [, owner, repo, rest] = ghBlobMatch;
-          candidates.push(`https://raw.githubusercontent.com/${owner}/${repo}/${rest}`);
+          const [, owner, repo, branch, filePath] = ghBlobMatch;
+          candidates.push(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}`);
+          candidates.push(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}/${filePath}`);
+        }
+        const ghRawMatch = u.href.match(/^https?:\/\/raw\.githubusercontent\.com\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(.+)$/);
+        if (ghRawMatch) {
+          const [, owner, repo, branch, filePath] = ghRawMatch;
+          candidates.push(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}/${filePath}`);
         }
       } catch (e) {}
       return Array.from(new Set(candidates));
@@ -1043,7 +1475,7 @@
       if (expectedKind === 'wasm' || url.toLowerCase().includes('.wasm')) {
         const isWasmMagic = bytes.length >= 8 && bytes[0] === 0x00 && bytes[1] === 0x61 && bytes[2] === 0x73 && bytes[3] === 0x6d;
         if (!isWasmMagic) {
-          return { valid: false, reason: 'Intestazione binaria .WASM non valida (ricevuto file non binario)' };
+          return { valid: false, reason: 'Intestazione binaria .WASM non valida' };
         }
         return { valid: true };
       }
@@ -1051,25 +1483,15 @@
       if (expectedKind === 'js' || expectedKind === 'css') {
         const headText = new TextDecoder('utf-8', { fatal: false }).decode(bytes.slice(0, 256)).trim().toLowerCase();
         if (headText.startsWith('<!doctype html') || headText.startsWith('<html')) {
-          return { valid: false, reason: 'Il server ha restituito una pagina HTML invece della libreria richiesta' };
+          return { valid: false, reason: 'Il server ha restituito una pagina HTML invece della libreria' };
         }
       }
 
       return { valid: true };
     }
 
-    async function fetchAndVerifyDependency(primaryUrl, expectedKind = 'js', forceBypassCache = false) {
-      if (!forceBypassCache) {
-        const cached = await getCachedAsset(primaryUrl);
-        if (cached && cached.contentBase64 && cached.sha256) {
-          return {
-            ...cached,
-            fromCache: true
-          };
-        }
-      }
-
-      const mirrors = buildMirrorFallbackUrls(primaryUrl);
+    async function tryDownloadFromMirrors(targetUrl, expectedKind) {
+      const mirrors = buildMirrorFallbackUrls(targetUrl);
       let lastError = 'Download fallito su tutti i repository';
 
       for (const candidateUrl of mirrors) {
@@ -1092,7 +1514,7 @@
 
             if (!res.ok) {
               lastError = `HTTP ${res.status} da ${new URL(candidateUrl).hostname}`;
-              await new Promise(r => setTimeout(r, 400 * attempt));
+              await new Promise(r => setTimeout(r, 350 * attempt));
               continue;
             }
 
@@ -1105,8 +1527,7 @@
 
             const sha256 = await computeSha256Hex(arrayBuffer);
             const contentBase64 = arrayBufferToBase64(arrayBuffer);
-            const record = {
-              url: primaryUrl,
+            return {
               finalUrl: candidateUrl,
               contentBase64,
               mimeType: res.headers.get('content-type') || 'application/octet-stream',
@@ -1115,17 +1536,11 @@
               kind: expectedKind,
               timestamp: Date.now()
             };
-
-            await setCachedAsset(record);
-            return {
-              ...record,
-              fromCache: false
-            };
           } catch (err) {
             lastError = err.name === 'AbortError'
               ? `Timeout di rete su ${candidateUrl}`
               : (err.message || 'Errore CORS/rete');
-            await new Promise(r => setTimeout(r, 450 * attempt));
+            await new Promise(r => setTimeout(r, 400 * attempt));
           }
         }
       }
@@ -1133,7 +1548,63 @@
       throw new Error(lastError);
     }
 
-    function createSafeLocalVendorPath(rawUrl, kind, index, preferredSubdir = '') {
+    async function fetchAndVerifyDependency(primaryUrl, expectedKind = 'js', healedVersions = new Map()) {
+      const cached = await getCachedAsset(primaryUrl);
+      if (cached && cached.contentBase64 && cached.sha256) {
+        return {
+          ...cached,
+          fromCache: true
+        };
+      }
+
+      try {
+        const downloaded = await tryDownloadFromMirrors(primaryUrl, expectedKind);
+        const record = {
+          url: primaryUrl,
+          ...downloaded
+        };
+        await setCachedAsset(record);
+        return { ...record, fromCache: false };
+      } catch (firstErr) {
+        const parsed = parseNpmPackageUrl(primaryUrl);
+        if (parsed && parsed.subpath) {
+          const latestVer = await resolveLatestPublishedPackageVersion(parsed.pkg);
+          if (latestVer && latestVer !== parsed.version) {
+            const healedUrl = `https://cdn.jsdelivr.net/npm/${parsed.pkg}@${latestVer}/${parsed.subpath}`;
+            const downloadedHealed = await tryDownloadFromMirrors(healedUrl, expectedKind);
+            healedVersions.set(parsed.pkg, latestVer);
+            const record = {
+              url: primaryUrl,
+              ...downloadedHealed,
+              healedFromVersion: parsed.version,
+              healedToVersion: latestVer
+            };
+            await setCachedAsset(record);
+            return { ...record, fromCache: false };
+          }
+        }
+        throw firstErr;
+      }
+    }
+
+    function createSafeLocalVendorPath(rawUrl, kind, index, preferredSubdir = '', preserveRelativeSubpath = '') {
+      if (preserveRelativeSubpath) {
+        const cleanSub = preserveRelativeSubpath
+          .split('?')[0]
+          .split('#')[0]
+          .replace(/^\/+/, '')
+          .split('/')
+          .map(seg => seg.replace(/[^a-zA-Z0-9._-]/g, '_'))
+          .filter(seg => seg && seg !== '.' && seg !== '..')
+          .join('/');
+        if (cleanSub) {
+          const folder = preferredSubdir
+            ? `vendor/${preferredSubdir.replace(/[^a-zA-Z0-9_-]/g, '_')}`
+            : 'vendor';
+          return `${folder}/${cleanSub}`;
+        }
+      }
+
       try {
         const u = new URL(rawUrl);
         const rawSegments = u.pathname.split('/').filter(Boolean);
@@ -1158,6 +1629,18 @@
       }
     }
 
+    function computeRelativeImportPath(fromLocalFile, toLocalFile) {
+      const fromParts = fromLocalFile.split('/').slice(0, -1);
+      const toParts = toLocalFile.split('/');
+      let common = 0;
+      while (common < fromParts.length && common < toParts.length && fromParts[common] === toParts[common]) {
+        common++;
+      }
+      const upSteps = fromParts.length - common;
+      const downParts = toParts.slice(common);
+      return (upSteps === 0 ? './' : '../'.repeat(upSteps)) + downParts.join('/');
+    }
+
     async function analyzeAndBundleHtmlProject(rawHtml) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(rawHtml, 'text/html');
@@ -1167,6 +1650,8 @@
       const bundledAssets = [];
       const urlToLocalMap = new Map();
       const unresolvedUrls = [];
+      const healedVersions = new Map();
+      const activeImportMapPrefixes = [];
       let assetCounter = 1;
       let rewrittenHtml = rawHtml;
 
@@ -1184,24 +1669,41 @@
       };
 
       if (detectedCapabilities.sharedArrayBuffer) {
-        warnings.push('Rilevato SharedArrayBuffer: su Android WebView senza header COOP/COEP conviene usare la build single-thread (es. stockfish-single) per evitare blocchi.');
+        warnings.push('Rilevato SharedArrayBuffer: su Android WebView senza header COOP/COEP conviene usare la build single-thread.');
       }
 
-      async function registerRemoteAsset(rawSpecOrUrl, kind, preferredSubdir = '', customExactFileName = '') {
-        const resolvedUrl = resolveBareSpecifierToCdnUrl(rawSpecOrUrl);
-        if (!resolvedUrl) return null;
+      async function registerRemoteAsset(rawSpecOrUrl, kind, options = {}) {
+        const {
+          preferredSubdir = '',
+          customExactFileName = '',
+          preserveRelativeSubpath = '',
+          isTransitive = false
+        } = options;
+
+        const resolvedInfo = resolveBareSpecifierToCdnUrl(rawSpecOrUrl, activeImportMapPrefixes, healedVersions);
+        if (!resolvedInfo || !resolvedInfo.url) return null;
+
+        const resolvedUrl = resolvedInfo.url;
+        const effectiveSubdir = resolvedInfo.prefixEntry ? resolvedInfo.prefixEntry.localSubdir : preferredSubdir;
+        const effectiveSubpath = resolvedInfo.prefixEntry ? resolvedInfo.relativeSubpath : preserveRelativeSubpath;
 
         if (urlToLocalMap.has(resolvedUrl)) {
           return urlToLocalMap.get(resolvedUrl);
         }
 
-        const fetched = await fetchAndVerifyDependency(resolvedUrl, kind);
+        const fetched = await fetchAndVerifyDependency(resolvedUrl, kind, healedVersions);
+
+        if (fetched.healedFromVersion && fetched.healedToVersion) {
+          const msg = `Versione ${fetched.healedFromVersion} non disponibile su CDN: auto-aggiornata a ${fetched.healedToVersion}.`;
+          if (!warnings.includes(msg)) warnings.push(msg);
+        }
+
         let localPath;
         if (customExactFileName) {
-          const folder = preferredSubdir ? `vendor/${preferredSubdir}` : 'vendor';
+          const folder = effectiveSubdir ? `vendor/${effectiveSubdir}` : 'vendor';
           localPath = `${folder}/${customExactFileName}`;
         } else {
-          localPath = createSafeLocalVendorPath(resolvedUrl, kind, assetCounter++, preferredSubdir);
+          localPath = createSafeLocalVendorPath(resolvedUrl, kind, assetCounter++, effectiveSubdir, effectiveSubpath);
         }
 
         urlToLocalMap.set(resolvedUrl, localPath);
@@ -1210,6 +1712,7 @@
           originalUrl: resolvedUrl,
           finalUrl: fetched.finalUrl,
           kind,
+          isTransitive,
           sizeBytes: fetched.sizeBytes,
           sha256: fetched.sha256,
           fromCache: fetched.fromCache,
@@ -1219,7 +1722,6 @@
         return localPath;
       }
 
-      // 1. <script src="...">
       const scriptTags = Array.from(doc.querySelectorAll('script[src]'));
       for (const sTag of scriptTags) {
         const srcAttr = sTag.getAttribute('src');
@@ -1230,18 +1732,17 @@
         const subdir = isStockfish ? 'engine' : '';
 
         try {
-          const localPath = await registerRemoteAsset(srcAttr, 'js', subdir);
+          const localPath = await registerRemoteAsset(srcAttr, 'js', { preferredSubdir: subdir });
           if (localPath) {
             rewrittenHtml = rewrittenHtml.split(srcAttr).join(`./${localPath}`);
             await discoverAndBundleCompanionAssets(srcAttr, localPath, subdir);
           }
         } catch (err) {
           unresolvedUrls.push({ url: srcAttr, kind: 'js', reason: err.message });
-          warnings.push(`CDN temporaneamente non raggiungibile dal browser (${srcAttr}): verrà ritentato dal runner cloud.`);
+          warnings.push(`CDN non raggiungibile dal browser (${srcAttr}): verrà ritentato dal runner cloud.`);
         }
       }
 
-      // 2. <link rel="stylesheet" href="...">
       const linkTags = Array.from(doc.querySelectorAll('link[rel="stylesheet"][href]'));
       for (const lTag of linkTags) {
         const hrefAttr = lTag.getAttribute('href');
@@ -1261,20 +1762,45 @@
         }
       }
 
-      // 3. <script type="importmap">
       const importMapScripts = Array.from(doc.querySelectorAll('script[type="importmap"]'));
-      for (const imScript of importMapScripts) {
+      for (let imIdx = 0; imIdx < importMapScripts.length; imIdx++) {
+        const imScript = importMapScripts[imIdx];
         try {
           const mapJson = JSON.parse(imScript.textContent || '{}');
           if (mapJson.imports && typeof mapJson.imports === 'object') {
             let mapModified = false;
-            for (const [specifier, targetUrl] of Object.entries(mapJson.imports)) {
+            const entries = Object.entries(mapJson.imports);
+            entries.sort((a, b) => (a[0].endsWith('/') ? 1 : 0) - (b[0].endsWith('/') ? 1 : 0));
+
+            for (const [specifier, targetUrl] of entries) {
               if (typeof targetUrl !== 'string') continue;
-              const resolvedTarget = resolveBareSpecifierToCdnUrl(targetUrl);
-              if (!resolvedTarget) continue;
+
+              if (specifier.endsWith('/') || targetUrl.endsWith('/')) {
+                let normalizedRemoteBase = targetUrl.endsWith('/') ? targetUrl : `${targetUrl}/`;
+                if (!/^https?:\/\//i.test(normalizedRemoteBase)) {
+                  const knownPrefix = resolveBareSpecifierToCdnUrl(specifier, [], healedVersions);
+                  if (knownPrefix) {
+                    normalizedRemoteBase = knownPrefix.url;
+                  }
+                }
+                if (/^https?:\/\//i.test(normalizedRemoteBase)) {
+                  const localSubdir = `esm_pkg_${imIdx}_${slugify(specifier, '_')}`;
+                  activeImportMapPrefixes.push({
+                    prefix: specifier.endsWith('/') ? specifier : `${specifier}/`,
+                    remoteBase: normalizedRemoteBase,
+                    localSubdir
+                  });
+                  mapJson.imports[specifier] = `./vendor/${localSubdir}/`;
+                  mapModified = true;
+                }
+                continue;
+              }
+
+              const resolvedInfo = resolveBareSpecifierToCdnUrl(targetUrl, activeImportMapPrefixes, healedVersions);
+              if (!resolvedInfo || !resolvedInfo.url) continue;
 
               try {
-                const localPath = await registerRemoteAsset(resolvedTarget, 'js', 'esm');
+                const localPath = await registerRemoteAsset(resolvedInfo.url, 'js', { preferredSubdir: 'esm' });
                 if (localPath) {
                   mapJson.imports[specifier] = `./${localPath}`;
                   mapModified = true;
@@ -1284,9 +1810,12 @@
                   }
                 }
               } catch (err) {
-                errors.push(`Impossibile scaricare modulo "${specifier}" (${resolvedTarget}): ${err.message}`);
+                errors.push(`Impossibile scaricare modulo "${specifier}" (${resolvedInfo.url}): ${err.message}`);
               }
             }
+
+            activeImportMapPrefixes.sort((a, b) => b.prefix.length - a.prefix.length);
+
             if (mapModified) {
               const serializedMap = JSON.stringify(mapJson, null, 2);
               rewrittenHtml = rewrittenHtml.replace(imScript.textContent, `\n${serializedMap}\n`);
@@ -1297,7 +1826,6 @@
         }
       }
 
-      // 4. Inline scripts: ES imports, Web Workers, WASM
       const inlineScripts = Array.from(doc.querySelectorAll('script:not([src])')).filter(
         s => (s.getAttribute('type') || '').toLowerCase() !== 'importmap'
       );
@@ -1308,26 +1836,27 @@
       for (const inScript of inlineScripts) {
         const code = inScript.textContent || '';
 
-        const esImportRegex = /\b(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]/g;
+        const esImportRegex = /\b(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]|\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
         let m;
         while ((m = esImportRegex.exec(code)) !== null) {
-          const spec = m[1];
-          if (spec.startsWith('./') || spec.startsWith('../') || spec.startsWith('/')) continue;
+          const spec = m[1] || m[2];
+          if (!spec || spec.startsWith('./') || spec.startsWith('../') || spec.startsWith('/')) continue;
 
-          const resolvedUrl = resolveBareSpecifierToCdnUrl(spec);
-          if (!resolvedUrl) continue;
+          const resolvedInfo = resolveBareSpecifierToCdnUrl(spec, activeImportMapPrefixes, healedVersions);
+          if (!resolvedInfo || !resolvedInfo.url) continue;
 
           try {
-            const localPath = await registerRemoteAsset(resolvedUrl, 'js', 'esm');
+            const localPath = await registerRemoteAsset(spec, 'js', { preferredSubdir: 'esm' });
             if (localPath) {
               if (/^https?:\/\//i.test(spec)) {
                 rewrittenHtml = rewrittenHtml.split(spec).join(`./${localPath}`);
-              } else if (!hasExistingImportMap) {
+              } else if (!resolvedInfo.prefixEntry && !hasExistingImportMap) {
                 autoGeneratedImportMap[spec] = `./${localPath}`;
               }
               const jsAsset = bundledAssets.find(a => a.localPath === localPath);
               if (jsAsset) {
-                await resolveTransitiveEsModuleImports(jsAsset, 'esm', 0);
+                const parentSubdir = localPath.split('/').slice(1, -1).join('/') || 'esm';
+                await resolveTransitiveEsModuleImports(jsAsset, parentSubdir, 0);
               }
             }
           } catch (err) {
@@ -1341,7 +1870,7 @@
           const workerUrl = wm[1];
           const subdir = /stockfish/i.test(workerUrl) ? 'engine' : 'workers';
           try {
-            const localPath = await registerRemoteAsset(workerUrl, 'js', subdir);
+            const localPath = await registerRemoteAsset(workerUrl, 'js', { preferredSubdir: subdir });
             if (localPath) {
               rewrittenHtml = rewrittenHtml.split(workerUrl).join(`./${localPath}`);
               await discoverAndBundleCompanionAssets(workerUrl, localPath, subdir);
@@ -1356,7 +1885,7 @@
         while ((wasmMatch = wasmUrlRegex.exec(code)) !== null) {
           const wasmUrl = wasmMatch[1];
           try {
-            const localPath = await registerRemoteAsset(wasmUrl, 'wasm', 'wasm');
+            const localPath = await registerRemoteAsset(wasmUrl, 'wasm', { preferredSubdir: 'wasm' });
             if (localPath) {
               rewrittenHtml = rewrittenHtml.split(wasmUrl).join(`./${localPath}`);
             }
@@ -1398,7 +1927,11 @@
         for (const wasmFileName of companionCandidates) {
           const wasmRemoteUrl = new URL(wasmFileName, baseFolderUrl).href;
           try {
-            await registerRemoteAsset(wasmRemoteUrl, 'wasm', subdir, wasmFileName);
+            await registerRemoteAsset(wasmRemoteUrl, 'wasm', {
+              preferredSubdir: subdir,
+              customExactFileName: wasmFileName,
+              isTransitive: true
+            });
           } catch (e) {}
         }
       }
@@ -1417,7 +1950,7 @@
 
           if (specifier.startsWith('./') || specifier.startsWith('../')) {
             try {
-              targetRemoteUrl = new URL(specifier, jsAsset.originalUrl).href;
+              targetRemoteUrl = new URL(specifier, jsAsset.finalUrl || jsAsset.originalUrl).href;
             } catch (e) {}
           } else if (/^https?:\/\//i.test(specifier)) {
             targetRemoteUrl = specifier;
@@ -1426,20 +1959,22 @@
           if (!targetRemoteUrl) continue;
 
           try {
-            const childLocalPath = await registerRemoteAsset(targetRemoteUrl, 'js', subdir);
+            const childLocalPath = await registerRemoteAsset(targetRemoteUrl, 'js', {
+              preferredSubdir: subdir,
+              isTransitive: true
+            });
             if (childLocalPath) {
-              const childFileName = childLocalPath.split('/').pop();
-              jsText = jsText.split(full).join(`${prefix}./${childFileName}${suffix}`);
+              const relativeImport = computeRelativeImportPath(jsAsset.localPath, childLocalPath);
+              jsText = jsText.split(full).join(`${prefix}${relativeImport}${suffix}`);
               modified = true;
 
               const childAsset = bundledAssets.find(a => a.localPath === childLocalPath);
               if (childAsset) {
-                await resolveTransitiveEsModuleImports(childAsset, subdir, depth + 1);
+                const childSubdir = childLocalPath.split('/').slice(1, -1).join('/') || subdir;
+                await resolveTransitiveEsModuleImports(childAsset, childSubdir, depth + 1);
               }
             }
-          } catch (e) {
-            warnings.push(`Import transitivo opzionale non risolto (${specifier})`);
-          }
+          } catch (e) {}
         }
 
         if (modified) {
@@ -1458,7 +1993,10 @@
         for (const m of urlMatches) {
           const remoteAssetUrl = m[1];
           try {
-            const localFontPath = await registerRemoteAsset(remoteAssetUrl, 'font', 'fonts');
+            const localFontPath = await registerRemoteAsset(remoteAssetUrl, 'font', {
+              preferredSubdir: 'fonts',
+              isTransitive: true
+            });
             if (localFontPath) {
               const fontFileName = localFontPath.split('/').pop();
               cssText = cssText.split(remoteAssetUrl).join(`./fonts/${fontFileName}`);
@@ -1475,13 +2013,6 @@
         }
       }
 
-      const bundledPathSet = new Set(bundledAssets.map(a => `./${a.localPath}`));
-      for (const localRef of bundledPathSet) {
-        if (!rewrittenHtml.includes(localRef) && !localRef.endsWith('.wasm') && !localRef.includes('/fonts/')) {
-          warnings.push(`Asset ${localRef} scaricato come dipendenza transitiva.`);
-        }
-      }
-
       const vendorManifest = {
         generatedAt: new Date().toISOString(),
         sourceFileName: state.htmlFileName || 'index.html',
@@ -1491,6 +2022,7 @@
           originalUrl: a.originalUrl,
           finalUrl: a.finalUrl,
           kind: a.kind,
+          isTransitive: Boolean(a.isTransitive),
           sizeBytes: a.sizeBytes,
           sha256: a.sha256
         })),
@@ -1555,14 +2087,14 @@
           els.preflightDepsList.innerHTML = report.bundledAssets.map(asset => {
             const kb = (asset.sizeBytes / 1024).toFixed(1);
             const shortHash = asset.sha256 ? asset.sha256.slice(0, 10) : 'verified';
-            const sourceBadge = asset.fromCache ? 'CACHE' : 'CDN';
+            const sourceBadge = asset.fromCache ? 'CACHE' : (asset.isTransitive ? 'SUB-MOD' : 'CDN');
             return `
               <div class="p-2.5 rounded-xl bg-black border border-neutral-800 flex items-center justify-between gap-2 text-[11px] font-mono">
                 <div class="min-w-0">
                   <p class="text-white font-bold truncate">${asset.localPath}</p>
                   <p class="text-neutral-500 text-[10px] truncate">SHA256: ${shortHash}… • ${kb} KB</p>
                 </div>
-                <span class="px-2 py-0.5 rounded-full ${asset.fromCache ? 'bg-neutral-800 text-neutral-300' : 'bg-white text-black font-bold'} text-[9px] shrink-0">${sourceBadge}</span>
+                <span class="px-2 py-0.5 rounded-full ${asset.fromCache || asset.isTransitive ? 'bg-neutral-800 text-neutral-300' : 'bg-white text-black font-bold'} text-[9px] shrink-0">${sourceBadge}</span>
               </div>
             `;
           }).join('');
@@ -1572,7 +2104,7 @@
       if (els.preflightWarningsBox) {
         const allAlerts = [
           ...report.errors.map(e => `❌ ERRORE: ${e}`),
-          ...report.warnings.map(w => `⚠️ AVVISO: ${w}`)
+          ...report.warnings.map(w => `ℹ️ INFO: ${w}`)
         ];
         if (allAlerts.length > 0) {
           els.preflightWarningsBox.innerHTML = allAlerts.map(msg => `<div>${msg}</div>`).join('');
@@ -2987,7 +3519,7 @@ console.log('=== Verifica Pre-Flight completata con successo ===');
       return `import fs from 'node:fs';
 import path from 'node:path';
 
-console.log('=== APK Forge CI: Configurazione Android WebView, Permessi & Gradle ===');
+console.log('=== APK Forge CI: Configurazione Android WebView, AndroidX, Material & Gradle ===');
 
 const manifestJsonPath = path.resolve('www/vendor-manifest.json');
 let caps = {};
@@ -3082,10 +3614,17 @@ import com.getcapacitor.BridgeActivity;\`
 const appBuildGradlePath = path.resolve('android/app/build.gradle');
 if (fs.existsSync(appBuildGradlePath)) {
   let gradle = fs.readFileSync(appBuildGradlePath, 'utf8');
-  if (!gradle.includes('APK_FORGE_CONFLICT_GUARD')) {
+  if (!gradle.includes('APK_FORGE_ANDROID_LIBS_STACK')) {
     gradle += \`
 
-// APK_FORGE_CONFLICT_GUARD: Previene conflitti Kotlin stdlib e risorse duplicate
+// APK_FORGE_ANDROID_LIBS_STACK: Librerie AndroidX, WebKit & Material pre-integrate + protezione conflitti
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.core:core-ktx:1.13.1'
+}
+
 configurations.all {
     resolutionStrategy {
         force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
@@ -3095,7 +3634,7 @@ configurations.all {
 }
 \`;
     fs.writeFileSync(appBuildGradlePath, gradle, 'utf8');
-    console.log('[OK] Regole anti-conflitto Gradle aggiunte in android/app/build.gradle.');
+    console.log('[OK] Librerie AndroidX/Material e regole anti-conflitto Gradle aggiunte in android/app/build.gradle.');
   }
 }
 `;
@@ -3446,27 +3985,6 @@ jobs:
                       }
                     }
                   }
-
-                  if (!failedStepDetail && !gradleErrorDetail) {
-                    const checkRes = await githubApi(`/repos/${owner}/${repoName}/commits/${headCommitSha}/check-runs`);
-                    if (checkRes.ok) {
-                      const checkData = await checkRes.json();
-                      for (const cr of (checkData.check_runs || [])) {
-                        if (cr.output?.summary) {
-                          gradleErrorDetail = cr.output.summary;
-                        }
-                        if (cr.id && !gradleErrorDetail) {
-                          const annRes = await githubApi(`/repos/${owner}/${repoName}/check-runs/${cr.id}/annotations`);
-                          if (annRes.ok) {
-                            const anns = await annRes.json();
-                            if (Array.isArray(anns) && anns.length > 0) {
-                              gradleErrorDetail = anns.map(a => a.message).join(' | ');
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
                 } catch (e) {}
                 appendBuildLog(`Compilazione fallita (${latestRun.conclusion})${failedStepDetail}.`, 'error');
                 if (gradleErrorDetail) {
@@ -3490,9 +4008,11 @@ jobs:
 
     /**
      * ============================================================================
-     * 8. DOWNLOAD NATIVO .APK SU ANDROID (LINK DIRETTO + COPIA CLIPBOARD)
+     * 8. MOTORE DOWNLOAD INTERNO ALL'APP (.APK BINARIO + SALVATAGGIO + SHARE)
      * ============================================================================
      */
+
+    const downloadedApkBlobCache = new Map();
 
     function getDirectReleaseApkUrl(item) {
       if (item.isPrivate) {
@@ -3511,6 +4031,9 @@ jobs:
     function copyTextToClipboardSafe(text) {
       if (!text) return false;
       try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
         const tempArea = document.createElement('textarea');
         tempArea.value = text;
         tempArea.setAttribute('readonly', '');
@@ -3529,6 +4052,179 @@ jobs:
       }
     }
 
+    /**
+     * Scarica il binario reale dell'.APK direttamente dentro l'app con avanzamento %,
+     * utilizzando l'API GitHub autenticata (se disponibile) e fallback su URL diretto
+     */
+    async function fetchApkBinaryBlobInApp(entry, onProgress = null) {
+      const cacheKey = entry.assetId ? `asset:${entry.assetId}` : getDirectReleaseApkUrl(entry);
+      if (downloadedApkBlobCache.has(cacheKey)) {
+        if (onProgress) onProgress(100, 'Pronto in memoria');
+        return downloadedApkBlobCache.get(cacheKey);
+      }
+
+      const canUseAuthenticatedApi = Boolean(
+        state.token &&
+        entry.assetId &&
+        entry.owner &&
+        entry.repoName
+      );
+
+      const targetUrl = canUseAuthenticatedApi
+        ? `https://api.github.com/repos/${entry.owner}/${entry.repoName}/releases/assets/${entry.assetId}`
+        : getDirectReleaseApkUrl(entry);
+
+      const headers = {
+        'Accept': canUseAuthenticatedApi ? 'application/octet-stream' : 'application/octet-stream,*/*'
+      };
+      if (canUseAuthenticatedApi) {
+        headers['Authorization'] = `Bearer ${state.token}`;
+        headers['X-GitHub-Api-Version'] = '2022-11-28';
+      }
+
+      const response = await fetch(targetUrl, {
+        method: 'GET',
+        headers,
+        redirect: 'follow'
+      });
+
+      if (!response.ok) {
+        throw new Error(`Impossibile scaricare l'APK (HTTP ${response.status})`);
+      }
+
+      const contentLengthHeader = response.headers.get('content-length');
+      const totalBytes = contentLengthHeader ? parseInt(contentLengthHeader, 10) : (entry.sizeBytes || 0);
+
+      if (response.body && typeof response.body.getReader === 'function') {
+        const reader = response.body.getReader();
+        const chunks = [];
+        let receivedBytes = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          receivedBytes += value.byteLength;
+          if (onProgress) {
+            if (totalBytes > 0) {
+              const pct = Math.min(99, Math.round((receivedBytes / totalBytes) * 100));
+              onProgress(pct, `Scaricamento ${(receivedBytes / (1024 * 1024)).toFixed(1)} MB...`);
+            } else {
+              onProgress(65, `Scaricati ${(receivedBytes / (1024 * 1024)).toFixed(1)} MB...`);
+            }
+          }
+        }
+
+        const apkBlob = new Blob(chunks, { type: 'application/vnd.android.package-archive' });
+        downloadedApkBlobCache.set(cacheKey, apkBlob);
+        if (onProgress) onProgress(100, 'Download completato');
+        return apkBlob;
+      }
+
+      const arrayBuffer = await response.arrayBuffer();
+      const apkBlob = new Blob([arrayBuffer], { type: 'application/vnd.android.package-archive' });
+      downloadedApkBlobCache.set(cacheKey, apkBlob);
+      if (onProgress) onProgress(100, 'Download completato');
+      return apkBlob;
+    }
+
+    /**
+     * Salva il file .APK sul dispositivo direttamente dall'app (File System Picker,
+     * Web Share file nativo su mobile o download Blob diretto)
+     */
+    async function downloadApkDirectlyInsideApp(entry, options = {}) {
+      const { showInlineProgress = false, shareAfterDownload = false } = options;
+      const filename = entry.filename || 'app.apk';
+
+      if (showInlineProgress) {
+        els.apkDirectProgressWrap?.classList.remove('hidden');
+        if (els.apkDirectProgressBar) els.apkDirectProgressBar.style.width = '5%';
+        if (els.apkDirectProgressPct) els.apkDirectProgressPct.textContent = '5%';
+        if (els.apkDirectProgressStatus) els.apkDirectProgressStatus.textContent = 'Avvio download nell\'app...';
+      }
+
+      try {
+        const apkBlob = await fetchApkBinaryBlobInApp(entry, (pct, statusMsg) => {
+          if (showInlineProgress) {
+            if (els.apkDirectProgressBar) els.apkDirectProgressBar.style.width = `${pct}%`;
+            if (els.apkDirectProgressPct) els.apkDirectProgressPct.textContent = `${pct}%`;
+            if (els.apkDirectProgressStatus) els.apkDirectProgressStatus.textContent = statusMsg;
+          }
+        });
+
+        // Se richiesto esplicitamente "Invia / Apri con Android" e il dispositivo supporta la condivisione file
+        if (shareAfterDownload && typeof File !== 'undefined' && navigator.share) {
+          const apkFile = new File([apkBlob], filename, { type: 'application/vnd.android.package-archive' });
+          if (!navigator.canShare || navigator.canShare({ files: [apkFile] })) {
+            await navigator.share({
+              files: [apkFile],
+              title: filename,
+              text: `Installa ${entry.appName || filename}`
+            });
+            showToast(`Pacchetto ${filename} pronto per l'installazione!`, 'success');
+            return true;
+          }
+        }
+
+        // Prova salvataggio diretto tramite File System Access API su browser desktop/Android compatibili
+        if (typeof window.showSaveFilePicker === 'function') {
+          try {
+            const handle = await window.showSaveFilePicker({
+              suggestedName: filename,
+              types: [{
+                description: 'Android Package',
+                accept: { 'application/vnd.android.package-archive': ['.apk'] }
+              }]
+            });
+            const writable = await handle.createWritable();
+            await writable.write(apkBlob);
+            await writable.close();
+            showToast(`${filename} salvato sul dispositivo!`, 'success');
+            return true;
+          } catch (pickerErr) {
+            if (pickerErr && pickerErr.name === 'AbortError') {
+              showToast('Salvataggio annullato.', 'info');
+              return false;
+            }
+          }
+        }
+
+        // Scaricamento diretto interno tramite Blob URL e click sintetico
+        const blobUrl = URL.createObjectURL(apkBlob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+
+        showToast(`${filename} scaricato dall'app!`, 'success');
+        return true;
+      } catch (err) {
+        if (showInlineProgress && els.apkDirectProgressStatus) {
+          els.apkDirectProgressStatus.textContent = err.message || 'Errore download';
+        }
+        showToast(`${err.message || 'Errore download'}. Puoi usare "Copia Link" o "Apri pagina Release".`, 'warning');
+        return false;
+      }
+    }
+
+    function openApkDownloadSheet(entry) {
+      const filename = entry.filename || 'app.apk';
+      const directUrl = getDirectReleaseApkUrl(entry);
+      const sizeMB = entry.sizeBytes ? `${(entry.sizeBytes / (1024 * 1024)).toFixed(2)} MB` : 'APK Android';
+
+      state.activeDeliveryEntry = entry;
+
+      if (els.deliveryModalTitle) els.deliveryModalTitle.textContent = filename;
+      if (els.deliveryModalMeta) els.deliveryModalMeta.textContent = `${entry.appName || 'App Android'} • ${sizeMB}`;
+      if (els.deliveryDirectUrlInput) els.deliveryDirectUrlInput.value = directUrl;
+
+      els.apkDeliveryModal?.classList.remove('hidden');
+    }
+
     async function fetchLatestReleaseApkAsset(owner, repoName) {
       appendBuildLog('Recupero pacchetto .APK dalla Release GitHub...');
       await new Promise(r => setTimeout(r, 2000));
@@ -3544,6 +4240,8 @@ jobs:
 
       if (apkAsset) {
         state.latestAssetId = apkAsset.id;
+        state.latestReleaseId = relData.id;
+        state.latestTag = relData.tag_name || 'v1';
         state.latestReleaseUrl = relData.html_url || `https://github.com/${owner}/${repoName}/releases`;
         const publicReleaseAssetUrl = `https://github.com/${owner}/${repoName}/releases/download/${encodeURIComponent(relData.tag_name)}/${encodeURIComponent(apkAsset.name)}`;
         state.latestPublicUrl = publicReleaseAssetUrl;
@@ -3554,7 +4252,7 @@ jobs:
 
         const appTitle = (els.appNameInput?.value || state.latestApkFilename.replace('.apk', '')).trim();
         const thumbDataUrl = createArchiveThumbnailDataUrl();
-        saveArchiveEntry({
+        const archiveRecord = {
           id: `${owner}/${repoName}#${relData.tag_name || apkAsset.id}`,
           appName: appTitle,
           repoName: repoName,
@@ -3570,18 +4268,12 @@ jobs:
           publicDownloadUrl: publicReleaseAssetUrl,
           isPrivate: false,
           iconThumb: thumbDataUrl
-        });
+        };
+        saveArchiveEntry(archiveRecord);
 
         if (els.apkReadyMeta) els.apkReadyMeta.textContent = `${state.latestApkFilename} • ${sizeMB} MB`;
         if (els.downloadApkBtnLabel) els.downloadApkBtnLabel.textContent = `Scarica ${state.latestApkFilename}`;
-
-        if (els.downloadApkBtn) {
-          els.downloadApkBtn.href = publicReleaseAssetUrl;
-          els.downloadApkBtn.setAttribute('download', state.latestApkFilename);
-        }
-        if (els.apkDirectUrlInput) {
-          els.apkDirectUrlInput.value = publicReleaseAssetUrl;
-        }
+        if (els.apkDirectUrlInput) els.apkDirectUrlInput.value = publicReleaseAssetUrl;
 
         if (els.directFallbackDownloadBox && els.directFallbackDownloadLink) {
           els.directFallbackDownloadLink.href = state.latestReleaseUrl;
@@ -3589,7 +4281,7 @@ jobs:
         }
 
         els.apkDownloadReadyCard?.classList.remove('hidden');
-        showToast('Il tuo file .APK è pronto! Tocca Scarica File .APK.', 'success');
+        showToast('Il tuo file .APK è pronto! Tocca Scarica per scaricarlo nell\'app.', 'success');
       } else {
         appendBuildLog('Asset .apk non trovato nella release.', 'warning');
       }
@@ -3892,13 +4584,13 @@ jobs:
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <a href="${directDownloadUrl}" target="_blank" rel="noopener noreferrer" download="${item.filename}" class="archive-dl-btn px-3.5 py-2 rounded-full bg-white hover:bg-neutral-200 active:scale-95 text-black text-xs font-bold transition flex items-center gap-1.5 cursor-pointer no-underline">
+            <button type="button" class="archive-dl-anchor px-3.5 py-2 rounded-full bg-white hover:bg-neutral-200 active:scale-95 text-black text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
               <span>Scarica</span>
-            </a>
-            <button type="button" class="archive-copy-btn w-9 h-9 rounded-full bg-neutral-950 hover:bg-neutral-800 active:scale-95 text-neutral-300 hover:text-white border border-neutral-800 flex items-center justify-center transition cursor-pointer" title="Copia link diretto .APK">
+            </button>
+            <button type="button" class="archive-more-btn w-9 h-9 rounded-full bg-neutral-950 hover:bg-neutral-800 active:scale-95 text-neutral-300 hover:text-white border border-neutral-800 flex items-center justify-center transition cursor-pointer" title="Opzioni download & condivisione">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
@@ -3911,18 +4603,14 @@ jobs:
           </div>
         `;
 
-        const dlBtn = card.querySelector('.archive-dl-btn');
+        const dlBtn = card.querySelector('.archive-dl-anchor');
         dlBtn?.addEventListener('click', () => {
-          showToast(`Avvio download di ${item.filename}...`, 'success');
+          downloadApkDirectlyInsideApp(item, { showInlineProgress: false, shareAfterDownload: false });
         });
 
-        const copyBtn = card.querySelector('.archive-copy-btn');
-        copyBtn?.addEventListener('click', () => {
-          if (copyTextToClipboardSafe(directDownloadUrl)) {
-            showToast('Link diretto .APK copiato! Incollalo in Chrome se necessario.', 'success');
-          } else {
-            showToast('Impossibile copiare automaticamente.', 'warning');
-          }
+        const moreBtn = card.querySelector('.archive-more-btn');
+        moreBtn?.addEventListener('click', () => {
+          openApkDownloadSheet(item);
         });
 
         const delBtn = card.querySelector('.archive-del-btn');
@@ -3946,7 +4634,7 @@ jobs:
       try {
         cacheDomElements();
         initMobilePwaManifest();
-        updateCacheBadgeCount();
+        updateDirectLibsButtonStatus();
         setActiveMobileTab('editor');
         window.addEventListener('resize', () => setActiveMobileTab(state.activeMobileTab));
 
@@ -3954,6 +4642,27 @@ jobs:
         els.closeGithubDrawerBtn?.addEventListener('click', closeGithubDrawer);
         els.doneGithubDrawerBtn?.addEventListener('click', closeGithubDrawer);
         els.githubDrawerBackdrop?.addEventListener('click', closeGithubDrawer);
+
+        // Download diretto di TUTTE le 14 librerie
+        els.downloadAllLibsDirectBtn?.addEventListener('click', downloadAllLibrariesWithoutChoice);
+
+        els.directLibsShareZipBtn?.addEventListener('click', async () => {
+          if (state.libsZipBlob && navigator.share) {
+            try {
+              const zipFile = new File([state.libsZipBlob], 'apk-forge-tutte-le-librerie-android.zip', {
+                type: 'application/zip'
+              });
+              await navigator.share({
+                files: [zipFile],
+                title: 'Librerie Android APK Forge'
+              });
+              return;
+            } catch (e) {}
+          }
+          if (state.libsZipUrl) {
+            window.open(state.libsZipUrl, '_blank');
+          }
+        });
 
         els.togglePreflightDetailsBtn?.addEventListener('click', () => {
           els.preflightDetailsDrawer?.classList.toggle('hidden');
@@ -4129,14 +4838,36 @@ jobs:
 
         els.startBuildBtn?.addEventListener('click', startApkBuildProcess);
 
-        els.downloadApkBtn?.addEventListener('click', (e) => {
-          const href = els.downloadApkBtn.getAttribute('href');
-          if (!href || href === '#') {
-            e.preventDefault();
-            showToast('Link non ancora pronto. Tocca ↻ per aggiornare.', 'warning');
-            return;
-          }
-          showToast(`Avvio download di ${state.latestApkFilename}...`, 'success');
+        els.downloadApkDirectAnchor?.addEventListener('click', () => {
+          if (!state.latestRepoOwner || !state.latestRepoName) return;
+          const entry = {
+            appName: (els.appNameInput?.value || state.latestApkFilename.replace('.apk', '')).trim(),
+            owner: state.latestRepoOwner,
+            repoName: state.latestRepoName,
+            tag: state.latestTag || 'v1',
+            assetId: state.latestAssetId,
+            assetName: state.latestApkFilename,
+            filename: state.latestApkFilename,
+            publicDownloadUrl: state.latestPublicUrl,
+            htmlUrl: state.latestReleaseUrl
+          };
+          downloadApkDirectlyInsideApp(entry, { showInlineProgress: true, shareAfterDownload: false });
+        });
+
+        els.shareApkFileBtn?.addEventListener('click', () => {
+          if (!state.latestRepoOwner || !state.latestRepoName) return;
+          const entry = {
+            appName: (els.appNameInput?.value || state.latestApkFilename.replace('.apk', '')).trim(),
+            owner: state.latestRepoOwner,
+            repoName: state.latestRepoName,
+            tag: state.latestTag || 'v1',
+            assetId: state.latestAssetId,
+            assetName: state.latestApkFilename,
+            filename: state.latestApkFilename,
+            publicDownloadUrl: state.latestPublicUrl,
+            htmlUrl: state.latestReleaseUrl
+          };
+          downloadApkDirectlyInsideApp(entry, { showInlineProgress: true, shareAfterDownload: true });
         });
 
         els.copyApkUrlBtn?.addEventListener('click', () => {
@@ -4146,6 +4877,35 @@ jobs:
           } else {
             els.apkDirectUrlInput?.select();
             showToast('Seleziona e copia il link nel riquadro.', 'info');
+          }
+        });
+
+        els.closeDeliveryModalBtn?.addEventListener('click', () => {
+          els.apkDeliveryModal?.classList.add('hidden');
+        });
+        els.deliveryDirectHttpsAnchor?.addEventListener('click', async () => {
+          if (!state.activeDeliveryEntry) return;
+          const ok = await downloadApkDirectlyInsideApp(state.activeDeliveryEntry, {
+            showInlineProgress: true,
+            shareAfterDownload: false
+          });
+          if (ok) {
+            els.apkDeliveryModal?.classList.add('hidden');
+          }
+        });
+        els.deliveryNativeShareBtn?.addEventListener('click', async () => {
+          if (!state.activeDeliveryEntry) return;
+          await downloadApkDirectlyInsideApp(state.activeDeliveryEntry, {
+            showInlineProgress: true,
+            shareAfterDownload: true
+          });
+        });
+        els.deliveryCopyUrlBtn?.addEventListener('click', () => {
+          const url = els.deliveryDirectUrlInput?.value || '';
+          if (copyTextToClipboardSafe(url)) {
+            showToast('Link copiato! Incollalo nella barra di Chrome.', 'success');
+          } else {
+            els.deliveryDirectUrlInput?.select();
           }
         });
 

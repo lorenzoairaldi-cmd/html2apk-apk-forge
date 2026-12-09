@@ -69,7 +69,7 @@ import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;`
     );
     javaCode = javaCode.replace(
-      'public class MainActivity extends BridgeActivity {}',
+      /public\s+class\s+MainActivity\s+extends\s+BridgeActivity\s*\{\s*\}/,
       `public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {

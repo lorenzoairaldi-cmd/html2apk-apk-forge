@@ -22,12 +22,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Setup Java 17 with Gradle Cache
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'gradle'
 
       - name: Verify Bundle Integrity & Checksums
         run: node scripts/ci-bundle-verify.mjs
@@ -64,6 +63,16 @@ jobs:
               cp -f resources/icon.png "$dir/ic_launcher_round.png"
             fi
           done
+
+      - name: Cache Gradle Dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/**/*.gradle*') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
 
       - name: Compile Debug APK with Gradle
         run: |

@@ -1,6 +1,5 @@
 {
   "appId": "com.lorenzoairaldicmd.apkforge",
   "appName": "APK Forge",
-  "webDir": "www",
-  "bundledWebRuntime": false
+  "webDir": "www"
 }

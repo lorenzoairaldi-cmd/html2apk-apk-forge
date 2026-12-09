@@ -466,7 +466,7 @@
                 </button>
               </div>
 
-              <!-- Link Diretto Nativo (Sblocca il Download Manager Android senza blocchi iframe/CORS) -->
+              <!-- Link Diretto Nativo -->
               <a id="downloadApkBtn" href="#" target="_blank" rel="noopener noreferrer" download="app.apk" class="w-full py-3.5 px-5 rounded-full bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-extrabold text-sm transition flex items-center justify-center gap-2 cursor-pointer no-underline">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -474,7 +474,7 @@
                 <span id="downloadApkBtnLabel">Scarica File .APK</span>
               </a>
 
-              <!-- Barra Copia Link Diretto .APK (Garantito anche dentro WebView / Anteprime) -->
+              <!-- Barra Copia Link Diretto .APK -->
               <div class="flex items-center gap-2">
                 <input id="apkDirectUrlInput" type="text" readonly value="" class="flex-1 px-3.5 py-2 rounded-full bg-neutral-950 border border-neutral-800 text-[11px] font-mono text-neutral-400 focus:outline-none truncate" />
                 <button id="copyApkUrlBtn" type="button" class="px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-95 border border-neutral-700 text-xs font-bold text-white shrink-0 transition cursor-pointer">
@@ -633,8 +633,8 @@
     /**
      * ============================================================================
      * APK Forge — Core Engine Completo
-     * Convertitore HTML -> Android APK con 10.000 Icone B&N, Abbinamento Semantico
-     * Automatico dal Nome File e Download Diretto per Smartphone.
+     * Convertitore HTML -> Android APK con 10.000 Icone B&N, Commit Atomico Git
+     * (1 sola run Actions per build) e Download Diretto per Smartphone.
      * ============================================================================
      */
 
@@ -2008,13 +2008,13 @@
 
     /**
      * ============================================================================
-     * 5. COMPILAZIONE CLOUD CAPACITOR + GITHUB ACTIONS
+     * 5. COMPILAZIONE CLOUD CAPACITOR + GITHUB ACTIONS (COMMIT ATOMICO UNICO)
      * ============================================================================
      */
 
     const PIPELINE_STEPS = [
       'Preparazione repository GitHub',
-      'Caricamento sorgente .HTML e icona 1024×1024',
+      'Invio atomico .HTML, icona 1024×1024 e workflow',
       'Avvio runner cloud Ubuntu',
       'Compilazione Gradle Android SDK',
       'Pubblicazione pacchetto .APK'
@@ -2064,39 +2064,111 @@
       els.buildLogConsole.scrollTop = els.buildLogConsole.scrollHeight;
     }
 
-    async function upsertGitHubFile(owner, repo, path, base64Content, commitMessage) {
-      let existingSha = null;
-      const getRes = await githubApi(`/repos/${owner}/${repo}/contents/${path}`);
-      if (getRes.ok) {
-        const existingData = await getRes.json();
-        existingSha = existingData.sha;
+    /**
+     * Esegue UN SOLO commit atomico via Git Data API (blobs -> tree -> commit -> ref)
+     * così GitHub Actions avvia una sola build pulita identificabile tramite head_sha.
+     */
+    async function pushAtomicProjectCommit(owner, repo, defaultBranch, filesMap, commitMessage) {
+      let baseCommitSha = null;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const refRes = await githubApi(`/repos/${owner}/${repo}/git/ref/heads/${encodeURIComponent(defaultBranch)}`);
+        if (refRes.ok) {
+          const refData = await refRes.json();
+          baseCommitSha = refData?.object?.sha;
+          if (baseCommitSha) break;
+        }
+        await new Promise(r => setTimeout(r, 1200));
       }
 
-      const body = {
-        message: commitMessage,
-        content: base64Content,
-        ...(existingSha ? { sha: existingSha } : {})
-      };
+      if (!baseCommitSha) {
+        throw new Error(`Branch "${defaultBranch}" non ancora inizializzato su GitHub. Riprova tra qualche secondo.`);
+      }
 
-      const putRes = await githubApi(`/repos/${owner}/${repo}/contents/${path}`, {
-        method: 'PUT',
+      const commitRes = await githubApi(`/repos/${owner}/${repo}/git/commits/${baseCommitSha}`);
+      if (!commitRes.ok) {
+        throw new Error(`Impossibile leggere il commit base (${commitRes.status}).`);
+      }
+      const commitData = await commitRes.json();
+      const baseTreeSha = commitData.tree.sha;
+
+      const treeEntries = await Promise.all(
+        Object.entries(filesMap).map(async ([filePath, base64Content]) => {
+          const blobRes = await githubApi(`/repos/${owner}/${repo}/git/blobs`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              content: base64Content,
+              encoding: 'base64'
+            })
+          });
+          if (!blobRes.ok) {
+            const err = await blobRes.json().catch(() => ({}));
+            throw new Error(`Errore caricamento ${filePath}: ${err.message || blobRes.status}`);
+          }
+          const blobData = await blobRes.json();
+          return {
+            path: filePath,
+            mode: '100644',
+            type: 'blob',
+            sha: blobData.sha
+          };
+        })
+      );
+
+      const treeRes = await githubApi(`/repos/${owner}/${repo}/git/trees`, {
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
+        body: JSON.stringify({
+          base_tree: baseTreeSha,
+          tree: treeEntries
+        })
       });
-
-      if (!putRes.ok) {
-        const errData = await putRes.json().catch(() => ({}));
-        throw new Error(`Errore upload ${path}: ${errData.message || putRes.status}`);
+      if (!treeRes.ok) {
+        const err = await treeRes.json().catch(() => ({}));
+        throw new Error(`Errore creazione tree Git: ${err.message || treeRes.status}`);
       }
+      const treeData = await treeRes.json();
+
+      const newCommitRes = await githubApi(`/repos/${owner}/${repo}/git/commits`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: commitMessage,
+          tree: treeData.sha,
+          parents: [baseCommitSha]
+        })
+      });
+      if (!newCommitRes.ok) {
+        const err = await newCommitRes.json().catch(() => ({}));
+        throw new Error(`Errore creazione commit: ${err.message || newCommitRes.status}`);
+      }
+      const newCommitData = await newCommitRes.json();
+
+      const updateRefRes = await githubApi(`/repos/${owner}/${repo}/git/refs/heads/${encodeURIComponent(defaultBranch)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          sha: newCommitData.sha,
+          force: true
+        })
+      });
+      if (!updateRefRes.ok) {
+        const err = await updateRefRes.json().catch(() => ({}));
+        throw new Error(`Errore aggiornamento branch ${defaultBranch}: ${err.message || updateRefRes.status}`);
+      }
+
+      return newCommitData.sha;
     }
 
-    function generateCapacitorWorkflowYaml(appName, packageId, apkBaseName) {
+    function generateCapacitorWorkflowYaml(appName, apkBaseName) {
       const safeAppName = appName.replace(/["\\]/g, '').trim() || 'My App';
       return `name: Build Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -2128,16 +2200,20 @@ jobs:
           echo "\$ANDROID_HOME/cmdline-tools/latest/bin" >> "\$GITHUB_PATH"
           echo "\$ANDROID_HOME/platform-tools" >> "\$GITHUB_PATH"
           sudo mkdir -p "\$ANDROID_HOME/licenses"
-          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\nd56f5187479451eabf01fb78af6dfcb131a6481e\n84831b9409646a918e30573bab4c9c91346d8abd\n" | sudo tee "\$ANDROID_HOME/licenses/android-sdk-license" > /dev/null
-          printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n" | sudo tee "\$ANDROID_HOME/licenses/android-sdk-preview-license" > /dev/null
+          printf '\\n24333f8a63b6825ea9c5514f83c2829b004d1fee\\nd56f5187479451eabf01fb78af6dfcb131a6481e\\n84831b9409646a918e30573bab4c9c91346d8abd\\n' | sudo tee "\$ANDROID_HOME/licenses/android-sdk-license" > /dev/null
+          printf '\\n84831b9409646a918e30573bab4c9c91346d8abd\\n' | sudo tee "\$ANDROID_HOME/licenses/android-sdk-preview-license" > /dev/null
           sudo chmod -R a+rwX "\$ANDROID_HOME/licenses" || true
+          if [ -x "\$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "\$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          fi
 
       - name: Install Capacitor & Configure Android Project
         run: |
-          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
           npx cap sync android
           echo "sdk.dir=\$ANDROID_HOME" > android/local.properties
+          echo "org.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8" >> android/gradle.properties
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           for density in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
             dir="android/app/src/main/res/\$density"
@@ -2229,7 +2305,7 @@ jobs:
         renderPipelineSteps(0);
         appendBuildLog(`Verifica repository "${owner}/${repoName}" su GitHub...`);
 
-        let previousRunId = 0;
+        let defaultBranch = 'main';
         const checkRepoRes = await githubApi(`/repos/${owner}/${repoName}`);
         if (checkRepoRes.status === 404) {
           appendBuildLog('Creazione nuovo repository su GitHub...');
@@ -2247,23 +2323,19 @@ jobs:
             const errData = await createRes.json().catch(() => ({}));
             throw new Error(`Creazione repo fallita: ${errData.message || createRes.status}`);
           }
-          await new Promise(r => setTimeout(r, 2500));
+          const createdRepo = await createRes.json();
+          defaultBranch = createdRepo.default_branch || 'main';
           appendBuildLog('Repository creato e inizializzato.');
         } else if (checkRepoRes.ok) {
-          appendBuildLog('Repository esistente trovato. Aggiornamento sorgenti...');
-          try {
-            const prevRunsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs?per_page=1`);
-            if (prevRunsRes.ok) {
-              const prevData = await prevRunsRes.json();
-              previousRunId = prevData.workflow_runs?.[0]?.id || 0;
-            }
-          } catch (e) {}
+          const existingRepo = await checkRepoRes.json();
+          defaultBranch = existingRepo.default_branch || 'main';
+          appendBuildLog('Repository esistente trovato.');
         } else {
           throw new Error(`Errore accesso GitHub (${checkRepoRes.status})`);
         }
 
         renderPipelineSteps(1);
-        appendBuildLog('Caricamento package.json e capacitor.config.json...');
+        appendBuildLog(`Invio atomico file (${state.htmlFileName || 'index.html'}, icona 1024×1024, workflow)...`);
 
         const packageJson = JSON.stringify({
           name: appSlug,
@@ -2278,36 +2350,26 @@ jobs:
           webDir: 'www'
         }, null, 2);
 
-        await upsertGitHubFile(owner, repoName, 'package.json', utf8ToBase64(packageJson), 'Update package.json');
-        await upsertGitHubFile(owner, repoName, 'capacitor.config.json', utf8ToBase64(capacitorConfig), 'Update capacitor.config.json');
-
-        appendBuildLog('Caricamento icona Android 1024×1024...');
         const iconDataUrl = els.appIconCanvas.toDataURL('image/png');
         const iconBase64 = iconDataUrl.split(',')[1];
-        await upsertGitHubFile(owner, repoName, 'resources/icon.png', iconBase64, 'Upload Android icon');
+        const workflowYaml = generateCapacitorWorkflowYaml(appName, apkBaseName);
 
-        appendBuildLog(`Caricamento web app (${state.htmlFileName || 'index.html'})...`);
-        await upsertGitHubFile(owner, repoName, 'www/index.html', utf8ToBase64(state.htmlContent), 'Upload HTML app');
-
-        // Registra l'ultimo Run ID esistente appena prima di inviare il workflow aggiornato
-        try {
-          const prePushRunsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs?per_page=1`);
-          if (prePushRunsRes.ok) {
-            const prePushData = await prePushRunsRes.json();
-            const latestExistingId = prePushData.workflow_runs?.[0]?.id || 0;
-            if (latestExistingId > previousRunId) {
-              previousRunId = latestExistingId;
-            }
-          }
-        } catch (e) {}
+        const headCommitSha = await pushAtomicProjectCommit(
+          owner,
+          repoName,
+          defaultBranch,
+          {
+            'package.json': utf8ToBase64(packageJson),
+            'capacitor.config.json': utf8ToBase64(capacitorConfig),
+            'resources/icon.png': iconBase64,
+            'www/index.html': utf8ToBase64(state.htmlContent),
+            '.github/workflows/build-apk.yml': utf8ToBase64(workflowYaml)
+          },
+          `Build ${appName} APK (${Date.now()})`
+        );
 
         renderPipelineSteps(2);
-        appendBuildLog('Invio pipeline GitHub Actions...');
-        const workflowYaml = generateCapacitorWorkflowYaml(appName, packageId, apkBaseName);
-        await upsertGitHubFile(owner, repoName, '.github/workflows/build-apk.yml', utf8ToBase64(workflowYaml), `Trigger APK build ${Date.now()}`);
-
-        appendBuildLog('Workflow inviato! Attesa avvio nuovo runner cloud...');
-        const triggerTimestamp = Date.now() - 20000;
+        appendBuildLog(`Commit #${headCommitSha.slice(0, 7)} inviato! Attesa avvio runner cloud...`);
 
         let runHtmlUrl = `https://github.com/${owner}/${repoName}/actions`;
         if (els.githubRunAnchor) els.githubRunAnchor.href = runHtmlUrl;
@@ -2317,15 +2379,15 @@ jobs:
 
         state.pollIntervalId = setInterval(async () => {
           try {
-            const runsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs?per_page=5`);
+            // Filtra rigorosamente per head_sha del commit appena creato
+            const runsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs?head_sha=${headCommitSha}&per_page=5`);
             if (!runsRes.ok) return;
             const runsData = await runsRes.json();
             const runs = runsData.workflow_runs || [];
-            // Ignora rigorosamente le run precedenti (r.id === previousRunId)
-            const latestRun = runs.find(r => r.id !== previousRunId && new Date(r.created_at).getTime() >= triggerTimestamp);
+            const latestRun = runs[0];
 
             if (!latestRun) {
-              appendBuildLog('In attesa che GitHub avvii la nuova build...');
+              appendBuildLog('In attesa che GitHub avvii il runner...');
               return;
             }
 
@@ -2389,6 +2451,28 @@ jobs:
                           .filter(l => l.startsWith('>') || l.includes('FAILURE:') || l.includes('Execution failed for task') || l.includes('Duplicate resources') || l.includes('Error:'));
                         if (errorLines.length > 0) {
                           gradleErrorDetail = errorLines.slice(-3).join(' | ');
+                        }
+                      }
+                    }
+                  }
+
+                  // Se non ci sono step eseguiti (es. errore validazione workflow o quota GitHub), legge le Check-Run Annotations
+                  if (!failedStepDetail && !gradleErrorDetail) {
+                    const checkRes = await githubApi(`/repos/${owner}/${repoName}/commits/${headCommitSha}/check-runs`);
+                    if (checkRes.ok) {
+                      const checkData = await checkRes.json();
+                      for (const cr of (checkData.check_runs || [])) {
+                        if (cr.output?.summary) {
+                          gradleErrorDetail = cr.output.summary;
+                        }
+                        if (cr.id && !gradleErrorDetail) {
+                          const annRes = await githubApi(`/repos/${owner}/${repoName}/check-runs/${cr.id}/annotations`);
+                          if (annRes.ok) {
+                            const anns = await annRes.json();
+                            if (Array.isArray(anns) && anns.length > 0) {
+                              gradleErrorDetail = anns.map(a => a.message).join(' | ');
+                            }
+                          }
                         }
                       }
                     }
@@ -2501,7 +2585,6 @@ jobs:
         if (els.apkReadyMeta) els.apkReadyMeta.textContent = `${state.latestApkFilename} • ${sizeMB} MB`;
         if (els.downloadApkBtnLabel) els.downloadApkBtnLabel.textContent = `Scarica ${state.latestApkFilename}`;
 
-        // Imposta il link diretto nativo sull'ancora <a> così Android apre subito il Download Manager
         if (els.downloadApkBtn) {
           els.downloadApkBtn.href = publicReleaseAssetUrl;
           els.downloadApkBtn.setAttribute('download', state.latestApkFilename);
@@ -3065,7 +3148,7 @@ jobs:
         // Avvia Build APK su GitHub
         els.startBuildBtn?.addEventListener('click', startApkBuildProcess);
 
-        // Feedback visivo al tocco del link nativo Download APK (senza bloccare la navigazione)
+        // Feedback visivo al tocco del link nativo Download APK
         els.downloadApkBtn?.addEventListener('click', (e) => {
           const href = els.downloadApkBtn.getAttribute('href');
           if (!href || href === '#') {
@@ -3076,7 +3159,7 @@ jobs:
           showToast(`Avvio download di ${state.latestApkFilename}...`, 'success');
         });
 
-        // Copia Link Diretto .APK negli appunti (utile se si usa l'app dentro un'anteprima interna)
+        // Copia Link Diretto .APK negli appunti
         els.copyApkUrlBtn?.addEventListener('click', () => {
           const url = els.apkDirectUrlInput?.value || state.latestPublicUrl;
           if (copyTextToClipboardSafe(url)) {

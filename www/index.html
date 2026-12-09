@@ -1,0 +1,3028 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="APK Forge" />
+  <link id="pwaManifestLink" rel="manifest" href="" />
+  <title>APK Forge — Converti HTML in APK Android</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Roboto (Android 17 System UI Style) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Roboto', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            nothing: {
+              black: '#000000',
+              surface: '#0A0A0A',
+              elevated: '#141414',
+              border: '#262626',
+              red: '#D71921',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Total Black OLED & Android 17 Expressive Dark Aesthetics */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, a, label, input, select {
+      touch-action: manipulation;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #525252;
+    }
+    body {
+      background-color: #000000;
+    }
+    .nothing-card {
+      background-color: #09090B;
+      border: 1px solid #242429;
+    }
+    .nothing-bar {
+      background-color: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .safe-pb {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    #githubDrawerPanel {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans antialiased min-h-screen flex flex-col pb-24 lg:pb-0 selection:bg-white selection:text-black">
+
+  <!-- Toast Notification Container (Zero alert() nativi) -->
+  <div id="toastContainer" class="fixed top-20 sm:top-auto sm:bottom-5 right-0 sm:right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Header (Android 17 Pure Black) -->
+  <header class="sticky top-0 z-40 nothing-bar border-b border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-black flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white truncate">APK Forge</h1>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Pronto"></span>
+          </div>
+          <p class="text-[11px] font-sans text-neutral-400 hidden sm:block">Da file .html a pacchetto Android .apk</p>
+        </div>
+      </div>
+
+      <!-- Header Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Pulsante Menu Account GitHub (Apri / Chiudi) -->
+        <button id="openGithubDrawerBtn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-neutral-950 hover:bg-neutral-900 active:scale-95 border border-neutral-700 text-xs font-display font-bold text-white transition cursor-pointer" title="Apri impostazioni account GitHub">
+          <span id="headerStatusDot" class="w-2 h-2 rounded-full bg-[#D71921] animate-pulse shrink-0"></span>
+          <img id="headerAvatarMini" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover border border-white/60 grayscale" />
+          <span id="headerStatusText" class="truncate max-w-[115px] sm:max-w-[160px]">Collega GitHub</span>
+          <svg class="w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Help Guide Button -->
+        <button id="openGuideBtn" type="button" class="w-9 h-9 rounded-full bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Guida rapida">
+          <span class="font-display font-bold text-sm">?</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU A SCOMPARSA: Account & Token GitHub -->
+  <div id="githubDrawerOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="githubDrawerBackdrop" class="fixed inset-0 bg-black/85 backdrop-blur-sm transition-opacity"></div>
+
+    <aside id="githubDrawerPanel" class="fixed inset-x-0 bottom-0 sm:inset-y-0 sm:left-auto sm:right-0 sm:w-full sm:max-w-md bg-neutral-950 border-t sm:border-t-0 sm:border-l border-neutral-800 rounded-t-3xl sm:rounded-none p-5 sm:p-6 z-10 max-h-[90vh] sm:max-h-none overflow-y-auto transform translate-y-full sm:translate-y-0 sm:translate-x-full">
+      <div class="w-12 h-1 rounded-full bg-neutral-700 mx-auto mb-5 sm:hidden"></div>
+
+      <div class="flex items-center justify-between gap-3 pb-4 border-b border-neutral-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base tracking-tight text-white">Account GitHub</h2>
+            <p class="text-xs text-neutral-400">Collegamento salvato sul dispositivo</p>
+          </div>
+        </div>
+        <button id="closeGithubDrawerBtn" type="button" class="w-9 h-9 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center transition cursor-pointer" title="Chiudi menu">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="pt-5 space-y-5">
+        <!-- Token Input Form -->
+        <div id="githubAuthForm" class="space-y-4">
+          <div class="p-4 rounded-2xl bg-black border border-neutral-800 flex items-center justify-between gap-3">
+            <p class="text-xs text-neutral-300 leading-relaxed">
+              Serve un Token Classic con permessi <code class="text-white font-mono font-bold">repo</code> e <code class="text-white font-mono font-bold">workflow</code>.
+            </p>
+            <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=APK%20Forge" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-full bg-white hover:bg-neutral-200 text-black text-xs font-bold shrink-0 transition flex items-center gap-1">
+              <span>Crea Token</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+
+          <div>
+            <label for="githubTokenInput" class="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">Personal Access Token</label>
+            <div class="relative">
+              <input
+                id="githubTokenInput"
+                type="password"
+                placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                autocomplete="off"
+                class="w-full px-4 py-3.5 pr-11 rounded-2xl bg-black border border-neutral-700 text-base sm:text-sm font-mono text-white placeholder-neutral-600 focus:outline-none focus:border-white transition"
+              />
+              <button id="toggleTokenVisibilityBtn" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white p-1.5 cursor-pointer" title="Mostra/Nascondi token">
+                <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-3 cursor-pointer select-none p-3.5 rounded-2xl bg-black border border-neutral-800">
+            <input id="rememberTokenCheckbox" type="checkbox" checked class="w-4 h-4 rounded bg-black border-neutral-600 accent-white" />
+            <span class="text-xs text-neutral-300">Ricorda su questo telefono</span>
+          </label>
+
+          <button id="connectGithubBtn" type="button" class="w-full py-4 px-5 rounded-full bg-white hover:bg-neutral-200 active:scale-[0.99] text-black font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>Salva &amp; Connetti GitHub</span>
+          </button>
+        </div>
+
+        <!-- Connected Profile Card -->
+        <div id="githubConnectedCard" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-black border border-neutral-700 space-y-3">
+            <div class="flex items-center gap-3.5">
+              <img id="ghAvatar" src="https://placehold.co/64x64/000000/ffffff?text=GH" onerror="this.src='https://placehold.co/64x64/000000/ffffff?text=GH'" alt="Avatar GitHub" class="w-14 h-14 rounded-full border border-white object-cover grayscale shrink-0" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 id="ghName" class="text-base font-bold text-white truncate">Utente GitHub</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white text-black shrink-0">ONLINE</span>
+                </div>
+                <p id="ghLogin" class="text-xs font-mono text-neutral-400">@username</p>
+                <p id="ghScopesText" class="text-[11px] font-mono text-neutral-500 mt-1">Permessi: repo, workflow</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2.5">
+            <button id="doneGithubDrawerBtn" type="button" class="flex-1 py-3.5 px-4 rounded-full bg-white hover:bg-neutral-200 text-black font-bold text-xs sm:text-sm transition cursor-pointer">
+              Torna all'App
+            </button>
+            <button id="disconnectGithubBtn" type="button" class="py-3.5 px-5 rounded-full bg-neutral-900 hover:bg-[#D71921] text-neutral-300 hover:text-white border border-neutral-700 hover:border-[#D71921] text-xs font-bold transition cursor-pointer">
+              Disconnetti
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+      <!-- LEFT COLUMN (7 cols): Flusso Guidato 01 -> 02 -> 03 -->
+      <div class="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
+
+        <section data-mobile-section="editor" class="nothing-card rounded-3xl p-4 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-neutral-900">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <h2 class="font-display font-bold text-base sm:text-lg tracking-tight text-white">Crea pacchetto .APK</h2>
+            </div>
+            <span class="text-[11px] font-mono text-neutral-500">1024×1024 HD</span>
+          </div>
+
+          <!-- STEP 01: Scegli File .HTML -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-semibold tracking-wide uppercase text-neutral-400"><strong class="font-bold text-white mr-1">01</strong> Sorgente Web</span>
+            </div>
+
+            <div id="dropZone" class="relative border border-dashed border-neutral-600 hover:border-white active:scale-[0.995] rounded-2xl p-5 sm:p-7 text-center transition cursor-pointer bg-black hover:bg-neutral-950 group">
+              <input id="htmlFileInput" type="file" accept=".html,.htm,text/html" class="hidden" />
+              <div id="dropZoneEmpty" class="flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full bg-neutral-950 border border-neutral-700 group-hover:bg-white group-hover:text-black text-white flex items-center justify-center mb-3 transition">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </div>
+                <p class="text-sm sm:text-base font-bold text-white">Tocca per caricare il file <span class="font-mono underline underline-offset-4">.html</span></p>
+                <p class="text-xs text-neutral-500 mt-1">Icona abbinata automaticamente al nome file</p>
+              </div>
+
+              <!-- Loaded File Summary -->
+              <div id="dropZoneLoaded" class="hidden flex-col sm:flex-row items-center justify-between gap-4 text-left">
+                <div class="flex items-center gap-3.5 w-full sm:w-auto">
+                  <div class="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center shrink-0 font-bold text-sm">
+                    ✓
+                  </div>
+                  <div class="min-w-0">
+                    <p id="loadedFileName" class="text-sm font-bold text-white font-mono truncate">index.html</p>
+                    <p id="loadedFileMeta" class="text-xs font-mono text-neutral-400 mt-0.5">0 KB • PRONTO</p>
+                  </div>
+                </div>
+                <div id="loadedFileActions" class="flex items-center gap-2 w-full sm:w-auto justify-end shrink-0">
+                  <button id="previewHtmlBtn" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-xs font-bold text-white border border-neutral-700 transition cursor-pointer">
+                    Anteprima
+                  </button>
+                  <button id="changeHtmlBtn" type="button" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-xs font-bold text-neutral-300 border border-neutral-700 transition cursor-pointer">
+                    Cambia
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 02: Nome Applicazione -->
+          <div class="space-y-2">
+            <label for="appNameInput" class="block text-xs font-display font-semibold tracking-wide uppercase text-neutral-400">
+              <strong class="font-bold text-white mr-1">02</strong> Nome Applicazione
+            </label>
+            <input id="appNameInput" type="text" value="La Mia App" placeholder="Es. Gioco T-Rex Runner" class="w-full px-4 py-3.5 rounded-2xl bg-black border border-neutral-700 text-base font-display text-white font-semibold placeholder-neutral-600 focus:outline-none focus:border-white transition" />
+          </div>
+
+          <!-- STEP 03: ICONA ANDROID B&N (Chiusa di default, apribile con 1 tocco — 10.000 Icone Uniche) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display font-semibold tracking-wide uppercase text-neutral-400"><strong class="font-bold text-white mr-1">03</strong> Icona Monocromatica</span>
+              <span class="text-[11px] font-mono text-neutral-500">10.000 varianti</span>
+            </div>
+
+            <div class="rounded-2xl bg-black border border-neutral-800 overflow-hidden">
+              <!-- Barra Compatta Sempre Visibile -->
+              <div class="p-3.5 sm:p-4 flex items-center gap-3.5">
+                <!-- Live 1024x1024 Preview -->
+                <div class="relative shrink-0">
+                  <canvas id="appIconCanvas" width="1024" height="1024" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-neutral-700 bg-black"></canvas>
+                  <span id="activeIconNumberBadge" class="absolute -bottom-1.5 -right-1.5 px-1.5 py-0.5 rounded-md bg-black border border-neutral-600 text-[9px] font-mono font-bold text-white">#0013</span>
+                </div>
+
+                <!-- Info Icona Abbinata + Pulsanti Rapidi -->
+                <div class="flex-1 min-w-0 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-white truncate">Icona App Android</p>
+                      <p id="matchedThemeLabel" class="text-[11px] font-mono text-neutral-400 truncate">Auto-abbinata</p>
+                    </div>
+                    <!-- Inversione rapida B&N -->
+                    <button id="toggleBwInvertBtn" type="button" class="px-3 py-1.5 rounded-full bg-neutral-950 hover:bg-neutral-900 border border-neutral-700 text-[11px] font-mono font-bold text-white flex items-center gap-1.5 shrink-0 transition active:scale-95 cursor-pointer" title="Inverti Bianco e Nero">
+                      <span id="bwInvertDot" class="w-2 h-2 rounded-full bg-white border border-neutral-500"></span>
+                      <span id="bwInvertLabel">B/N</span>
+                    </button>
+                  </div>
+
+                  <!-- Pulsante Apri/Chiudi Catalogo 10.000 Icone + Cambia Veloce -->
+                  <div class="flex items-center gap-2">
+                    <button id="toggleIconDrawerBtn" type="button" class="flex-1 py-2 px-3.5 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-[0.98] border border-neutral-700 text-xs font-semibold text-white flex items-center justify-between gap-2 transition cursor-pointer">
+                      <span>Cambia Icona (10.000)</span>
+                      <svg id="iconDrawerChevron" class="w-4 h-4 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    <button id="quickCycleCoherentBtn" type="button" class="w-9 h-9 rounded-full bg-neutral-900 hover:bg-white hover:text-black active:scale-95 border border-neutral-700 text-xs font-bold text-white flex items-center justify-center shrink-0 transition cursor-pointer" title="Prova un'altra variante coerente">
+                      ↻
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pannello Espandibile (CHIUSO DI DEFAULT — Si apre con un tocco) -->
+              <div id="iconCatalogDrawer" class="hidden border-t border-neutral-800 p-3.5 sm:p-4 bg-neutral-950 space-y-3">
+                <!-- Forma Android + Galleria -->
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="iconShapeSelect" class="px-3.5 py-2.5 rounded-full bg-black border border-neutral-700 text-xs font-semibold text-white focus:outline-none focus:border-white">
+                    <option value="squircle" selected>Forma: Squircle</option>
+                    <option value="circle">Forma: Cerchio</option>
+                    <option value="rounded">Forma: Rounded</option>
+                  </select>
+
+                  <label class="py-2.5 px-3.5 rounded-full bg-black hover:bg-neutral-900 border border-neutral-700 text-xs font-semibold text-white text-center cursor-pointer transition truncate">
+                    + Foto Galleria
+                    <input id="customIconInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+                  </label>
+                </div>
+
+                <!-- Ricerca Numero (#1 - #10000) & Casuale -->
+                <div class="flex items-center gap-2">
+                  <input
+                    id="iconNumberSearchInput"
+                    type="number"
+                    min="1"
+                    max="10000"
+                    placeholder="Numero icona (1 - 10000)..."
+                    class="flex-1 px-4 py-2.5 rounded-full bg-black border border-neutral-700 text-base sm:text-xs font-mono text-white placeholder-neutral-500 focus:outline-none focus:border-white transition"
+                  />
+                  <button id="randomIconBtn" type="button" class="px-4 py-2.5 rounded-full bg-white hover:bg-neutral-200 active:scale-95 text-black font-bold text-xs shrink-0 transition cursor-pointer">
+                    Casuale
+                  </button>
+                </div>
+
+                <!-- Categorie delle 10.000 Icone -->
+                <div id="iconCategoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                  <button type="button" data-cat="all" class="icon-cat-pill px-3.5 py-1.5 rounded-full bg-white text-black font-bold text-[11px] shrink-0 transition cursor-pointer">Tutte (10.000)</button>
+                  <button type="button" data-cat="gaming" class="icon-cat-pill px-3.5 py-1.5 rounded-full bg-black text-neutral-300 border border-neutral-800 font-semibold text-[11px] shrink-0 transition cursor-pointer">Giochi (2.000)</button>
+                  <button type="button" data-cat="tech" class="icon-cat-pill px-3.5 py-1.5 rounded-full bg-black text-neutral-300 border border-neutral-800 font-semibold text-[11px] shrink-0 transition cursor-pointer">Tech &amp; AI (2.000)</button>
+                  <button type="button" data-cat="media" class="icon-cat-pill px-3.5 py-1.5 rounded-full bg-black text-neutral-300 border border-neutral-800 font-semibold text-[11px] shrink-0 transition cursor-pointer">Media (2.000)</button>
+                  <button type="button" data-cat="finance" class="icon-cat-pill px-3.5 py-1.5 rounded-full bg-black text-neutral-300 border border-neutral-800 font-semibold text-[11px] shrink-0 transition cursor-pointer">Finanza (2.000)</button>
+                  <button type="button" data-cat="symbols" class="icon-cat-pill px-3.5 py-1.5 rounded-full bg-black text-neutral-300 border border-neutral-800 font-semibold text-[11px] shrink-0 transition cursor-pointer">Simboli (2.000)</button>
+                </div>
+
+                <!-- Griglia Scorrevole 10.000 Icone Bianco e Nero -->
+                <div id="bwIconsVaultGrid" class="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-60 overflow-y-auto pr-1 pt-0.5">
+                  <!-- Popolata al primo tocco -->
+                </div>
+                <div id="loadMoreIconsWrap" class="hidden pt-1 text-center">
+                  <button id="loadMoreIconsBtn" type="button" class="w-full py-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-xs font-mono text-neutral-300 transition cursor-pointer">
+                    Carica altre icone...
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Build Action Button (Android 17 High-Contrast White Pill) -->
+          <div class="pt-1">
+            <button id="startBuildBtn" type="button" class="w-full py-4 px-6 rounded-full bg-white hover:bg-neutral-200 active:scale-[0.99] text-black font-display font-extrabold text-sm sm:text-base tracking-tight transition flex items-center justify-center gap-2.5 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span>Crea File .APK</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN (5 cols): Live Build Pipeline & Past Builds Archive -->
+      <div class="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
+
+        <!-- Pipeline di Compilazione Cloud -->
+        <section data-mobile-section="build" class="nothing-card rounded-3xl p-4 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+              <h2 class="font-display font-bold text-base sm:text-lg tracking-tight text-white">Compilazione Cloud</h2>
+            </div>
+            <span id="buildTimerBadge" class="hidden px-3 py-1 rounded-full bg-black border border-neutral-700 font-mono font-bold text-xs text-white">
+              00:00
+            </span>
+          </div>
+
+          <!-- Idle Placeholder -->
+          <div id="pipelineIdleState" class="py-8 px-4 text-center rounded-2xl bg-black border border-neutral-800">
+            <div class="w-11 h-11 rounded-full bg-neutral-950 border border-neutral-800 text-neutral-400 flex items-center justify-center mx-auto mb-3 font-mono font-bold text-sm">
+              00
+            </div>
+            <p class="font-display text-sm font-bold text-white">In attesa di avvio</p>
+            <p class="text-xs text-neutral-500 mt-1 max-w-xs mx-auto">Carica un file .html e tocca "Crea File .APK" per avviare la build Android.</p>
+          </div>
+
+          <!-- Active Pipeline Steps -->
+          <div id="pipelineActiveState" class="hidden space-y-4">
+            <div class="space-y-2" id="pipelineStepsList"></div>
+
+            <!-- Live Console Log Box -->
+            <div class="rounded-2xl bg-black border border-neutral-800 p-3.5 font-mono text-[11px] text-neutral-300 max-h-40 overflow-y-auto space-y-1" id="buildLogConsole">
+              <div class="text-neutral-500">&gt; Sistema pronto.</div>
+            </div>
+
+            <!-- External GitHub Action Link -->
+            <div id="githubRunLinkBox" class="hidden flex items-center justify-between p-3.5 rounded-2xl bg-black border border-neutral-800 text-xs">
+              <span class="text-neutral-400 font-mono">LOG REMOTO:</span>
+              <a id="githubRunAnchor" href="#" target="_blank" rel="noopener noreferrer" class="text-white hover:underline font-bold flex items-center gap-1">
+                <span>GitHub Actions</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Download Ready Card (High-Contrast Android 17) -->
+            <div id="apkDownloadReadyCard" class="hidden p-4 rounded-2xl bg-black border-2 border-white space-y-3.5">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center shrink-0 font-bold text-base">
+                    ✓
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-display font-bold text-sm tracking-tight text-white">APK pronto per Android</h3>
+                    <p id="apkReadyMeta" class="text-xs font-mono text-neutral-400 truncate">Pronto per l'installazione</p>
+                  </div>
+                </div>
+                <button id="refreshApkLinkBtn" type="button" class="w-9 h-9 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white flex items-center justify-center shrink-0 transition cursor-pointer" title="Aggiorna link diretto">
+                  ↻
+                </button>
+              </div>
+
+              <!-- Link Diretto Nativo (Sblocca il Download Manager Android senza blocchi iframe/CORS) -->
+              <a id="downloadApkBtn" href="#" target="_blank" rel="noopener noreferrer" download="app.apk" class="w-full py-3.5 px-5 rounded-full bg-white hover:bg-neutral-200 active:scale-[0.98] text-black font-display font-extrabold text-sm transition flex items-center justify-center gap-2 cursor-pointer no-underline">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span id="downloadApkBtnLabel">Scarica File .APK</span>
+              </a>
+
+              <!-- Barra Copia Link Diretto .APK (Garantito anche dentro WebView / Anteprime) -->
+              <div class="flex items-center gap-2">
+                <input id="apkDirectUrlInput" type="text" readonly value="" class="flex-1 px-3.5 py-2 rounded-full bg-neutral-950 border border-neutral-800 text-[11px] font-mono text-neutral-400 focus:outline-none truncate" />
+                <button id="copyApkUrlBtn" type="button" class="px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-95 border border-neutral-700 text-xs font-bold text-white shrink-0 transition cursor-pointer">
+                  Copia Link
+                </button>
+              </div>
+
+              <!-- Link secondario alla pagina Release GitHub -->
+              <div id="directFallbackDownloadBox" class="hidden pt-0.5 text-center">
+                <a id="directFallbackDownloadLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-xs font-mono text-neutral-400 underline underline-offset-4 hover:text-white">
+                  <span>Apri pagina Release su GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ARCHIVIO APK PRODOTTI NEL TEMPO -->
+        <section data-mobile-section="build" class="nothing-card rounded-3xl p-4 sm:p-6 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <h2 class="font-display font-bold text-base tracking-tight text-white truncate">Archivio APK</h2>
+              <span id="archiveTotalBadge" class="px-2.5 py-0.5 rounded-full bg-black border border-neutral-700 text-[11px] font-mono text-white shrink-0">0 APK</span>
+            </div>
+            <button id="refreshProjectsBtn" type="button" class="w-9 h-9 rounded-full bg-black hover:bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white flex items-center justify-center transition shrink-0 cursor-pointer" title="Sincronizza archivio con GitHub">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Ricerca rapida nell'archivio APK -->
+          <div id="archiveSearchWrapper" class="hidden">
+            <input
+              id="archiveSearchInput"
+              type="text"
+              placeholder="Cerca nell'archivio..."
+              class="w-full px-4 py-2.5 rounded-full bg-black border border-neutral-800 text-base sm:text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-white transition"
+            />
+          </div>
+
+          <div id="projectsListContainer" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+            <p class="text-xs text-neutral-500 text-center py-6">Collega GitHub in alto per sincronizzare e scaricare tutti gli APK prodotti nel tempo.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Smartphone Bottom Navigation Bar (Android 17 Pure Black Dock) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 nothing-bar border-t border-neutral-800 px-4 pt-2.5 safe-pb">
+    <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+      <button id="mobileNavEditorBtn" type="button" class="relative py-3 px-4 rounded-full flex items-center justify-center gap-2 bg-white text-black font-display font-bold transition cursor-pointer">
+        <span id="mobileBadgeEditor" class="hidden w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="text-xs tracking-tight">Crea .APK</span>
+      </button>
+
+      <button id="mobileNavBuildBtn" type="button" class="relative py-3 px-4 rounded-full flex items-center justify-center gap-2 bg-neutral-950 text-neutral-400 border border-neutral-800 font-display font-bold transition cursor-pointer">
+        <span id="mobileBadgeBuild" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="text-xs tracking-tight">Archivio APK</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Anteprima App HTML in Cornice Smartphone -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-neutral-950 border border-neutral-800 rounded-t-3xl sm:rounded-3xl max-w-md w-full overflow-hidden flex flex-col h-[88vh] sm:h-auto sm:max-h-[90vh]">
+      <div class="px-4 py-3.5 bg-black border-b border-neutral-800 flex items-center justify-between">
+        <span class="font-display font-bold text-xs tracking-tight text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Anteprima Mobile
+        </span>
+        <button id="closePreviewModalBtn" type="button" class="w-8 h-8 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 flex items-center justify-center cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="flex-1 bg-white overflow-hidden">
+        <iframe id="previewIframe" sandbox="allow-scripts allow-same-origin allow-forms" class="w-full h-full min-h-[480px] border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Guida Rapida -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-neutral-950 border border-neutral-800 rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg tracking-tight text-white">Come funziona</h3>
+        <button id="closeGuideModalBtn" type="button" class="w-8 h-8 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 flex items-center justify-center cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <ol class="space-y-3 text-xs sm:text-sm text-neutral-300 list-decimal list-inside leading-relaxed">
+        <li><strong class="text-white">Collega GitHub:</strong> Tocca <em class="text-white">"Collega GitHub"</em> in alto, incolla un token con permessi <code class="text-white font-mono">repo</code> e <code class="text-white font-mono">workflow</code> e salvalo.</li>
+        <li><strong class="text-white">Carica il file .html:</strong> APK Forge abbina subito un'icona monocromatica coerente al nome del tuo file.</li>
+        <li><strong class="text-white">Personalizza l'Icona (opzionale):</strong> Apri <em class="text-white">"Cambia Icona (10.000)"</em> per scegliere tra 10.000 icone B&amp;N o una foto dalla galleria.</li>
+        <li><strong class="text-white">Crea e Scarica l'APK:</strong> Tocca <em class="text-white">"Crea File .APK"</em> e scarica il pacchetto pronto per Android.</li>
+      </ol>
+      <div class="pt-2 flex justify-end">
+        <button id="gotItGuideBtn" type="button" class="px-6 py-3 rounded-full bg-white hover:bg-neutral-200 text-black font-display font-bold text-xs sm:text-sm transition cursor-pointer">
+          Ho capito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Conferma Rimozione App / APK -->
+  <div id="deleteApkModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-neutral-950 border border-neutral-800 rounded-t-3xl sm:rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4">
+      <div class="w-12 h-1 rounded-full bg-neutral-700 mx-auto sm:hidden"></div>
+
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-[#D71921] text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-display font-bold text-base tracking-tight text-white">Rimuovi app</h3>
+            <p id="deleteApkTargetName" class="text-xs font-mono text-neutral-400 truncate mt-0.5">Nome App (v1)</p>
+          </div>
+        </div>
+        <button id="closeDeleteModalBtn" type="button" class="w-8 h-8 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-300 flex items-center justify-center shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+        Vuoi eliminare definitivamente questo pacchetto <code class="text-white font-mono">.apk</code> anche da GitHub oppure rimuoverlo solo dalla lista di questo telefono?
+      </p>
+
+      <div class="space-y-2.5 pt-1">
+        <button id="confirmDeleteGithubBtn" type="button" class="w-full py-3.5 px-5 rounded-full bg-[#D71921] hover:bg-red-600 active:scale-[0.99] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer">
+          <span id="confirmDeleteGithubLabel">Elimina da GitHub e Archivio</span>
+        </button>
+
+        <button id="confirmDeleteLocalBtn" type="button" class="w-full py-3.5 px-5 rounded-full bg-neutral-900 hover:bg-neutral-800 active:scale-[0.99] text-white border border-neutral-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+          Rimuovi solo da questo dispositivo
+        </button>
+
+        <button id="cancelDeleteApkBtn" type="button" class="w-full py-2.5 px-4 rounded-full text-neutral-400 hover:text-white text-xs font-medium transition cursor-pointer">
+          Annulla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * APK Forge — Core Engine Completo
+     * Convertitore HTML -> Android APK con 10.000 Icone B&N, Abbinamento Semantico
+     * Automatico dal Nome File e Download Diretto per Smartphone.
+     * ============================================================================
+     */
+
+    const ARCHIVE_STORAGE_KEY = 'apkforge_archive_v1';
+    const HIDDEN_ARCHIVE_KEY = 'apkforge_hidden_v1';
+    const TOTAL_VAULT_ICONS = 10000;
+    const TOTAL_ARCHETYPES = 50;
+    const VAULT_BATCH_SIZE = 60;
+
+    // Definizione dei 50 Archetipi Iconografici + Parole Chiave Italiane/Inglesi per Abbinamento Automatico
+    const ICON_ARCHETYPES = [
+      // 0..9: GAMING & ARCADE
+      { id: 0, cat: 'gaming', label: 'Dinosauro / Runner', keywords: ['dino', 'trex', 't-rex', 'runner', 'corsa', 'salto', 'jump', 'drago', 'dragon', 'mostro', 'giurassico'] },
+      { id: 1, cat: 'gaming', label: 'Controller / Arcade', keywords: ['gioco', 'giochi', 'game', 'games', 'arcade', 'console', 'pad', 'gamepad', 'joystick', 'gamer', 'play'] },
+      { id: 2, cat: 'gaming', label: 'Astronave / Spazio', keywords: ['spazio', 'space', 'nave', 'ship', 'astronave', 'alien', 'alieni', 'galassia', 'galaxy', 'shooter', 'invaders', 'asteroids', 'star'] },
+      { id: 3, cat: 'gaming', label: 'Scacchi / Strategia', keywords: ['scacchi', 'chess', 'dama', 'torre', 'strategia', 'board', 'puzzle', 'tetris', 'sudoku', 'logica', 'enigma'] },
+      { id: 4, cat: 'gaming', label: 'Auto da Corsa / Racing', keywords: ['auto', 'car', 'macchina', 'racing', 'moto', 'guida', 'drive', 'speed', 'velocita', 'f1', 'rally', 'traffico'] },
+      { id: 5, cat: 'gaming', label: 'Pallone / Sport', keywords: ['calcio', 'soccer', 'football', 'sport', 'basket', 'tennis', 'palla', 'ball', 'gol', 'match', 'torneo'] },
+      { id: 6, cat: 'gaming', label: 'Spada / Avventura RPG', keywords: ['spada', 'sword', 'rpg', 'quest', 'guerra', 'war', 'battaglia', 'battle', 'ninja', 'eroe', 'hero', 'avventura'] },
+      { id: 7, cat: 'gaming', label: 'Dado / Carte & Quiz', keywords: ['dado', 'dice', 'carte', 'card', 'poker', 'blackjack', 'quiz', 'trivia', 'fortuna', 'tombola'] },
+      { id: 8, cat: 'gaming', label: 'Trofeo / Classifica', keywords: ['trofeo', 'trophy', 'coppa', 'win', 'vittoria', 'sfida', 'challenge', 'record', 'score', 'punti'] },
+      { id: 9, cat: 'gaming', label: 'Retrò / Pac-Labirinto', keywords: ['pacman', 'fantasma', 'ghost', 'retro', 'pixel', 'labirinto', 'maze', 'snake', 'serpente', 'pong', 'breakout'] },
+
+      // 10..19: TECH, AI & UTILITY
+      { id: 10, cat: 'tech', label: 'Robot / Intelligenza AI', keywords: ['ai', 'robot', 'bot', 'gpt', 'gemini', 'assistente', 'smart', 'neural', 'cervello', 'brain', 'intelligenza'] },
+      { id: 11, cat: 'tech', label: 'Calcolatrice / Matematica', keywords: ['calcolatrice', 'calc', 'math', 'matematica', 'numeri', 'convertitore', 'converter', 'percentuale', 'iva'] },
+      { id: 12, cat: 'tech', label: 'Razzo / Booster', keywords: ['razzo', 'rocket', 'lancio', 'launch', 'boost', 'turbo', 'forge', 'veloce', 'fast'] },
+      { id: 13, cat: 'tech', label: 'Microchip / Codice', keywords: ['chip', 'cpu', 'tech', 'sistema', 'system', 'hardware', 'code', 'codice', 'dev', 'terminal', 'html', 'apk'] },
+      { id: 14, cat: 'tech', label: 'Lucchetto / Sicurezza', keywords: ['password', 'lock', 'lucchetto', 'sicurezza', 'security', 'vault', 'cassaforte', 'privato', 'chiave', 'key', 'pin'] },
+      { id: 15, cat: 'tech', label: 'Ingranaggio / Strumenti', keywords: ['tool', 'strumenti', 'impostazioni', 'settings', 'config', 'utility', 'manutenzione', 'fix', 'opzioni'] },
+      { id: 16, cat: 'tech', label: 'Bussola / Mappe & GPS', keywords: ['mappa', 'map', 'gps', 'bussola', 'compass', 'viaggio', 'travel', 'percorso', 'navigatore', 'posizione'] },
+      { id: 17, cat: 'tech', label: 'Orologio / Timer', keywords: ['timer', 'cronometro', 'orologio', 'clock', 'sveglia', 'alarm', 'tempo', 'time', 'pomodoro', 'conto'] },
+      { id: 18, cat: 'tech', label: 'QR Code / Scanner', keywords: ['qr', 'scanner', 'scan', 'barcode', 'lettore', 'reader', 'documento', 'pdf'] },
+      { id: 19, cat: 'tech', label: 'Lampadina / Note & Idee', keywords: ['note', 'appunti', 'idea', 'memo', 'lista', 'todo', 'task', 'diario', 'libro', 'book', 'studio', 'promemoria'] },
+
+      // 20..29: MEDIA, AUDIO & FITNESS
+      { id: 20, cat: 'media', label: 'Nota Musicale / Musica', keywords: ['musica', 'music', 'mp3', 'song', 'canzone', 'audio', 'playlist', 'suono', 'sound', 'melodia'] },
+      { id: 21, cat: 'media', label: 'Cuffie / Podcast & DJ', keywords: ['cuffie', 'headphones', 'podcast', 'dj', 'radio', 'beat', 'synth', 'pianoforte', 'piano', 'chitarra'] },
+      { id: 22, cat: 'media', label: 'Equalizzatore / Voce', keywords: ['equalizer', 'eq', 'wave', 'onda', 'voce', 'voice', 'registratore', 'recorder', 'mic', 'microfono'] },
+      { id: 23, cat: 'media', label: 'Fotocamera / Foto', keywords: ['foto', 'photo', 'camera', 'fotocamera', 'galleria', 'gallery', 'immagine', 'image', 'filtro', 'selfie'] },
+      { id: 24, cat: 'media', label: 'Play / Video & Cinema', keywords: ['video', 'film', 'movie', 'cinema', 'tv', 'stream', 'player', 'clip', 'riproduttore'] },
+      { id: 25, cat: 'media', label: 'Tavolozza / Disegno', keywords: ['disegno', 'draw', 'paint', 'arte', 'art', 'colori', 'color', 'canvas', 'sketch', 'grafica', 'lavagna'] },
+      { id: 26, cat: 'media', label: 'Chat / Messaggi', keywords: ['chat', 'messaggi', 'message', 'social', 'post', 'forum', 'talk', 'rubrica', 'contatti'] },
+      { id: 27, cat: 'media', label: 'Cuore / Salute & Fitness', keywords: ['salute', 'health', 'fitness', 'palestra', 'gym', 'allenamento', 'workout', 'cuore', 'heart', 'dieta', 'peso', 'passi'] },
+      { id: 28, cat: 'media', label: 'Stella / Preferiti', keywords: ['stella', 'magia', 'magic', 'oroscopo', 'astro', 'stelle', 'preferiti'] },
+      { id: 29, cat: 'media', label: 'Fuoco / Energia', keywords: ['fuoco', 'fire', 'energia', 'energy', 'flame', 'hot', 'live', 'calore'] },
+
+      // 30..39: FINANZA, CASA & QUOTIDIANO
+      { id: 30, cat: 'finance', label: 'Portafoglio / Finanza', keywords: ['wallet', 'portafoglio', 'spese', 'soldi', 'money', 'euro', 'finanza', 'finance', 'budget', 'banca', 'bank', 'risparmi'] },
+      { id: 31, cat: 'finance', label: 'Grafico / Trading', keywords: ['grafico', 'chart', 'trading', 'crypto', 'bitcoin', 'azioni', 'investimenti', 'statistiche', 'stats', 'borsa'] },
+      { id: 32, cat: 'finance', label: 'Carrello / Lista Spesa', keywords: ['spesa', 'shop', 'negozio', 'store', 'carrello', 'cart', 'acquisti', 'ecommerce', 'prezzi', 'supermercato'] },
+      { id: 33, cat: 'finance', label: 'Calendario / Agenda', keywords: ['calendario', 'calendar', 'agenda', 'eventi', 'appuntamenti', 'turni', 'scuola', 'orario'] },
+      { id: 34, cat: 'finance', label: 'Casa / Smart Home', keywords: ['casa', 'home', 'domotica', 'luci', 'stanza', 'affitto', 'immobili', 'famiglia'] },
+      { id: 35, cat: 'finance', label: 'Cucina / Ricette & Cibo', keywords: ['cibo', 'food', 'ricette', 'recipe', 'cucina', 'pizza', 'ristorante', 'menu', 'caffe', 'coffee', 'dieta'] },
+      { id: 36, cat: 'finance', label: 'Meteo / Sole & Clima', keywords: ['meteo', 'weather', 'sole', 'sun', 'nuvola', 'cloud', 'pioggia', 'rain', 'temperatura', 'clima', 'previsioni'] },
+      { id: 37, cat: 'finance', label: 'Scudo / Protezione', keywords: ['scudo', 'shield', 'difesa', 'guard', 'sicuro', 'safe', 'vpn', 'antivirus', 'backup'] },
+      { id: 38, cat: 'finance', label: 'Fulmine / Batteria', keywords: ['fulmine', 'bolt', 'flash', 'batteria', 'battery', 'carica', 'elettrico', 'potenza'] },
+      { id: 39, cat: 'finance', label: 'Corona / Premium VIP', keywords: ['corona', 'crown', 'vip', 'pro', 're', 'king', 'luxury', 'oro', 'gold', 'classifica'] },
+
+      // 40..49: SIMBOLI & COSMO
+      { id: 40, cat: 'symbols', label: 'Prisma / Diamante', keywords: ['diamante', 'diamond', 'gemma', 'gem', 'cristallo', 'prisma', 'gioiello'] },
+      { id: 41, cat: 'symbols', label: 'Infinito / Zen & Yoga', keywords: ['infinito', 'infinity', 'loop', 'ciclo', 'zen', 'meditazione', 'yoga', 'respiro', 'relax'] },
+      { id: 42, cat: 'symbols', label: 'Atomo / Scienza', keywords: ['scienza', 'science', 'atomo', 'atom', 'fisica', 'chimica', 'lab', 'laboratorio', 'formule'] },
+      { id: 43, cat: 'symbols', label: 'Clessidra / Scadenze', keywords: ['clessidra', 'hourglass', 'attesa', 'scadenza', 'countdown'] },
+      { id: 44, cat: 'symbols', label: 'Mirino / Precisione', keywords: ['mirino', 'target', 'obiettivo', 'focus', 'sniper', 'aim', 'centro'] },
+      { id: 45, cat: 'symbols', label: 'Ali / Volo & Aereo', keywords: ['ali', 'wings', 'volo', 'fly', 'aereo', 'plane', 'uccello', 'bird', 'flappy', 'drone'] },
+      { id: 46, cat: 'symbols', label: 'Luna / Notte & Sonno', keywords: ['luna', 'moon', 'notte', 'night', 'dark', 'sonno', 'sleep', 'sogni'] },
+      { id: 47, cat: 'symbols', label: 'Cubo 3D / Geometria', keywords: ['cubo', 'cube', '3d', 'vr', 'mondo', 'world', 'blocco', 'minecraft', 'voxel'] },
+      { id: 48, cat: 'symbols', label: 'Rosa dei Venti / Esplora', keywords: ['nord', 'polare', 'esplora', 'explore', 'rosa', 'orientamento'] },
+      { id: 49, cat: 'symbols', label: 'Radar / Connessione', keywords: ['radar', 'wifi', 'rete', 'network', 'segnale', 'signal', 'bluetooth', 'sonar'] }
+    ];
+
+    // Stato globale dell'applicazione
+    const state = {
+      token: '',
+      user: null,
+      htmlContent: '',
+      htmlFileName: '',
+      iconSourceType: 'vault', // 'vault' | 'custom'
+      selectedIconIndex: 12, // Default: Razzo (#0013)
+      matchedArchetypeId: 12,
+      activeIconCategory: 'all',
+      filteredIconIndices: [],
+      renderedVaultCount: 0,
+      isIconDrawerOpen: false,
+      customIconDataUrl: null,
+      invertBw: false, // false = Bianco su Nero | true = Nero su Bianco
+      activeMobileTab: 'editor', // 'editor' | 'build'
+      isBuilding: false,
+      pollIntervalId: null,
+      timerIntervalId: null,
+      buildStartTime: null,
+      latestAssetId: null,
+      latestRepoOwner: null,
+      latestRepoName: null,
+      latestApkFilename: 'app.apk',
+      latestReleaseUrl: '',
+      latestPublicUrl: '',
+      archiveEntries: [],
+      pendingDeleteEntry: null
+    };
+
+    const els = {};
+
+    function cacheDomElements() {
+      const ids = [
+        'toastContainer', 'openGithubDrawerBtn', 'headerStatusDot', 'headerAvatarMini',
+        'headerStatusText', 'githubDrawerOverlay', 'githubDrawerBackdrop', 'githubDrawerPanel',
+        'closeGithubDrawerBtn', 'doneGithubDrawerBtn', 'githubTokenInput', 'toggleTokenVisibilityBtn',
+        'connectGithubBtn', 'rememberTokenCheckbox', 'githubAuthForm', 'githubConnectedCard',
+        'ghAvatar', 'ghName', 'ghLogin', 'ghScopesText', 'disconnectGithubBtn', 'dropZone',
+        'htmlFileInput', 'dropZoneEmpty', 'dropZoneLoaded', 'loadedFileName', 'loadedFileMeta',
+        'loadedFileActions', 'previewHtmlBtn', 'changeHtmlBtn', 'appNameInput', 'appIconCanvas',
+        'activeIconNumberBadge', 'matchedThemeLabel', 'toggleIconDrawerBtn', 'iconDrawerChevron',
+        'quickCycleCoherentBtn', 'iconCatalogDrawer', 'iconShapeSelect', 'toggleBwInvertBtn',
+        'bwInvertDot', 'bwInvertLabel', 'iconNumberSearchInput', 'randomIconBtn', 'bwIconsVaultGrid',
+        'loadMoreIconsWrap', 'loadMoreIconsBtn', 'customIconInput', 'startBuildBtn', 'buildTimerBadge',
+        'pipelineIdleState', 'pipelineActiveState', 'pipelineStepsList', 'buildLogConsole',
+        'githubRunLinkBox', 'githubRunAnchor', 'apkDownloadReadyCard', 'apkReadyMeta',
+        'refreshApkLinkBtn', 'downloadApkBtn', 'downloadApkBtnLabel', 'apkDirectUrlInput',
+        'copyApkUrlBtn', 'directFallbackDownloadBox', 'directFallbackDownloadLink',
+        'archiveTotalBadge', 'archiveSearchWrapper', 'archiveSearchInput',
+        'projectsListContainer', 'refreshProjectsBtn', 'mobileNavEditorBtn', 'mobileNavBuildBtn',
+        'mobileBadgeEditor', 'mobileBadgeBuild', 'previewModal', 'previewIframe', 'closePreviewModalBtn',
+        'guideModal', 'openGuideBtn', 'closeGuideModalBtn', 'gotItGuideBtn', 'deleteApkModal',
+        'deleteApkTargetName', 'closeDeleteModalBtn', 'confirmDeleteGithubBtn', 'confirmDeleteGithubLabel',
+        'confirmDeleteLocalBtn', 'cancelDeleteApkBtn'
+      ];
+      for (const id of ids) {
+        els[id] = document.getElementById(id);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 1. UTILITÀ UI, PWA MANIFEST & NAVIGAZIONE SMARTPHONE
+     * ============================================================================
+     */
+
+    function initMobilePwaManifest() {
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#000000"/><rect x="24" y="24" width="464" height="464" rx="96" fill="none" stroke="#ffffff" stroke-width="18"/><text x="256" y="305" font-size="185" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold">APK</text></svg>`;
+        const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgIcon)}`;
+        const manifest = {
+          name: 'APK Forge',
+          short_name: 'APK Forge',
+          description: 'Converti file HTML in pacchetti Android APK',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#000000',
+          theme_color: '#000000',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+        };
+        const manifestLink = document.getElementById('pwaManifestLink');
+        if (manifestLink) {
+          manifestLink.href = `data:application/manifest+json;charset=utf-8,${encodeURIComponent(JSON.stringify(manifest))}`;
+        }
+      } catch (e) {}
+    }
+
+    function setActiveMobileTab(tabName) {
+      state.activeMobileTab = tabName;
+      const isMobile = window.innerWidth < 1024;
+
+      document.querySelectorAll('[data-mobile-section]').forEach(sec => {
+        if (!isMobile) {
+          sec.classList.remove('hidden');
+        } else {
+          const targetTab = sec.getAttribute('data-mobile-section');
+          sec.classList.toggle('hidden', targetTab !== tabName);
+        }
+      });
+
+      if (els.mobileNavEditorBtn && els.mobileNavBuildBtn) {
+        if (tabName === 'editor') {
+          els.mobileNavEditorBtn.className = 'relative py-3 px-4 rounded-full flex items-center justify-center gap-2 bg-white text-black font-display font-bold transition cursor-pointer';
+          els.mobileNavBuildBtn.className = 'relative py-3 px-4 rounded-full flex items-center justify-center gap-2 bg-neutral-950 text-neutral-400 border border-neutral-800 font-display font-bold transition cursor-pointer';
+        } else {
+          els.mobileNavBuildBtn.className = 'relative py-3 px-4 rounded-full flex items-center justify-center gap-2 bg-white text-black font-display font-bold transition cursor-pointer';
+          els.mobileNavEditorBtn.className = 'relative py-3 px-4 rounded-full flex items-center justify-center gap-2 bg-neutral-950 text-neutral-400 border border-neutral-800 font-display font-bold transition cursor-pointer';
+        }
+      }
+
+      if (isMobile) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openGithubDrawer() {
+      if (!els.githubDrawerOverlay || !els.githubDrawerPanel) return;
+      els.githubDrawerOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        els.githubDrawerPanel.classList.remove('translate-y-full', 'sm:translate-x-full');
+      });
+    }
+
+    function closeGithubDrawer() {
+      if (!els.githubDrawerOverlay || !els.githubDrawerPanel) return;
+      els.githubDrawerPanel.classList.add('translate-y-full', 'sm:translate-x-full');
+      setTimeout(() => {
+        els.githubDrawerOverlay.classList.add('hidden');
+      }, 260);
+    }
+
+    function showToast(message, type = 'info') {
+      if (!els.toastContainer) return;
+      const toast = document.createElement('div');
+      const dotColor = type === 'success'
+        ? 'bg-emerald-400'
+        : type === 'error'
+          ? 'bg-[#D71921]'
+          : type === 'warning'
+            ? 'bg-amber-400'
+            : 'bg-white';
+
+      toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-neutral-950 border border-neutral-700 text-white text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0';
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span>
+        <span class="flex-1 leading-snug">${message}</span>
+      `;
+      els.toastContainer.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    function slugify(text, separator = '-') {
+      return text
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, separator)
+        .replace(new RegExp(`^\\${separator}+|\\${separator}+$`, 'g'), '') || 'webapp';
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    /**
+     * ============================================================================
+     * 2. AUTENTICAZIONE GITHUB & REST API
+     * ============================================================================
+     */
+
+    async function githubApi(endpoint, options = {}) {
+      const url = endpoint.startsWith('http') ? endpoint : `https://api.github.com${endpoint}`;
+      const headers = {
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(state.token ? { 'Authorization': `Bearer ${state.token}` } : {}),
+        ...(options.headers || {})
+      };
+      return fetch(url, { ...options, headers });
+    }
+
+    async function connectGitHubAccount(providedToken) {
+      const token = (providedToken || els.githubTokenInput?.value || '').trim();
+      if (!token) {
+        showToast('Incolla prima il tuo Personal Access Token GitHub.', 'warning');
+        return;
+      }
+
+      if (els.connectGithubBtn) {
+        els.connectGithubBtn.disabled = true;
+        els.connectGithubBtn.querySelector('span').textContent = 'Verifica in corso...';
+      }
+
+      try {
+        state.token = token;
+        const res = await githubApi('/user');
+        if (!res.ok) {
+          state.token = '';
+          throw new Error(res.status === 401 ? 'Token non valido o scaduto.' : `Errore GitHub (${res.status})`);
+        }
+
+        const userData = await res.json();
+        const scopesHeader = res.headers.get('X-OAuth-Scopes') || 'Fine-grained / Standard';
+        state.user = userData;
+
+        if (els.rememberTokenCheckbox?.checked) {
+          localStorage.setItem('html2apk_gh_token', token);
+        } else {
+          localStorage.removeItem('html2apk_gh_token');
+        }
+
+        if (els.ghAvatar) els.ghAvatar.src = userData.avatar_url;
+        if (els.ghName) els.ghName.textContent = userData.name || userData.login;
+        if (els.ghLogin) els.ghLogin.textContent = `@${userData.login}`;
+        if (els.ghScopesText) els.ghScopesText.textContent = `Permessi: ${scopesHeader}`;
+
+        els.githubAuthForm?.classList.add('hidden');
+        els.githubConnectedCard?.classList.remove('hidden');
+
+        if (els.headerStatusDot) els.headerStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+        if (els.headerAvatarMini) {
+          els.headerAvatarMini.src = userData.avatar_url;
+          els.headerAvatarMini.classList.remove('hidden');
+        }
+        if (els.headerStatusText) els.headerStatusText.textContent = `@${userData.login}`;
+
+        showToast(`Connesso come @${userData.login}`, 'success');
+        closeGithubDrawer();
+        syncApkArchive();
+      } catch (err) {
+        showToast(err.message || 'Impossibile connettersi a GitHub.', 'error');
+      } finally {
+        if (els.connectGithubBtn) {
+          els.connectGithubBtn.disabled = false;
+          els.connectGithubBtn.querySelector('span').textContent = 'Salva & Connetti GitHub';
+        }
+      }
+    }
+
+    function disconnectGitHubAccount() {
+      state.token = '';
+      state.user = null;
+      localStorage.removeItem('html2apk_gh_token');
+      if (els.githubTokenInput) els.githubTokenInput.value = '';
+      els.githubConnectedCard?.classList.add('hidden');
+      els.githubAuthForm?.classList.remove('hidden');
+      if (els.headerStatusDot) els.headerStatusDot.className = 'w-2 h-2 rounded-full bg-[#D71921] animate-pulse shrink-0';
+      els.headerAvatarMini?.classList.add('hidden');
+      if (els.headerStatusText) els.headerStatusText.textContent = 'Collega GitHub';
+      renderApkArchiveList();
+      showToast('Account GitHub disconnesso.', 'info');
+    }
+
+    /**
+     * ============================================================================
+     * 3. CARICAMENTO FILE .HTML & ABBINAMENTO AUTOMATICO ICONA COERENTE
+     * ============================================================================
+     */
+
+    function handleHtmlFileSelection(file) {
+      if (!file) return;
+      if (!file.name.toLowerCase().endsWith('.html') && !file.name.toLowerCase().endsWith('.htm')) {
+        showToast('Seleziona un file con estensione .html', 'warning');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const content = e.target.result;
+        state.htmlContent = content;
+        state.htmlFileName = file.name;
+
+        const titleMatch = content.match(/<title[^>]*>([^<]+)<\/title>/i);
+        const inferredTitle = titleMatch && titleMatch[1].trim()
+          ? titleMatch[1].trim().slice(0, 35)
+          : file.name.replace(/\.(html|htm)$/i, '').replace(/[_-]+/g, ' ');
+
+        if (els.appNameInput) els.appNameInput.value = inferredTitle;
+
+        const sizeKB = (file.size / 1024).toFixed(1);
+        if (els.loadedFileName) els.loadedFileName.textContent = file.name;
+        if (els.loadedFileMeta) els.loadedFileMeta.textContent = `${sizeKB} KB • PRONTO`;
+        els.dropZoneEmpty?.classList.add('hidden');
+        if (els.dropZoneLoaded) {
+          els.dropZoneLoaded.classList.remove('hidden');
+          els.dropZoneLoaded.classList.add('flex');
+        }
+        els.mobileBadgeEditor?.classList.remove('hidden');
+
+        assignCoherentIconFromName(`${file.name} ${inferredTitle}`);
+        showToast(`"${file.name}" caricato!`, 'success');
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function assignCoherentIconFromName(rawText) {
+      const normalized = (rawText || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ');
+
+      const tokens = normalized.split(/\s+/).filter(Boolean);
+      let bestArchetype = ICON_ARCHETYPES[12]; // Default: Razzo
+      let bestScore = 0;
+
+      for (const arch of ICON_ARCHETYPES) {
+        let score = 0;
+        for (const kw of arch.keywords) {
+          if (tokens.includes(kw)) {
+            score += 10;
+          } else if (kw.length >= 4 && normalized.includes(kw)) {
+            score += 4;
+          }
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestArchetype = arch;
+        }
+      }
+
+      if (bestScore === 0 && normalized.trim().length > 0) {
+        let hash = 0;
+        for (let i = 0; i < normalized.length; i++) {
+          hash = ((hash << 5) - hash) + normalized.charCodeAt(i);
+          hash |= 0;
+        }
+        bestArchetype = ICON_ARCHETYPES[Math.abs(hash) % TOTAL_ARCHETYPES];
+      }
+
+      state.matchedArchetypeId = bestArchetype.id;
+      selectVaultIcon(bestArchetype.id);
+    }
+
+    /**
+     * ============================================================================
+     * 4. MOTORE GRAFICO 10.000 ICONE MONOCROMATICHE ANDROID (1024x1024 HD)
+     * ============================================================================
+     */
+
+    function toggleIconCatalogDrawer(forceOpen) {
+      state.isIconDrawerOpen = typeof forceOpen === 'boolean' ? forceOpen : !state.isIconDrawerOpen;
+      els.iconCatalogDrawer?.classList.toggle('hidden', !state.isIconDrawerOpen);
+      els.iconDrawerChevron?.classList.toggle('rotate-180', state.isIconDrawerOpen);
+
+      if (state.isIconDrawerOpen && state.filteredIconIndices.length === 0) {
+        rebuildVaultIconList(true);
+      }
+    }
+
+    function rebuildVaultIconList(reset = true) {
+      if (!els.bwIconsVaultGrid) return;
+      if (reset) {
+        const cat = state.activeIconCategory;
+        state.filteredIconIndices = [];
+        for (let i = 0; i < TOTAL_VAULT_ICONS; i++) {
+          const arch = ICON_ARCHETYPES[i % TOTAL_ARCHETYPES];
+          if (cat === 'all' || arch.cat === cat) {
+            state.filteredIconIndices.push(i);
+          }
+        }
+        state.renderedVaultCount = 0;
+        els.bwIconsVaultGrid.innerHTML = '';
+      }
+
+      const nextBatch = state.filteredIconIndices.slice(
+        state.renderedVaultCount,
+        state.renderedVaultCount + VAULT_BATCH_SIZE
+      );
+
+      for (const idx of nextBatch) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.vaultIdx = String(idx);
+        const isSelected = state.iconSourceType === 'vault' && state.selectedIconIndex === idx;
+        btn.className = `vault-icon-tile relative aspect-square rounded-xl border ${isSelected ? 'border-white ring-2 ring-white' : 'border-neutral-800 hover:border-neutral-500'} bg-black p-1 flex items-center justify-center transition active:scale-95 overflow-hidden cursor-pointer`;
+        btn.title = `#${String(idx + 1).padStart(4, '0')} • ${ICON_ARCHETYPES[idx % TOTAL_ARCHETYPES].label}`;
+
+        const miniCanvas = document.createElement('canvas');
+        miniCanvas.width = 128;
+        miniCanvas.height = 128;
+        miniCanvas.className = 'w-full h-full rounded-lg pointer-events-none';
+        renderVaultIconToCanvas(miniCanvas, idx, 'squircle', state.invertBw);
+
+        btn.appendChild(miniCanvas);
+        btn.addEventListener('click', () => {
+          state.matchedArchetypeId = idx % TOTAL_ARCHETYPES;
+          selectVaultIcon(idx);
+        });
+        els.bwIconsVaultGrid.appendChild(btn);
+      }
+
+      state.renderedVaultCount += nextBatch.length;
+      if (els.loadMoreIconsWrap) {
+        els.loadMoreIconsWrap.classList.toggle(
+          'hidden',
+          state.renderedVaultCount >= state.filteredIconIndices.length
+        );
+      }
+    }
+
+    function selectVaultIcon(index) {
+      const clamped = Math.max(0, Math.min(TOTAL_VAULT_ICONS - 1, index));
+      state.iconSourceType = 'vault';
+      state.selectedIconIndex = clamped;
+      state.customIconDataUrl = null;
+
+      const arch = ICON_ARCHETYPES[clamped % TOTAL_ARCHETYPES];
+      if (els.activeIconNumberBadge) {
+        els.activeIconNumberBadge.textContent = `#${String(clamped + 1).padStart(4, '0')}`;
+      }
+      if (els.matchedThemeLabel) {
+        els.matchedThemeLabel.textContent = arch ? arch.label : 'Icona Monocromatica';
+      }
+
+      document.querySelectorAll('.vault-icon-tile').forEach(tile => {
+        const active = parseInt(tile.dataset.vaultIdx, 10) === clamped;
+        tile.classList.toggle('border-white', active);
+        tile.classList.toggle('ring-2', active);
+        tile.classList.toggle('ring-white', active);
+        tile.classList.toggle('border-neutral-800', !active);
+      });
+
+      renderAppIconCanvas();
+    }
+
+    function buildAndroidIconPath(ctx, shape, size = 1024) {
+      ctx.beginPath();
+      if (shape === 'circle') {
+        ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      } else if (shape === 'rounded') {
+        const r = Math.round(size * 0.28);
+        if (ctx.roundRect) {
+          ctx.roundRect(0, 0, size, size, r);
+        } else {
+          ctx.rect(0, 0, size, size);
+        }
+      } else {
+        const r = Math.round(size * 0.235);
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+      }
+      ctx.closePath();
+    }
+
+    function renderVaultIconToCanvas(canvas, iconIndex, shape, invert) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const bg = invert ? '#FFFFFF' : '#000000';
+      const fg = invert ? '#000000' : '#FFFFFF';
+
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      buildAndroidIconPath(ctx, shape, size);
+      ctx.clip();
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, size, size);
+
+      const archId = iconIndex % TOTAL_ARCHETYPES;
+      const variant = Math.floor(iconIndex / TOTAL_ARCHETYPES) % 8;
+      const frameStyle = Math.floor(iconIndex / (TOTAL_ARCHETYPES * 8)) % 25;
+
+      ctx.strokeStyle = fg;
+      ctx.fillStyle = fg;
+      const unit = size / 100;
+
+      if (frameStyle > 0) {
+        ctx.save();
+        ctx.lineWidth = Math.max(1.5, unit * 2.2);
+        if (frameStyle % 5 === 1) {
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size * 0.41, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (frameStyle % 5 === 2) {
+          const pad = size * 0.11;
+          ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+        } else if (frameStyle % 5 === 3) {
+          ctx.setLineDash([unit * 4, unit * 4]);
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size * 0.42, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (frameStyle % 5 === 4) {
+          const m = size * 0.1;
+          const l = size * 0.12;
+          ctx.beginPath();
+          ctx.moveTo(m, m + l); ctx.lineTo(m, m); ctx.lineTo(m + l, m);
+          ctx.moveTo(size - m - l, m); ctx.lineTo(size - m, m); ctx.lineTo(size - m, m + l);
+          ctx.moveTo(m, size - m - l); ctx.lineTo(m, size - m); ctx.lineTo(m + l, size - m);
+          ctx.moveTo(size - m - l, size - m); ctx.lineTo(size - m, size - m); ctx.lineTo(size - m, size - m - l);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.translate(size / 2, size / 2);
+      const scaleMod = frameStyle > 0 ? 0.84 : 0.96;
+      ctx.scale(scaleMod, scaleMod);
+      if (variant === 1) ctx.rotate(-0.12);
+      if (variant === 2) ctx.rotate(0.12);
+      if (variant === 3) ctx.scale(1.08, 1.08);
+      if (variant === 4) ctx.scale(0.9, 0.9);
+      ctx.translate(-size / 2, -size / 2);
+
+      drawArchetypeSymbol(ctx, archId, variant, fg, bg, size);
+      ctx.restore();
+
+      buildAndroidIconPath(ctx, shape, size);
+      ctx.strokeStyle = invert ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = Math.max(1.5, size * 0.01);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawArchetypeSymbol(ctx, archId, variant, fg, bg, s) {
+      const u = s / 100;
+      const outlined = variant >= 5;
+      ctx.fillStyle = fg;
+      ctx.strokeStyle = fg;
+      ctx.lineWidth = Math.max(2, u * 4.2);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const paint = () => {
+        if (outlined) {
+          ctx.stroke();
+        } else {
+          ctx.fill();
+        }
+      };
+
+      switch (archId) {
+        case 0: { // Dinosauro / T-Rex Runner
+          ctx.beginPath();
+          ctx.moveTo(52 * u, 20 * u);
+          ctx.lineTo(74 * u, 20 * u);
+          ctx.lineTo(74 * u, 36 * u);
+          ctx.lineTo(62 * u, 36 * u);
+          ctx.lineTo(62 * u, 44 * u);
+          ctx.lineTo(70 * u, 44 * u);
+          ctx.lineTo(70 * u, 50 * u);
+          ctx.lineTo(60 * u, 50 * u);
+          ctx.lineTo(60 * u, 66 * u);
+          ctx.lineTo(54 * u, 66 * u);
+          ctx.lineTo(54 * u, 80 * u);
+          ctx.lineTo(46 * u, 80 * u);
+          ctx.lineTo(46 * u, 66 * u);
+          ctx.lineTo(40 * u, 66 * u);
+          ctx.lineTo(40 * u, 76 * u);
+          ctx.lineTo(32 * u, 76 * u);
+          ctx.lineTo(32 * u, 58 * u);
+          ctx.lineTo(22 * u, 46 * u);
+          ctx.lineTo(22 * u, 36 * u);
+          ctx.lineTo(30 * u, 46 * u);
+          ctx.lineTo(44 * u, 46 * u);
+          ctx.lineTo(44 * u, 28 * u);
+          ctx.closePath();
+          paint();
+          if (!outlined) {
+            ctx.fillStyle = bg;
+            ctx.fillRect(57 * u, 25 * u, 4 * u, 4 * u);
+            ctx.fillStyle = fg;
+          }
+          break;
+        }
+        case 1: { // Controller / Gamepad
+          ctx.beginPath();
+          ctx.moveTo(28 * u, 36 * u);
+          ctx.lineTo(72 * u, 36 * u);
+          ctx.quadraticCurveTo(84 * u, 36 * u, 82 * u, 56 * u);
+          ctx.lineTo(78 * u, 68 * u);
+          ctx.quadraticCurveTo(72 * u, 74 * u, 64 * u, 62 * u);
+          ctx.lineTo(36 * u, 62 * u);
+          ctx.quadraticCurveTo(28 * u, 74 * u, 22 * u, 68 * u);
+          ctx.lineTo(18 * u, 56 * u);
+          ctx.quadraticCurveTo(16 * u, 36 * u, 28 * u, 36 * u);
+          ctx.closePath();
+          paint();
+          ctx.fillStyle = outlined ? fg : bg;
+          ctx.fillRect(30 * u, 47 * u, 12 * u, 4 * u);
+          ctx.fillRect(34 * u, 43 * u, 4 * u, 12 * u);
+          ctx.beginPath();
+          ctx.arc(66 * u, 46 * u, 3 * u, 0, Math.PI * 2);
+          ctx.arc(60 * u, 52 * u, 3 * u, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+        case 2: { // Astronave / Spazio
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 18 * u);
+          ctx.lineTo(76 * u, 74 * u);
+          ctx.lineTo(50 * u, 62 * u);
+          ctx.lineTo(24 * u, 74 * u);
+          ctx.closePath();
+          paint();
+          ctx.beginPath();
+          ctx.arc(50 * u, 48 * u, 6 * u, 0, Math.PI * 2);
+          ctx.fillStyle = outlined ? fg : bg;
+          ctx.fill();
+          break;
+        }
+        case 3: { // Scacchi / Torre
+          ctx.beginPath();
+          ctx.moveTo(30 * u, 24 * u); ctx.lineTo(38 * u, 24 * u); ctx.lineTo(38 * u, 30 * u);
+          ctx.lineTo(46 * u, 30 * u); ctx.lineTo(46 * u, 24 * u); ctx.lineTo(54 * u, 24 * u);
+          ctx.lineTo(54 * u, 30 * u); ctx.lineTo(62 * u, 30 * u); ctx.lineTo(62 * u, 24 * u);
+          ctx.lineTo(70 * u, 24 * u); ctx.lineTo(70 * u, 40 * u); ctx.lineTo(62 * u, 46 * u);
+          ctx.lineTo(66 * u, 68 * u); ctx.lineTo(74 * u, 76 * u); ctx.lineTo(26 * u, 76 * u);
+          ctx.lineTo(34 * u, 68 * u); ctx.lineTo(38 * u, 46 * u); ctx.lineTo(30 * u, 40 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 4: { // Auto da Corsa
+          ctx.beginPath();
+          ctx.moveTo(26 * u, 50 * u);
+          ctx.lineTo(34 * u, 32 * u);
+          ctx.lineTo(66 * u, 32 * u);
+          ctx.lineTo(74 * u, 50 * u);
+          ctx.lineTo(80 * u, 54 * u);
+          ctx.lineTo(80 * u, 66 * u);
+          ctx.lineTo(20 * u, 66 * u);
+          ctx.lineTo(20 * u, 54 * u);
+          ctx.closePath();
+          paint();
+          ctx.fillStyle = outlined ? fg : bg;
+          ctx.beginPath();
+          ctx.arc(32 * u, 66 * u, 7 * u, 0, Math.PI * 2);
+          ctx.arc(68 * u, 66 * u, 7 * u, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+        case 5: { // Pallone / Sport
+          ctx.beginPath();
+          ctx.arc(50 * u, 50 * u, 28 * u, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          for (let k = 0; k < 5; k++) {
+            const ang = (k * 2 * Math.PI) / 5 - Math.PI / 2;
+            const px = 50 * u + Math.cos(ang) * 12 * u;
+            const py = 50 * u + Math.sin(ang) * 12 * u;
+            if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          break;
+        }
+        case 6: { // Spada / RPG
+          ctx.beginPath();
+          ctx.moveTo(72 * u, 22 * u);
+          ctx.lineTo(78 * u, 28 * u);
+          ctx.lineTo(44 * u, 62 * u);
+          ctx.lineTo(52 * u, 70 * u);
+          ctx.lineTo(46 * u, 76 * u);
+          ctx.lineTo(36 * u, 66 * u);
+          ctx.lineTo(26 * u, 76 * u);
+          ctx.lineTo(22 * u, 72 * u);
+          ctx.lineTo(32 * u, 62 * u);
+          ctx.lineTo(22 * u, 52 * u);
+          ctx.lineTo(28 * u, 46 * u);
+          ctx.lineTo(36 * u, 54 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 7: { // Dado
+          ctx.strokeRect(26 * u, 26 * u, 48 * u, 48 * u);
+          const pips = [[38, 38], [62, 38], [50, 50], [38, 62], [62, 62]];
+          for (const [px, py] of pips) {
+            ctx.beginPath();
+            ctx.arc(px * u, py * u, 4 * u, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          break;
+        }
+        case 8: { // Trofeo
+          ctx.beginPath();
+          ctx.moveTo(32 * u, 24 * u);
+          ctx.lineTo(68 * u, 24 * u);
+          ctx.lineTo(64 * u, 48 * u);
+          ctx.quadraticCurveTo(50 * u, 60 * u, 36 * u, 48 * u);
+          ctx.closePath();
+          paint();
+          ctx.fillRect(46 * u, 54 * u, 8 * u, 16 * u);
+          ctx.fillRect(34 * u, 70 * u, 32 * u, 6 * u);
+          break;
+        }
+        case 9: { // Retrò Pac-Man
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 50 * u);
+          ctx.arc(50 * u, 50 * u, 28 * u, 0.22 * Math.PI, 1.78 * Math.PI);
+          ctx.closePath();
+          paint();
+          ctx.beginPath();
+          ctx.arc(74 * u, 50 * u, 4 * u, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+        case 10: { // Robot AI
+          ctx.strokeRect(26 * u, 32 * u, 48 * u, 40 * u);
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 20 * u); ctx.lineTo(50 * u, 32 * u);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(50 * u, 18 * u, 4 * u, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(35 * u, 44 * u, 9 * u, 9 * u);
+          ctx.fillRect(56 * u, 44 * u, 9 * u, 9 * u);
+          ctx.fillRect(38 * u, 60 * u, 24 * u, 4 * u);
+          break;
+        }
+        case 11: { // Calcolatrice
+          ctx.strokeRect(28 * u, 20 * u, 44 * u, 60 * u);
+          ctx.fillRect(34 * u, 26 * u, 32 * u, 12 * u);
+          for (let r = 0; r < 3; r++) {
+            for (let c = 0; c < 3; c++) {
+              ctx.fillRect((35 + c * 11) * u, (44 + r * 10) * u, 7 * u, 6 * u);
+            }
+          }
+          break;
+        }
+        case 12: { // Razzo
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 16 * u);
+          ctx.quadraticCurveTo(68 * u, 36 * u, 64 * u, 62 * u);
+          ctx.lineTo(74 * u, 74 * u);
+          ctx.lineTo(60 * u, 70 * u);
+          ctx.lineTo(40 * u, 70 * u);
+          ctx.lineTo(26 * u, 74 * u);
+          ctx.lineTo(36 * u, 62 * u);
+          ctx.quadraticCurveTo(32 * u, 36 * u, 50 * u, 16 * u);
+          ctx.closePath();
+          paint();
+          ctx.beginPath();
+          ctx.arc(50 * u, 44 * u, 6 * u, 0, Math.PI * 2);
+          ctx.fillStyle = outlined ? fg : bg;
+          ctx.fill();
+          ctx.fillStyle = fg;
+          ctx.fillRect(45 * u, 74 * u, 10 * u, 9 * u);
+          break;
+        }
+        case 13: { // Microchip
+          ctx.strokeRect(32 * u, 32 * u, 36 * u, 36 * u);
+          ctx.fillRect(41 * u, 41 * u, 18 * u, 18 * u);
+          for (let p = 38; p <= 62; p += 12) {
+            ctx.fillRect(p * u - 2 * u, 20 * u, 4 * u, 10 * u);
+            ctx.fillRect(p * u - 2 * u, 70 * u, 4 * u, 10 * u);
+            ctx.fillRect(20 * u, p * u - 2 * u, 10 * u, 4 * u);
+            ctx.fillRect(70 * u, p * u - 2 * u, 10 * u, 4 * u);
+          }
+          break;
+        }
+        case 14: { // Lucchetto
+          ctx.beginPath();
+          ctx.arc(50 * u, 40 * u, 14 * u, Math.PI, 0);
+          ctx.stroke();
+          ctx.fillRect(28 * u, 42 * u, 44 * u, 34 * u);
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.arc(50 * u, 56 * u, 4.5 * u, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(48 * u, 58 * u, 4 * u, 9 * u);
+          break;
+        }
+        case 15: { // Ingranaggio
+          const teeth = 8;
+          ctx.beginPath();
+          for (let i = 0; i < teeth * 2; i++) {
+            const r = i % 2 === 0 ? 29 * u : 21 * u;
+            const a = (i * Math.PI) / teeth;
+            const x = 50 * u + Math.cos(a) * r;
+            const y = 50 * u + Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          paint();
+          ctx.beginPath();
+          ctx.arc(50 * u, 50 * u, 9 * u, 0, Math.PI * 2);
+          ctx.fillStyle = outlined ? fg : bg;
+          ctx.fill();
+          break;
+        }
+        case 16: { // Bussola
+          ctx.beginPath();
+          ctx.arc(50 * u, 50 * u, 28 * u, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(62 * u, 38 * u);
+          ctx.lineTo(54 * u, 54 * u);
+          ctx.lineTo(38 * u, 62 * u);
+          ctx.lineTo(46 * u, 46 * u);
+          ctx.closePath();
+          ctx.fill();
+          break;
+        }
+        case 17: { // Orologio / Timer
+          ctx.beginPath();
+          ctx.arc(50 * u, 52 * u, 26 * u, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillRect(42 * u, 19 * u, 16 * u, 4 * u);
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 52 * u);
+          ctx.lineTo(50 * u, 36 * u);
+          ctx.moveTo(50 * u, 52 * u);
+          ctx.lineTo(62 * u, 52 * u);
+          ctx.stroke();
+          break;
+        }
+        case 18: { // QR Code
+          ctx.strokeRect(24 * u, 24 * u, 20 * u, 20 * u);
+          ctx.fillRect(30 * u, 30 * u, 8 * u, 8 * u);
+          ctx.strokeRect(56 * u, 24 * u, 20 * u, 20 * u);
+          ctx.fillRect(62 * u, 30 * u, 8 * u, 8 * u);
+          ctx.strokeRect(24 * u, 56 * u, 20 * u, 20 * u);
+          ctx.fillRect(30 * u, 62 * u, 8 * u, 8 * u);
+          ctx.fillRect(56 * u, 56 * u, 8 * u, 8 * u);
+          ctx.fillRect(68 * u, 68 * u, 8 * u, 8 * u);
+          ctx.fillRect(68 * u, 56 * u, 8 * u, 8 * u);
+          break;
+        }
+        case 19: { // Lampadina / Note
+          ctx.beginPath();
+          ctx.arc(50 * u, 42 * u, 18 * u, 0.78 * Math.PI, 2.22 * Math.PI);
+          ctx.lineTo(59 * u, 64 * u);
+          ctx.lineTo(41 * u, 64 * u);
+          ctx.closePath();
+          paint();
+          ctx.fillRect(42 * u, 68 * u, 16 * u, 4 * u);
+          ctx.fillRect(45 * u, 75 * u, 10 * u, 4 * u);
+          break;
+        }
+        case 20: { // Nota Musicale
+          ctx.beginPath();
+          ctx.arc(36 * u, 68 * u, 9 * u, 0, Math.PI * 2);
+          ctx.arc(64 * u, 62 * u, 9 * u, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(42 * u, 26 * u, 5 * u, 42 * u);
+          ctx.fillRect(70 * u, 22 * u, 5 * u, 40 * u);
+          ctx.beginPath();
+          ctx.moveTo(42 * u, 26 * u);
+          ctx.lineTo(75 * u, 20 * u);
+          ctx.lineTo(75 * u, 29 * u);
+          ctx.lineTo(42 * u, 35 * u);
+          ctx.closePath();
+          ctx.fill();
+          break;
+        }
+        case 21: { // Cuffie
+          ctx.beginPath();
+          ctx.arc(50 * u, 52 * u, 24 * u, Math.PI, 0);
+          ctx.stroke();
+          ctx.fillRect(22 * u, 50 * u, 11 * u, 22 * u);
+          ctx.fillRect(67 * u, 50 * u, 11 * u, 22 * u);
+          break;
+        }
+        case 22: { // Equalizzatore
+          const bars = [22, 46, 62, 36, 52];
+          bars.forEach((h, idx) => {
+            const x = (25 + idx * 11) * u;
+            const y = (50 - h / 2) * u;
+            ctx.fillRect(x, y, 6 * u, h * u);
+          });
+          break;
+        }
+        case 23: { // Fotocamera
+          ctx.strokeRect(20 * u, 32 * u, 60 * u, 40 * u);
+          ctx.fillRect(38 * u, 25 * u, 24 * u, 7 * u);
+          ctx.beginPath();
+          ctx.arc(50 * u, 52 * u, 12 * u, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(50 * u, 52 * u, 5 * u, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+        case 24: { // Play Video
+          ctx.beginPath();
+          ctx.arc(50 * u, 50 * u, 28 * u, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(43 * u, 36 * u);
+          ctx.lineTo(66 * u, 50 * u);
+          ctx.lineTo(43 * u, 64 * u);
+          ctx.closePath();
+          ctx.fill();
+          break;
+        }
+        case 25: { // Tavolozza / Pennello
+          ctx.beginPath();
+          ctx.moveTo(68 * u, 24 * u);
+          ctx.lineTo(76 * u, 32 * u);
+          ctx.lineTo(44 * u, 64 * u);
+          ctx.lineTo(36 * u, 56 * u);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(30 * u, 68 * u, 9 * u, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+        case 26: { // Chat / Messaggi
+          ctx.beginPath();
+          ctx.moveTo(24 * u, 28 * u);
+          ctx.lineTo(76 * u, 28 * u);
+          ctx.lineTo(76 * u, 62 * u);
+          ctx.lineTo(44 * u, 62 * u);
+          ctx.lineTo(30 * u, 74 * u);
+          ctx.lineTo(30 * u, 62 * u);
+          ctx.lineTo(24 * u, 62 * u);
+          ctx.closePath();
+          paint();
+          ctx.fillStyle = outlined ? fg : bg;
+          ctx.fillRect(36 * u, 42 * u, 28 * u, 4 * u);
+          ctx.fillRect(36 * u, 50 * u, 18 * u, 4 * u);
+          break;
+        }
+        case 27: { // Cuore
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 74 * u);
+          ctx.bezierCurveTo(20 * u, 54 * u, 20 * u, 30 * u, 36 * u, 28 * u);
+          ctx.bezierCurveTo(44 * u, 27 * u, 50 * u, 34 * u, 50 * u, 38 * u);
+          ctx.bezierCurveTo(50 * u, 34 * u, 56 * u, 27 * u, 64 * u, 28 * u);
+          ctx.bezierCurveTo(80 * u, 30 * u, 80 * u, 54 * u, 50 * u, 74 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 28: { // Stella
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const r = i % 2 === 0 ? 30 * u : 13 * u;
+            const a = (i * Math.PI) / 5 - Math.PI / 2;
+            const x = 50 * u + Math.cos(a) * r;
+            const y = 50 * u + Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 29: { // Fuoco
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 20 * u);
+          ctx.quadraticCurveTo(76 * u, 42 * u, 68 * u, 68 * u);
+          ctx.quadraticCurveTo(50 * u, 82 * u, 32 * u, 68 * u);
+          ctx.quadraticCurveTo(24 * u, 46 * u, 50 * u, 20 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 30: { // Portafoglio
+          ctx.strokeRect(22 * u, 30 * u, 56 * u, 42 * u);
+          ctx.fillRect(56 * u, 44 * u, 22 * u, 14 * u);
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.arc(64 * u, 51 * u, 3 * u, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+        case 31: { // Grafico
+          ctx.beginPath();
+          ctx.moveTo(22 * u, 72 * u);
+          ctx.lineTo(22 * u, 24 * u);
+          ctx.moveTo(22 * u, 72 * u);
+          ctx.lineTo(78 * u, 72 * u);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(28 * u, 60 * u);
+          ctx.lineTo(44 * u, 46 * u);
+          ctx.lineTo(56 * u, 52 * u);
+          ctx.lineTo(74 * u, 28 * u);
+          ctx.stroke();
+          break;
+        }
+        case 32: { // Carrello Spesa
+          ctx.beginPath();
+          ctx.moveTo(20 * u, 28 * u);
+          ctx.lineTo(30 * u, 28 * u);
+          ctx.lineTo(36 * u, 58 * u);
+          ctx.lineTo(72 * u, 58 * u);
+          ctx.lineTo(78 * u, 36 * u);
+          ctx.lineTo(32 * u, 36 * u);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(40 * u, 68 * u, 5 * u, 0, Math.PI * 2);
+          ctx.arc(68 * u, 68 * u, 5 * u, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+        case 33: { // Calendario
+          ctx.strokeRect(24 * u, 28 * u, 52 * u, 48 * u);
+          ctx.fillRect(24 * u, 28 * u, 52 * u, 14 * u);
+          ctx.fillRect(36 * u, 20 * u, 5 * u, 10 * u);
+          ctx.fillRect(59 * u, 20 * u, 5 * u, 10 * u);
+          ctx.fillRect(35 * u, 50 * u, 10 * u, 10 * u);
+          break;
+        }
+        case 34: { // Casa
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 22 * u);
+          ctx.lineTo(78 * u, 46 * u);
+          ctx.lineTo(70 * u, 46 * u);
+          ctx.lineTo(70 * u, 74 * u);
+          ctx.lineTo(30 * u, 74 * u);
+          ctx.lineTo(30 * u, 46 * u);
+          ctx.lineTo(22 * u, 46 * u);
+          ctx.closePath();
+          paint();
+          ctx.fillStyle = outlined ? fg : bg;
+          ctx.fillRect(44 * u, 54 * u, 12 * u, 20 * u);
+          break;
+        }
+        case 35: { // Cucina / Tazza
+          ctx.fillRect(28 * u, 38 * u, 38 * u, 34 * u);
+          ctx.beginPath();
+          ctx.arc(66 * u, 52 * u, 10 * u, -Math.PI / 2, Math.PI / 2);
+          ctx.stroke();
+          ctx.fillRect(38 * u, 24 * u, 4 * u, 9 * u);
+          ctx.fillRect(50 * u, 24 * u, 4 * u, 9 * u);
+          break;
+        }
+        case 36: { // Sole / Meteo
+          ctx.beginPath();
+          ctx.arc(50 * u, 50 * u, 15 * u, 0, Math.PI * 2);
+          ctx.fill();
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4;
+            ctx.beginPath();
+            ctx.moveTo(50 * u + Math.cos(a) * 21 * u, 50 * u + Math.sin(a) * 21 * u);
+            ctx.lineTo(50 * u + Math.cos(a) * 29 * u, 50 * u + Math.sin(a) * 29 * u);
+            ctx.stroke();
+          }
+          break;
+        }
+        case 37: { // Scudo
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 20 * u);
+          ctx.lineTo(76 * u, 30 * u);
+          ctx.lineTo(76 * u, 52 * u);
+          ctx.quadraticCurveTo(76 * u, 70 * u, 50 * u, 80 * u);
+          ctx.quadraticCurveTo(24 * u, 70 * u, 24 * u, 52 * u);
+          ctx.lineTo(24 * u, 30 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 38: { // Fulmine
+          ctx.beginPath();
+          ctx.moveTo(54 * u, 18 * u);
+          ctx.lineTo(30 * u, 54 * u);
+          ctx.lineTo(48 * u, 54 * u);
+          ctx.lineTo(44 * u, 82 * u);
+          ctx.lineTo(70 * u, 46 * u);
+          ctx.lineTo(52 * u, 46 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 39: { // Corona
+          ctx.beginPath();
+          ctx.moveTo(22 * u, 68 * u);
+          ctx.lineTo(22 * u, 34 * u);
+          ctx.lineTo(36 * u, 48 * u);
+          ctx.lineTo(50 * u, 28 * u);
+          ctx.lineTo(64 * u, 48 * u);
+          ctx.lineTo(78 * u, 34 * u);
+          ctx.lineTo(78 * u, 68 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 40: { // Diamante
+          ctx.beginPath();
+          ctx.moveTo(34 * u, 26 * u);
+          ctx.lineTo(66 * u, 26 * u);
+          ctx.lineTo(78 * u, 42 * u);
+          ctx.lineTo(50 * u, 76 * u);
+          ctx.lineTo(22 * u, 42 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 41: { // Infinito
+          ctx.beginPath();
+          ctx.arc(36 * u, 50 * u, 13 * u, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(64 * u, 50 * u, 13 * u, 0, Math.PI * 2);
+          ctx.stroke();
+          break;
+        }
+        case 42: { // Atomo
+          ctx.beginPath();
+          ctx.arc(50 * u, 50 * u, 6 * u, 0, Math.PI * 2);
+          ctx.fill();
+          for (let r = 0; r < 3; r++) {
+            ctx.save();
+            ctx.translate(50 * u, 50 * u);
+            ctx.rotate((r * Math.PI) / 3);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 28 * u, 11 * u, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          break;
+        }
+        case 43: { // Clessidra
+          ctx.beginPath();
+          ctx.moveTo(30 * u, 24 * u);
+          ctx.lineTo(70 * u, 24 * u);
+          ctx.lineTo(50 * u, 50 * u);
+          ctx.lineTo(70 * u, 76 * u);
+          ctx.lineTo(30 * u, 76 * u);
+          ctx.lineTo(50 * u, 50 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 44: { // Mirino
+          ctx.beginPath();
+          ctx.arc(50 * u, 50 * u, 24 * u, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(50 * u, 50 * u, 6 * u, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 18 * u); ctx.lineTo(50 * u, 34 * u);
+          ctx.moveTo(50 * u, 66 * u); ctx.lineTo(50 * u, 82 * u);
+          ctx.moveTo(18 * u, 50 * u); ctx.lineTo(34 * u, 50 * u);
+          ctx.moveTo(66 * u, 50 * u); ctx.lineTo(82 * u, 50 * u);
+          ctx.stroke();
+          break;
+        }
+        case 45: { // Aereo
+          ctx.beginPath();
+          ctx.moveTo(78 * u, 22 * u);
+          ctx.lineTo(22 * u, 48 * u);
+          ctx.lineTo(44 * u, 56 * u);
+          ctx.lineTo(52 * u, 78 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 46: { // Luna
+          ctx.beginPath();
+          ctx.arc(52 * u, 50 * u, 26 * u, 0.35 * Math.PI, 1.65 * Math.PI);
+          ctx.quadraticCurveTo(44 * u, 50 * u, 52 * u, 76 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        case 47: { // Cubo 3D
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 22 * u);
+          ctx.lineTo(76 * u, 36 * u);
+          ctx.lineTo(76 * u, 64 * u);
+          ctx.lineTo(50 * u, 78 * u);
+          ctx.lineTo(24 * u, 64 * u);
+          ctx.lineTo(24 * u, 36 * u);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(24 * u, 36 * u); ctx.lineTo(50 * u, 50 * u); ctx.lineTo(76 * u, 36 * u);
+          ctx.moveTo(50 * u, 50 * u); ctx.lineTo(50 * u, 78 * u);
+          ctx.stroke();
+          break;
+        }
+        case 48: { // Rosa dei Venti
+          ctx.beginPath();
+          ctx.moveTo(50 * u, 18 * u);
+          ctx.lineTo(58 * u, 42 * u);
+          ctx.lineTo(82 * u, 50 * u);
+          ctx.lineTo(58 * u, 58 * u);
+          ctx.lineTo(50 * u, 82 * u);
+          ctx.lineTo(42 * u, 58 * u);
+          ctx.lineTo(18 * u, 50 * u);
+          ctx.lineTo(42 * u, 42 * u);
+          ctx.closePath();
+          paint();
+          break;
+        }
+        default: { // Radar / Segnale
+          ctx.beginPath();
+          ctx.arc(50 * u, 68 * u, 7 * u, 0, Math.PI * 2);
+          ctx.fill();
+          for (const rad of [18, 29, 40]) {
+            ctx.beginPath();
+            ctx.arc(50 * u, 68 * u, rad * u, 1.2 * Math.PI, 1.8 * Math.PI);
+            ctx.stroke();
+          }
+          break;
+        }
+      }
+    }
+
+    function drawMonochromeImageToCanvas(ctx, img, size, invert) {
+      const offscreen = document.createElement('canvas');
+      offscreen.width = size;
+      offscreen.height = size;
+      const oCtx = offscreen.getContext('2d');
+
+      const ratio = Math.max(size / img.width, size / img.height);
+      const w = img.width * ratio;
+      const h = img.height * ratio;
+      oCtx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+
+      const imageData = oCtx.getImageData(0, 0, size, size);
+      const data = imageData.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        let bw = (lum - 128) * 1.85 + 128;
+        bw = bw < 0 ? 0 : bw > 255 ? 255 : bw;
+        if (invert) bw = 255 - bw;
+        data[i] = bw;
+        data[i + 1] = bw;
+        data[i + 2] = bw;
+      }
+
+      oCtx.putImageData(imageData, 0, 0);
+      ctx.drawImage(offscreen, 0, 0);
+    }
+
+    async function renderAppIconCanvas() {
+      const canvas = els.appIconCanvas;
+      if (!canvas) return;
+      const shape = els.iconShapeSelect ? els.iconShapeSelect.value : 'squircle';
+      const invert = state.invertBw;
+
+      if (state.iconSourceType === 'custom' && state.customIconDataUrl) {
+        const ctx = canvas.getContext('2d');
+        const SIZE = 1024;
+        ctx.clearRect(0, 0, SIZE, SIZE);
+        ctx.save();
+        buildAndroidIconPath(ctx, shape, SIZE);
+        ctx.clip();
+
+        await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            drawMonochromeImageToCanvas(ctx, img, SIZE, invert);
+            buildAndroidIconPath(ctx, shape, SIZE);
+            ctx.strokeStyle = invert ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 10;
+            ctx.stroke();
+            ctx.restore();
+            resolve();
+          };
+          img.onerror = () => {
+            ctx.restore();
+            resolve();
+          };
+          img.src = state.customIconDataUrl;
+        });
+        return;
+      }
+
+      renderVaultIconToCanvas(canvas, state.selectedIconIndex, shape, invert);
+    }
+
+    function createArchiveThumbnailDataUrl() {
+      try {
+        if (!els.appIconCanvas) return '';
+        const thumb = document.createElement('canvas');
+        thumb.width = 128;
+        thumb.height = 128;
+        thumb.getContext('2d').drawImage(els.appIconCanvas, 0, 0, 128, 128);
+        return thumb.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. COMPILAZIONE CLOUD CAPACITOR + GITHUB ACTIONS
+     * ============================================================================
+     */
+
+    const PIPELINE_STEPS = [
+      'Preparazione repository GitHub',
+      'Caricamento sorgente .HTML e icona 1024×1024',
+      'Avvio runner cloud Ubuntu',
+      'Compilazione Gradle Android SDK',
+      'Pubblicazione pacchetto .APK'
+    ];
+
+    function renderPipelineSteps(activeIndex, isError = false) {
+      if (!els.pipelineStepsList) return;
+      els.pipelineStepsList.innerHTML = PIPELINE_STEPS.map((label, idx) => {
+        const isDone = idx < activeIndex;
+        const isCurrent = idx === activeIndex;
+        const badgeClass = isDone
+          ? 'bg-white text-black'
+          : isCurrent
+            ? (isError ? 'bg-[#D71921] text-white' : 'bg-neutral-800 text-white border border-white animate-pulse')
+            : 'bg-black text-neutral-600 border border-neutral-800';
+        const textClass = isDone
+          ? 'text-white font-semibold'
+          : isCurrent
+            ? 'text-white font-bold'
+            : 'text-neutral-500';
+
+        return `
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-black border border-neutral-900">
+            <span class="w-6 h-6 rounded-full ${badgeClass} text-[11px] font-mono font-bold flex items-center justify-center shrink-0">
+              ${isDone ? '✓' : idx + 1}
+            </span>
+            <span class="text-xs ${textClass} truncate">${label}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function appendBuildLog(message, type = 'info') {
+      if (!els.buildLogConsole) return;
+      const now = new Date().toLocaleTimeString('it-IT', { hour12: false });
+      const line = document.createElement('div');
+      const colorClass = type === 'success'
+        ? 'text-emerald-400 font-bold'
+        : type === 'error'
+          ? 'text-[#D71921] font-bold'
+          : type === 'warning'
+            ? 'text-amber-400'
+            : 'text-neutral-300';
+      line.className = colorClass;
+      line.textContent = `[${now}] ${message}`;
+      els.buildLogConsole.appendChild(line);
+      els.buildLogConsole.scrollTop = els.buildLogConsole.scrollHeight;
+    }
+
+    async function upsertGitHubFile(owner, repo, path, base64Content, commitMessage) {
+      let existingSha = null;
+      const getRes = await githubApi(`/repos/${owner}/${repo}/contents/${path}`);
+      if (getRes.ok) {
+        const existingData = await getRes.json();
+        existingSha = existingData.sha;
+      }
+
+      const body = {
+        message: commitMessage,
+        content: base64Content,
+        ...(existingSha ? { sha: existingSha } : {})
+      };
+
+      const putRes = await githubApi(`/repos/${owner}/${repo}/contents/${path}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(`Errore upload ${path}: ${errData.message || putRes.status}`);
+      }
+    }
+
+    function generateCapacitorWorkflowYaml(appName, packageId, apkBaseName) {
+      const safeAppName = appName.replace(/"/g, '\\"');
+      return `name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor & Build Android Project
+        run: |
+          npm install @capacitor/core@^6.0.0 @capacitor/cli@^6.0.0 @capacitor/android@^6.0.0 @capacitor/assets@^3.0.0
+          npx cap init "${safeAppName}" "${packageId}" --web-dir www
+          npx cap add android
+          npx capacitor-assets generate --android || true
+          for dir in android/app/src/main/res/mipmap-*; do
+            if [ -d "$dir" ] && [ -f "resources/icon.png" ]; then
+              cp resources/icon.png "$dir/ic_launcher.png" || true
+              cp resources/icon.png "$dir/ic_launcher_round.png" || true
+            fi
+          done
+
+      - name: Compile Debug APK with Gradle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Prepare Release APK Artifact
+        run: |
+          mkdir -p release-output
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release-output/${apkBaseName}.apk"
+
+      - name: Publish GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v\${{ github.run_number }}
+          name: "${safeAppName} v\${{ github.run_number }}"
+          files: "release-output/${apkBaseName}.apk"
+        env:
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+`;
+    }
+
+    async function startApkBuildProcess() {
+      if (state.isBuilding) return;
+
+      if (!state.token || !state.user) {
+        showToast('Collega prima il tuo account GitHub dal pulsante in alto.', 'warning');
+        openGithubDrawer();
+        setTimeout(() => els.githubTokenInput?.focus(), 300);
+        return;
+      }
+
+      if (!state.htmlContent) {
+        showToast('Tocca "01 Sorgente Web" per caricare prima un file .html.', 'warning');
+        setActiveMobileTab('editor');
+        return;
+      }
+
+      setActiveMobileTab('build');
+      els.mobileBadgeBuild?.classList.remove('hidden');
+
+      const owner = state.user.login;
+      const appName = (els.appNameInput?.value || 'La Mia App').trim();
+      const appSlug = slugify(appName, '-');
+      const packageSlug = slugify(appName, '');
+      const ownerSlug = slugify(owner, '');
+      const repoName = `html2apk-${appSlug}`;
+      const packageId = `com.${ownerSlug}.${packageSlug}`;
+      const apkBaseName = appSlug;
+
+      state.isBuilding = true;
+      state.latestRepoOwner = owner;
+      state.latestRepoName = repoName;
+      state.latestApkFilename = `${apkBaseName}.apk`;
+      state.buildStartTime = Date.now();
+
+      if (state.pollIntervalId) clearInterval(state.pollIntervalId);
+      if (state.timerIntervalId) clearInterval(state.timerIntervalId);
+
+      if (els.startBuildBtn) els.startBuildBtn.disabled = true;
+      els.pipelineIdleState?.classList.add('hidden');
+      els.pipelineActiveState?.classList.remove('hidden');
+      els.apkDownloadReadyCard?.classList.add('hidden');
+      els.githubRunLinkBox?.classList.add('hidden');
+      els.buildTimerBadge?.classList.remove('hidden');
+      if (els.buildLogConsole) els.buildLogConsole.innerHTML = '';
+
+      state.timerIntervalId = setInterval(() => {
+        const elapsedSec = Math.floor((Date.now() - state.buildStartTime) / 1000);
+        const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+        const secs = String(elapsedSec % 60).padStart(2, '0');
+        if (els.buildTimerBadge) els.buildTimerBadge.textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      try {
+        renderPipelineSteps(0);
+        appendBuildLog(`Verifica repository "${owner}/${repoName}" su GitHub...`);
+
+        const checkRepoRes = await githubApi(`/repos/${owner}/${repoName}`);
+        if (checkRepoRes.status === 404) {
+          appendBuildLog('Creazione nuovo repository su GitHub...');
+          const createRes = await githubApi('/user/repos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: repoName,
+              description: `${appName} — Compilato con APK Forge`,
+              private: false,
+              auto_init: true
+            })
+          });
+          if (!createRes.ok) {
+            const errData = await createRes.json().catch(() => ({}));
+            throw new Error(`Creazione repo fallita: ${errData.message || createRes.status}`);
+          }
+          await new Promise(r => setTimeout(r, 2500));
+          appendBuildLog('Repository creato e inizializzato.');
+        } else if (checkRepoRes.ok) {
+          appendBuildLog('Repository esistente trovato. Aggiornamento sorgenti...');
+        } else {
+          throw new Error(`Errore accesso GitHub (${checkRepoRes.status})`);
+        }
+
+        renderPipelineSteps(1);
+        appendBuildLog('Caricamento package.json e capacitor.config.json...');
+
+        const packageJson = JSON.stringify({
+          name: appSlug,
+          version: '1.0.0',
+          private: true,
+          description: appName
+        }, null, 2);
+
+        const capacitorConfig = JSON.stringify({
+          appId: packageId,
+          appName: appName,
+          webDir: 'www',
+          bundledWebRuntime: false
+        }, null, 2);
+
+        await upsertGitHubFile(owner, repoName, 'package.json', utf8ToBase64(packageJson), 'Update package.json');
+        await upsertGitHubFile(owner, repoName, 'capacitor.config.json', utf8ToBase64(capacitorConfig), 'Update capacitor.config.json');
+
+        appendBuildLog('Caricamento icona Android 1024×1024...');
+        const iconDataUrl = els.appIconCanvas.toDataURL('image/png');
+        const iconBase64 = iconDataUrl.split(',')[1];
+        await upsertGitHubFile(owner, repoName, 'resources/icon.png', iconBase64, 'Upload Android icon');
+
+        appendBuildLog(`Caricamento web app (${state.htmlFileName || 'index.html'})...`);
+        await upsertGitHubFile(owner, repoName, 'www/index.html', utf8ToBase64(state.htmlContent), 'Upload HTML app');
+
+        renderPipelineSteps(2);
+        appendBuildLog('Invio pipeline GitHub Actions...');
+        const workflowYaml = generateCapacitorWorkflowYaml(appName, packageId, apkBaseName);
+        await upsertGitHubFile(owner, repoName, '.github/workflows/build-apk.yml', utf8ToBase64(workflowYaml), 'Trigger Android APK build');
+
+        appendBuildLog('Workflow inviato! Attesa avvio runner cloud...');
+        const triggerTimestamp = Date.now() - 10000;
+
+        let runHtmlUrl = `https://github.com/${owner}/${repoName}/actions`;
+        if (els.githubRunAnchor) els.githubRunAnchor.href = runHtmlUrl;
+        els.githubRunLinkBox?.classList.remove('hidden');
+
+        state.pollIntervalId = setInterval(async () => {
+          try {
+            const runsRes = await githubApi(`/repos/${owner}/${repoName}/actions/runs?per_page=5`);
+            if (!runsRes.ok) return;
+            const runsData = await runsRes.json();
+            const runs = runsData.workflow_runs || [];
+            const latestRun = runs.find(r => new Date(r.created_at).getTime() >= triggerTimestamp) || runs[0];
+
+            if (!latestRun) return;
+
+            if (latestRun.html_url && latestRun.html_url !== runHtmlUrl) {
+              runHtmlUrl = latestRun.html_url;
+              if (els.githubRunAnchor) els.githubRunAnchor.href = runHtmlUrl;
+            }
+
+            if (latestRun.status === 'queued') {
+              renderPipelineSteps(2);
+              appendBuildLog('Job in coda sui server GitHub Actions...');
+            } else if (latestRun.status === 'in_progress') {
+              renderPipelineSteps(3);
+              appendBuildLog('Compilazione Gradle in corso su Android SDK...');
+            } else if (latestRun.status === 'completed') {
+              clearInterval(state.pollIntervalId);
+              clearInterval(state.timerIntervalId);
+              state.isBuilding = false;
+              if (els.startBuildBtn) els.startBuildBtn.disabled = false;
+
+              if (latestRun.conclusion === 'success') {
+                renderPipelineSteps(4);
+                appendBuildLog('Compilazione Gradle terminata con successo!', 'success');
+                await fetchLatestReleaseApkAsset(owner, repoName);
+              } else {
+                renderPipelineSteps(3, true);
+                appendBuildLog(`Compilazione fallita (${latestRun.conclusion}). Controlla i log su GitHub.`, 'error');
+                showToast('Compilazione non riuscita. Apri GitHub Actions per i dettagli.', 'error');
+              }
+            }
+          } catch (pollErr) {}
+        }, 5000);
+      } catch (err) {
+        clearInterval(state.pollIntervalId);
+        clearInterval(state.timerIntervalId);
+        state.isBuilding = false;
+        if (els.startBuildBtn) els.startBuildBtn.disabled = false;
+        renderPipelineSteps(1, true);
+        appendBuildLog(err.message || 'Errore imprevisto durante la build.', 'error');
+        showToast(err.message || 'Errore durante la compilazione.', 'error');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 6. DOWNLOAD NATIVO .APK SU ANDROID (LINK DIRETTO + COPIA CLIPBOARD)
+     * ============================================================================
+     */
+
+    function getDirectReleaseApkUrl(item) {
+      if (item.isPrivate) {
+        return item.htmlUrl || `https://github.com/${item.owner}/${item.repoName}/releases`;
+      }
+      if (item.publicDownloadUrl) {
+        return item.publicDownloadUrl;
+      }
+      if (item.owner && item.repoName && item.tag && (item.assetName || item.filename)) {
+        const asset = item.assetName || item.filename;
+        return `https://github.com/${item.owner}/${item.repoName}/releases/download/${encodeURIComponent(item.tag)}/${encodeURIComponent(asset)}`;
+      }
+      return item.htmlUrl || `https://github.com/${item.owner}/${item.repoName}/releases`;
+    }
+
+    function copyTextToClipboardSafe(text) {
+      if (!text) return false;
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.top = '-9999px';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.focus();
+        tempArea.select();
+        tempArea.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        tempArea.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchLatestReleaseApkAsset(owner, repoName) {
+      appendBuildLog('Recupero pacchetto .APK dalla Release GitHub...');
+      await new Promise(r => setTimeout(r, 2000));
+
+      const relRes = await githubApi(`/repos/${owner}/${repoName}/releases/latest`);
+      if (!relRes.ok) {
+        appendBuildLog('Release non ancora visibile. Puoi scaricare l\'APK dalla pagina GitHub.', 'warning');
+        return;
+      }
+
+      const relData = await relRes.json();
+      const apkAsset = (relData.assets || []).find(a => a.name.endsWith('.apk'));
+
+      if (apkAsset) {
+        state.latestAssetId = apkAsset.id;
+        state.latestReleaseUrl = relData.html_url || `https://github.com/${owner}/${repoName}/releases`;
+        const publicReleaseAssetUrl = `https://github.com/${owner}/${repoName}/releases/download/${encodeURIComponent(relData.tag_name)}/${encodeURIComponent(apkAsset.name)}`;
+        state.latestPublicUrl = publicReleaseAssetUrl;
+        const sizeMB = (apkAsset.size / (1024 * 1024)).toFixed(2);
+
+        renderPipelineSteps(5);
+        appendBuildLog(`Pacchetto pronto: ${state.latestApkFilename} (${sizeMB} MB)`, 'success');
+
+        const appTitle = (els.appNameInput?.value || state.latestApkFilename.replace('.apk', '')).trim();
+        const thumbDataUrl = createArchiveThumbnailDataUrl();
+        saveArchiveEntry({
+          id: `${owner}/${repoName}#${relData.tag_name || apkAsset.id}`,
+          appName: appTitle,
+          repoName: repoName,
+          owner: owner,
+          tag: relData.tag_name || 'v1',
+          releaseId: relData.id,
+          assetId: apkAsset.id,
+          assetName: apkAsset.name,
+          filename: state.latestApkFilename,
+          sizeBytes: apkAsset.size,
+          createdAt: relData.published_at || new Date().toISOString(),
+          htmlUrl: state.latestReleaseUrl,
+          publicDownloadUrl: publicReleaseAssetUrl,
+          isPrivate: false,
+          iconThumb: thumbDataUrl
+        });
+
+        if (els.apkReadyMeta) els.apkReadyMeta.textContent = `${state.latestApkFilename} • ${sizeMB} MB`;
+        if (els.downloadApkBtnLabel) els.downloadApkBtnLabel.textContent = `Scarica ${state.latestApkFilename}`;
+
+        // Imposta il link diretto nativo sull'ancora <a> così Android apre subito il Download Manager
+        if (els.downloadApkBtn) {
+          els.downloadApkBtn.href = publicReleaseAssetUrl;
+          els.downloadApkBtn.setAttribute('download', state.latestApkFilename);
+        }
+        if (els.apkDirectUrlInput) {
+          els.apkDirectUrlInput.value = publicReleaseAssetUrl;
+        }
+
+        if (els.directFallbackDownloadBox && els.directFallbackDownloadLink) {
+          els.directFallbackDownloadLink.href = state.latestReleaseUrl;
+          els.directFallbackDownloadBox.classList.remove('hidden');
+        }
+
+        els.apkDownloadReadyCard?.classList.remove('hidden');
+        showToast('Il tuo file .APK è pronto! Tocca Scarica File .APK.', 'success');
+      } else {
+        appendBuildLog('Asset .apk non trovato nella release.', 'warning');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 7. ARCHIVIO APK PRODOTTI NEL TEMPO & RIMOZIONE
+     * ============================================================================
+     */
+
+    function getHiddenArchiveIds() {
+      try {
+        const raw = localStorage.getItem(HIDDEN_ARCHIVE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function addHiddenArchiveId(entryId) {
+      const hidden = getHiddenArchiveIds();
+      hidden.add(entryId);
+      try {
+        localStorage.setItem(HIDDEN_ARCHIVE_KEY, JSON.stringify(Array.from(hidden)));
+      } catch (e) {}
+    }
+
+    function loadLocalArchiveEntries() {
+      try {
+        const hiddenIds = getHiddenArchiveIds();
+        const raw = localStorage.getItem(ARCHIVE_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        state.archiveEntries = Array.isArray(parsed)
+          ? parsed.filter(item => !hiddenIds.has(item.id))
+          : [];
+      } catch (e) {
+        state.archiveEntries = [];
+      }
+    }
+
+    function saveArchiveEntry(entry) {
+      loadLocalArchiveEntries();
+      const existingIdx = state.archiveEntries.findIndex(item => item.id === entry.id);
+      if (existingIdx >= 0) {
+        if (!entry.iconThumb && state.archiveEntries[existingIdx].iconThumb) {
+          entry.iconThumb = state.archiveEntries[existingIdx].iconThumb;
+        }
+        state.archiveEntries[existingIdx] = { ...state.archiveEntries[existingIdx], ...entry };
+      } else {
+        state.archiveEntries.unshift(entry);
+      }
+      state.archiveEntries.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      try {
+        localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(state.archiveEntries.slice(0, 150)));
+      } catch (e) {}
+      renderApkArchiveList();
+    }
+
+    async function syncApkArchive() {
+      loadLocalArchiveEntries();
+      renderApkArchiveList();
+
+      if (!state.token || !state.user) return;
+
+      els.refreshProjectsBtn?.classList.add('animate-spin');
+      try {
+        const res = await githubApi('/user/repos?sort=updated&per_page=50');
+        if (!res.ok) throw new Error('Errore sincronizzazione archivio GitHub');
+
+        const repos = await res.json();
+        const apkRepos = repos.filter(r =>
+          r.name.startsWith('html2apk-') ||
+          (Array.isArray(r.topics) && (r.topics.includes('html2apk-studio') || r.topics.includes('apk-forge')))
+        );
+
+        const hiddenIds = getHiddenArchiveIds();
+        const existingMap = new Map(state.archiveEntries.map(item => [item.id, item]));
+        const syncedItems = [];
+
+        await Promise.all(apkRepos.map(async (repo) => {
+          try {
+            const relRes = await githubApi(`/repos/${state.user.login}/${repo.name}/releases?per_page=20`);
+            if (!relRes.ok) return;
+            const releases = await relRes.json();
+
+            const readableAppName = repo.name
+              .replace(/^html2apk-/, '')
+              .split('-')
+              .map(w => w ? w[0].toUpperCase() + w.slice(1) : '')
+              .join(' ') || repo.name;
+
+            for (const rel of releases) {
+              const apkAsset = (rel.assets || []).find(a => a.name.endsWith('.apk'));
+              if (!apkAsset) continue;
+
+              const entryId = `${state.user.login}/${repo.name}#${rel.tag_name || apkAsset.id}`;
+              if (hiddenIds.has(entryId)) continue;
+
+              const prev = existingMap.get(entryId);
+              const cleanFilename = `${repo.name.replace(/^html2apk-/, '')}-${rel.tag_name || 'v1'}.apk`;
+              const publicDownloadUrl = !repo.private
+                ? `https://github.com/${state.user.login}/${repo.name}/releases/download/${encodeURIComponent(rel.tag_name)}/${encodeURIComponent(apkAsset.name)}`
+                : '';
+
+              syncedItems.push({
+                id: entryId,
+                appName: prev?.appName || readableAppName,
+                repoName: repo.name,
+                owner: state.user.login,
+                tag: rel.tag_name || 'v1',
+                releaseId: rel.id,
+                assetId: apkAsset.id,
+                assetName: apkAsset.name,
+                filename: prev?.filename || cleanFilename,
+                sizeBytes: apkAsset.size,
+                createdAt: rel.published_at || rel.created_at || repo.updated_at,
+                htmlUrl: rel.html_url || repo.html_url,
+                publicDownloadUrl: prev?.publicDownloadUrl || publicDownloadUrl,
+                isPrivate: Boolean(repo.private),
+                iconThumb: prev?.iconThumb || ''
+              });
+            }
+          } catch (e) {}
+        }));
+
+        const mergedMap = new Map();
+        for (const localItem of state.archiveEntries) {
+          if (!hiddenIds.has(localItem.id)) {
+            mergedMap.set(localItem.id, localItem);
+          }
+        }
+        for (const remoteItem of syncedItems) {
+          mergedMap.set(remoteItem.id, remoteItem);
+        }
+
+        state.archiveEntries = Array.from(mergedMap.values())
+          .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        try {
+          localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(state.archiveEntries.slice(0, 150)));
+        } catch (e) {}
+
+        renderApkArchiveList();
+      } catch (err) {
+        showToast(err.message || 'Errore sincronizzazione archivio.', 'error');
+      } finally {
+        els.refreshProjectsBtn?.classList.remove('animate-spin');
+      }
+    }
+
+    function openDeleteApkModal(item) {
+      state.pendingDeleteEntry = item;
+      if (els.deleteApkTargetName) {
+        els.deleteApkTargetName.textContent = `${item.appName} (${item.tag})`;
+      }
+      els.confirmDeleteGithubBtn?.classList.toggle('hidden', !state.token);
+      els.deleteApkModal?.classList.remove('hidden');
+    }
+
+    function closeDeleteApkModal() {
+      state.pendingDeleteEntry = null;
+      els.deleteApkModal?.classList.add('hidden');
+    }
+
+    async function executeDeleteApk(deleteFromGitHub) {
+      const item = state.pendingDeleteEntry;
+      if (!item) return;
+
+      if (deleteFromGitHub && state.token) {
+        if (els.confirmDeleteGithubBtn) els.confirmDeleteGithubBtn.disabled = true;
+        if (els.confirmDeleteLocalBtn) els.confirmDeleteLocalBtn.disabled = true;
+        if (els.confirmDeleteGithubLabel) els.confirmDeleteGithubLabel.textContent = 'Eliminazione da GitHub...';
+
+        try {
+          let releaseId = item.releaseId;
+          if (!releaseId && item.tag) {
+            const tagRes = await githubApi(`/repos/${item.owner}/${item.repoName}/releases/tags/${encodeURIComponent(item.tag)}`);
+            if (tagRes.ok) {
+              const tagData = await tagRes.json();
+              releaseId = tagData.id;
+            }
+          }
+
+          if (releaseId) {
+            const delRelRes = await githubApi(`/repos/${item.owner}/${item.repoName}/releases/${releaseId}`, {
+              method: 'DELETE'
+            });
+            if (!delRelRes.ok && delRelRes.status !== 404) {
+              throw new Error(`Impossibile eliminare la Release su GitHub (${delRelRes.status})`);
+            }
+          }
+
+          if (item.tag) {
+            await githubApi(`/repos/${item.owner}/${item.repoName}/git/refs/tags/${encodeURIComponent(item.tag)}`, {
+              method: 'DELETE'
+            }).catch(() => {});
+          }
+
+          const remRelRes = await githubApi(`/repos/${item.owner}/${item.repoName}/releases?per_page=2`);
+          if (remRelRes.ok) {
+            const remaining = await remRelRes.json();
+            if (Array.isArray(remaining) && remaining.length === 0) {
+              await githubApi(`/repos/${item.owner}/${item.repoName}`, {
+                method: 'DELETE'
+              }).catch(() => {});
+            }
+          }
+
+          state.archiveEntries = state.archiveEntries.filter(entry => entry.id !== item.id);
+          try {
+            localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(state.archiveEntries));
+          } catch (e) {}
+
+          renderApkArchiveList();
+          closeDeleteApkModal();
+          showToast(`"${item.appName}" eliminata definitivamente!`, 'success');
+        } catch (err) {
+          showToast(err.message || 'Errore durante la rimozione da GitHub.', 'error');
+        } finally {
+          if (els.confirmDeleteGithubBtn) els.confirmDeleteGithubBtn.disabled = false;
+          if (els.confirmDeleteLocalBtn) els.confirmDeleteLocalBtn.disabled = false;
+          if (els.confirmDeleteGithubLabel) els.confirmDeleteGithubLabel.textContent = 'Elimina da GitHub e Archivio';
+        }
+        return;
+      }
+
+      addHiddenArchiveId(item.id);
+      state.archiveEntries = state.archiveEntries.filter(entry => entry.id !== item.id);
+      try {
+        localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(state.archiveEntries));
+      } catch (e) {}
+
+      renderApkArchiveList();
+      closeDeleteApkModal();
+      showToast(`"${item.appName}" rimossa dall'archivio locale.`, 'info');
+    }
+
+    function renderApkArchiveList() {
+      if (!els.projectsListContainer) return;
+      const total = state.archiveEntries.length;
+      if (els.archiveTotalBadge) {
+        els.archiveTotalBadge.textContent = `${total} APK`;
+      }
+
+      if (els.archiveSearchWrapper) {
+        els.archiveSearchWrapper.classList.toggle('hidden', total < 2);
+      }
+
+      const query = (els.archiveSearchInput?.value || '').trim().toLowerCase();
+      const filtered = query
+        ? state.archiveEntries.filter(item =>
+            (item.appName || '').toLowerCase().includes(query) ||
+            (item.filename || '').toLowerCase().includes(query) ||
+            (item.tag || '').toLowerCase().includes(query) ||
+            new Date(item.createdAt).toLocaleDateString('it-IT').includes(query)
+          )
+        : state.archiveEntries;
+
+      if (filtered.length === 0) {
+        if (!state.token && total === 0) {
+          els.projectsListContainer.innerHTML = '<p class="text-xs text-neutral-500 text-center py-6">Collega GitHub in alto per sincronizzare e scaricare tutti gli APK prodotti nel tempo.</p>';
+        } else if (query) {
+          els.projectsListContainer.innerHTML = `<p class="text-xs text-neutral-500 text-center py-6">Nessun APK trovato per "${query}".</p>`;
+        } else {
+          els.projectsListContainer.innerHTML = '<p class="text-xs text-neutral-500 text-center py-6">Il tuo archivio è ancora vuoto. Crea il tuo primo file .APK!</p>';
+        }
+        return;
+      }
+
+      els.projectsListContainer.innerHTML = '';
+      for (const item of filtered) {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-black border border-neutral-800 hover:border-neutral-600 transition flex items-center justify-between gap-3';
+
+        const dateObj = new Date(item.createdAt);
+        const formattedDate = dateObj.toLocaleDateString('it-IT', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+        const sizeMB = item.sizeBytes ? `${(item.sizeBytes / (1024 * 1024)).toFixed(1)} MB` : 'APK';
+
+        const iconHtml = item.iconThumb
+          ? `<img src="${item.iconThumb}" alt="${item.appName}" class="w-11 h-11 rounded-xl border border-neutral-700 object-cover shrink-0 bg-black" />`
+          : `<div class="w-11 h-11 rounded-xl bg-neutral-950 border border-neutral-700 text-white font-display font-bold text-xs flex items-center justify-center shrink-0">APK</div>`;
+
+        const directDownloadUrl = getDirectReleaseApkUrl(item);
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            ${iconHtml}
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <a href="${item.htmlUrl}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-bold text-white hover:underline truncate">${item.appName}</a>
+                <span class="px-2 py-0.5 rounded-full bg-white text-black font-mono text-[10px] font-bold shrink-0">${item.tag}</span>
+              </div>
+              <p class="text-[11px] font-mono text-neutral-400 mt-0.5 truncate">${formattedDate} • ${sizeMB}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="${directDownloadUrl}" target="_blank" rel="noopener noreferrer" download="${item.filename}" class="archive-dl-btn px-3.5 py-2 rounded-full bg-white hover:bg-neutral-200 active:scale-95 text-black text-xs font-bold transition flex items-center gap-1.5 cursor-pointer no-underline">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Scarica</span>
+            </a>
+            <button type="button" class="archive-copy-btn w-9 h-9 rounded-full bg-neutral-950 hover:bg-neutral-800 active:scale-95 text-neutral-300 hover:text-white border border-neutral-800 flex items-center justify-center transition cursor-pointer" title="Copia link diretto .APK">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </button>
+            <button type="button" class="archive-del-btn w-9 h-9 rounded-full bg-neutral-950 hover:bg-[#D71921] active:scale-95 text-neutral-400 hover:text-white border border-neutral-800 hover:border-[#D71921] flex items-center justify-center transition cursor-pointer" title="Rimuovi app">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        `;
+
+        const dlBtn = card.querySelector('.archive-dl-btn');
+        dlBtn?.addEventListener('click', () => {
+          showToast(`Avvio download di ${item.filename}...`, 'success');
+        });
+
+        const copyBtn = card.querySelector('.archive-copy-btn');
+        copyBtn?.addEventListener('click', () => {
+          if (copyTextToClipboardSafe(directDownloadUrl)) {
+            showToast('Link diretto .APK copiato! Incollalo in Chrome se necessario.', 'success');
+          } else {
+            showToast('Impossibile copiare automaticamente.', 'warning');
+          }
+        });
+
+        const delBtn = card.querySelector('.archive-del-btn');
+        delBtn?.addEventListener('click', () => openDeleteApkModal(item));
+
+        els.projectsListContainer.appendChild(card);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 8. INIZIALIZZAZIONE IMMEDIATA / DOM READY (GARANTITA SU OGNI DISPOSITIVO)
+     * ============================================================================
+     */
+    let appInitialized = false;
+
+    function initApp() {
+      if (appInitialized) return;
+      appInitialized = true;
+
+      try {
+        cacheDomElements();
+        initMobilePwaManifest();
+        setActiveMobileTab('editor');
+        window.addEventListener('resize', () => setActiveMobileTab(state.activeMobileTab));
+
+        // Apertura / Chiusura Menu Account GitHub
+        els.openGithubDrawerBtn?.addEventListener('click', openGithubDrawer);
+        els.closeGithubDrawerBtn?.addEventListener('click', closeGithubDrawer);
+        els.doneGithubDrawerBtn?.addEventListener('click', closeGithubDrawer);
+        els.githubDrawerBackdrop?.addEventListener('click', closeGithubDrawer);
+
+        // Navigazione Bottom Bar Smartphone
+        els.mobileNavEditorBtn?.addEventListener('click', () => setActiveMobileTab('editor'));
+        els.mobileNavBuildBtn?.addEventListener('click', () => {
+          els.mobileBadgeBuild?.classList.add('hidden');
+          setActiveMobileTab('build');
+        });
+
+        // Disegna icona iniziale & carica archivio locale
+        assignCoherentIconFromName(els.appNameInput?.value || 'La Mia App');
+        loadLocalArchiveEntries();
+        renderApkArchiveList();
+
+        // Controlla se esiste un token salvato in localStorage
+        const savedToken = localStorage.getItem('html2apk_gh_token');
+        if (savedToken && els.githubTokenInput) {
+          els.githubTokenInput.value = savedToken;
+          connectGitHubAccount(savedToken);
+        }
+
+        // Event Listeners Autenticazione GitHub
+        els.toggleTokenVisibilityBtn?.addEventListener('click', () => {
+          if (!els.githubTokenInput) return;
+          els.githubTokenInput.type = els.githubTokenInput.type === 'password' ? 'text' : 'password';
+        });
+        els.connectGithubBtn?.addEventListener('click', () => connectGitHubAccount());
+        els.githubTokenInput?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') connectGitHubAccount();
+        });
+        els.disconnectGithubBtn?.addEventListener('click', disconnectGitHubAccount);
+
+        // Caricamento diretto File .HTML
+        els.dropZone?.addEventListener('click', () => els.htmlFileInput?.click());
+        els.loadedFileActions?.addEventListener('click', (e) => e.stopPropagation());
+        els.changeHtmlBtn?.addEventListener('click', () => els.htmlFileInput?.click());
+        els.htmlFileInput?.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleHtmlFileSelection(e.target.files[0]);
+          }
+        });
+        els.dropZone?.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          els.dropZone.classList.add('border-white', 'bg-neutral-950');
+        });
+        els.dropZone?.addEventListener('dragleave', () => {
+          els.dropZone.classList.remove('border-white', 'bg-neutral-950');
+        });
+        els.dropZone?.addEventListener('drop', (e) => {
+          e.preventDefault();
+          els.dropZone.classList.remove('border-white', 'bg-neutral-950');
+          if (e.dataTransfer && e.dataTransfer.files[0]) {
+            handleHtmlFileSelection(e.dataTransfer.files[0]);
+          }
+        });
+
+        // Aggiorna icona coerente al cambio Nome Applicazione
+        els.appNameInput?.addEventListener('input', () => {
+          if (state.iconSourceType !== 'custom') {
+            assignCoherentIconFromName(`${state.htmlFileName} ${els.appNameInput.value}`);
+          }
+        });
+
+        // Apertura / Chiusura Menu 10.000 Icone con un tocco
+        els.toggleIconDrawerBtn?.addEventListener('click', () => toggleIconCatalogDrawer());
+
+        // Pulsante rapido ↻ per ciclare altre varianti dello stesso tema coerente
+        els.quickCycleCoherentBtn?.addEventListener('click', () => {
+          const nextVariant = (Math.floor(state.selectedIconIndex / TOTAL_ARCHETYPES) + 1) % 200;
+          const nextIdx = (nextVariant * TOTAL_ARCHETYPES) + state.matchedArchetypeId;
+          selectVaultIcon(nextIdx);
+        });
+
+        // Controlli Catalogo 10.000 Icone Bianco e Nero
+        els.iconShapeSelect?.addEventListener('change', renderAppIconCanvas);
+
+        els.toggleBwInvertBtn?.addEventListener('click', () => {
+          state.invertBw = !state.invertBw;
+          if (state.invertBw) {
+            els.toggleBwInvertBtn.classList.remove('bg-neutral-950', 'hover:bg-neutral-900', 'text-white', 'border-neutral-700');
+            els.toggleBwInvertBtn.classList.add('bg-white', 'hover:bg-neutral-200', 'text-black', 'border-white');
+            els.bwInvertDot?.classList.remove('bg-white');
+            els.bwInvertDot?.classList.add('bg-black');
+            if (els.bwInvertLabel) els.bwInvertLabel.textContent = 'N/B';
+          } else {
+            els.toggleBwInvertBtn.classList.add('bg-neutral-950', 'hover:bg-neutral-900', 'text-white', 'border-neutral-700');
+            els.toggleBwInvertBtn.classList.remove('bg-white', 'hover:bg-neutral-200', 'text-black', 'border-white');
+            els.bwInvertDot?.classList.add('bg-white');
+            els.bwInvertDot?.classList.remove('bg-black');
+            if (els.bwInvertLabel) els.bwInvertLabel.textContent = 'B/N';
+          }
+          if (state.isIconDrawerOpen) {
+            rebuildVaultIconList(true);
+          }
+          renderAppIconCanvas();
+        });
+
+        // Pulsante Casuale (sceglie 1 delle 10.000 icone)
+        els.randomIconBtn?.addEventListener('click', () => {
+          const pool = state.filteredIconIndices.length > 0 ? state.filteredIconIndices : [0];
+          const randomIdx = pool[Math.floor(Math.random() * pool.length)];
+          if (els.iconNumberSearchInput) els.iconNumberSearchInput.value = String(randomIdx + 1);
+          state.matchedArchetypeId = randomIdx % TOTAL_ARCHETYPES;
+          selectVaultIcon(randomIdx);
+        });
+
+        // Ricerca diretta per numero (1 - 10000)
+        els.iconNumberSearchInput?.addEventListener('input', () => {
+          const val = parseInt(els.iconNumberSearchInput.value, 10);
+          if (!isNaN(val) && val >= 1 && val <= TOTAL_VAULT_ICONS) {
+            state.matchedArchetypeId = (val - 1) % TOTAL_ARCHETYPES;
+            selectVaultIcon(val - 1);
+          }
+        });
+
+        // Filtro categorie delle 10.000 icone
+        document.querySelectorAll('.icon-cat-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            state.activeIconCategory = pill.getAttribute('data-cat');
+            document.querySelectorAll('.icon-cat-pill').forEach(p => {
+              const active = p === pill;
+              p.classList.toggle('bg-white', active);
+              p.classList.toggle('text-black', active);
+              p.classList.toggle('font-bold', active);
+              p.classList.toggle('bg-black', !active);
+              p.classList.toggle('text-neutral-300', !active);
+              p.classList.toggle('border', !active);
+              p.classList.toggle('border-neutral-800', !active);
+            });
+            rebuildVaultIconList(true);
+          });
+        });
+
+        // Caricamento progressivo allo scorrimento o clic
+        els.loadMoreIconsBtn?.addEventListener('click', () => rebuildVaultIconList(false));
+        els.bwIconsVaultGrid?.addEventListener('scroll', () => {
+          const el = els.bwIconsVaultGrid;
+          if (el.scrollTop + el.clientHeight >= el.scrollHeight - 60) {
+            if (state.renderedVaultCount < state.filteredIconIndices.length) {
+              rebuildVaultIconList(false);
+            }
+          }
+        });
+
+        // Caricamento Immagine Personalizzata dalla Galleria
+        els.customIconInput?.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            state.iconSourceType = 'custom';
+            state.customIconDataUrl = ev.target.result;
+            if (els.activeIconNumberBadge) els.activeIconNumberBadge.textContent = 'FOTO';
+            if (els.matchedThemeLabel) els.matchedThemeLabel.textContent = 'Foto dalla galleria';
+            renderAppIconCanvas();
+            showToast('Immagine caricata e convertita in Bianco e Nero!', 'success');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Anteprima HTML in modal smartphone
+        els.previewHtmlBtn?.addEventListener('click', () => {
+          if (!state.htmlContent || !els.previewIframe || !els.previewModal) return;
+          els.previewIframe.srcdoc = state.htmlContent;
+          els.previewModal.classList.remove('hidden');
+        });
+        els.closePreviewModalBtn?.addEventListener('click', () => {
+          els.previewModal?.classList.add('hidden');
+          if (els.previewIframe) els.previewIframe.srcdoc = '';
+        });
+
+        // Modale Guida Rapida
+        els.openGuideBtn?.addEventListener('click', () => els.guideModal?.classList.remove('hidden'));
+        els.closeGuideModalBtn?.addEventListener('click', () => els.guideModal?.classList.add('hidden'));
+        els.gotItGuideBtn?.addEventListener('click', () => els.guideModal?.classList.add('hidden'));
+
+        // Modale Conferma Eliminazione App / APK
+        els.closeDeleteModalBtn?.addEventListener('click', closeDeleteApkModal);
+        els.cancelDeleteApkBtn?.addEventListener('click', closeDeleteApkModal);
+        els.confirmDeleteGithubBtn?.addEventListener('click', () => executeDeleteApk(true));
+        els.confirmDeleteLocalBtn?.addEventListener('click', () => executeDeleteApk(false));
+
+        // Avvia Build APK su GitHub
+        els.startBuildBtn?.addEventListener('click', startApkBuildProcess);
+
+        // Feedback visivo al tocco del link nativo Download APK (senza bloccare la navigazione)
+        els.downloadApkBtn?.addEventListener('click', (e) => {
+          const href = els.downloadApkBtn.getAttribute('href');
+          if (!href || href === '#') {
+            e.preventDefault();
+            showToast('Link non ancora pronto. Tocca ↻ per aggiornare.', 'warning');
+            return;
+          }
+          showToast(`Avvio download di ${state.latestApkFilename}...`, 'success');
+        });
+
+        // Copia Link Diretto .APK negli appunti (utile se si usa l'app dentro un'anteprima interna)
+        els.copyApkUrlBtn?.addEventListener('click', () => {
+          const url = els.apkDirectUrlInput?.value || state.latestPublicUrl;
+          if (copyTextToClipboardSafe(url)) {
+            showToast('Link diretto .APK copiato negli appunti!', 'success');
+          } else {
+            els.apkDirectUrlInput?.select();
+            showToast('Seleziona e copia il link nel riquadro.', 'info');
+          }
+        });
+
+        // Aggiorna / Ricarica Release APK
+        els.refreshApkLinkBtn?.addEventListener('click', async () => {
+          if (!state.latestRepoOwner || !state.latestRepoName) return;
+          els.refreshApkLinkBtn.classList.add('animate-spin');
+          await fetchLatestReleaseApkAsset(state.latestRepoOwner, state.latestRepoName);
+          els.refreshApkLinkBtn.classList.remove('animate-spin');
+        });
+
+        // Sincronizza e filtra Archivio APK
+        els.refreshProjectsBtn?.addEventListener('click', syncApkArchive);
+        els.archiveSearchInput?.addEventListener('input', renderApkArchiveList);
+      } catch (err) {
+        console.error('Errore inizializzazione APK Forge:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
